@@ -2738,11 +2738,6 @@ function checkGrammarAndSpelling(text, setObj) {
       re: /\bi like most atmosphere\b/gi,
       msg: "과거 시제와 어순·관사: 'I liked its atmosphere the most'가 자연스러워요.",
       rep: () => "I liked its atmosphere the most"
-    },
-    {
-      re: /\bi\b/g,
-      msg: "대명사 'I'(나)는 문장 중간에서도 항상 대문자 'I'로 써야 해요.",
-      rep: () => "I"
     }
   ];
 
@@ -2753,9 +2748,8 @@ function checkGrammarAndSpelling(text, setObj) {
     }
   });
 
-  // Capitalize first letter of each sentence & ensure space after period
+  // Ensure space after period (대·소문자 표기는 스킵)
   fixed = fixed.replace(/\.([A-Za-z])/g, ". $1");
-  fixed = fixed.replace(/(^|[.!?]\s+)([a-z])/g, (_, pre, ch) => pre + ch.toUpperCase());
 
   if (!/[.!?]$/.test(fixed)) {
     fixed += ".";
