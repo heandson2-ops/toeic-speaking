@@ -598,9 +598,10 @@
       <h1 class="title">📢 토익스피킹 매일 기출</h1>
       <p class="subtitle" style="white-space:nowrap;font-size:12px;">Part 1~5 기출 · 듣기 · 타이머 · 작문 교정</p>
     </div>
-    <div class="speed-toggle" aria-label="재생 속도">
-      <button class="speed-btn" id="spd-slow" type="button">0.85x</button>
-      <button class="speed-btn active" id="spd-norm" type="button">1.0x</button>
+    <div class="speed-toggle" aria-label="재생 속도" style="display:inline-flex;align-items:center;gap:2px;">
+      <button class="speed-btn" id="spd-minus" type="button" style="padding:5px 9px;">−</button>
+      <span id="spd-val" style="min-width:42px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);">1.0x</span>
+      <button class="speed-btn" id="spd-plus" type="button" style="padding:5px 9px;">+</button>
     </div>
   </div>
 
@@ -1706,13 +1707,12 @@ const PARTS_DAY3 = [
     "id": "part4",
     "tab": "Part 4 · 도표",
     "badge": "Part 4 · 표 보고 답하기 (Q8~10)",
-    "prepSec": 45,
-    "speakSec": 15,
+    "hasQuestions": true,
     "sets": [
       {
-        "audioPrefix": "d3-part4",
-        "title": "신규 직원 온보딩 세미나 일정표 (Orientation Schedule)",
         "table": {
+          "heading": "New Employee Orientation Schedule",
+          "sub": "Tuesday, Dec 15 · Main Building",
           "headers": [
             "시간",
             "세션 내용",
@@ -1746,34 +1746,90 @@ const PARTS_DAY3 = [
             ]
           ]
         },
-        "promptEn": "Hello, welcome to the New Employee Orientation. Registration begins at nine AM in the lobby, followed by an IT setup session in Room 204. Notice that the HR policy briefing at ten thirty has been moved to Conference Room B, and the team lunch will be served at noon. Finally, a Q and A session with senior managers will wrap up the day at two PM.",
-        "promptKo": "안녕하세요, 신규 직원 오리엔테이션에 오신 것을 환영합니다. 접수는 오전 9시 로비에서 시작하며, 이어서 204호에서 IT 세팅 세션이 있습니다. 오전 10시 30분 인사 정책 브리핑은 대회의실 B로 장소가 변경되었으니 참고 바라며, 정오에는 팀 점심이 제공됩니다. 마지막으로 오후 2시에 선배 매니저들과의 질의응답으로 일정을 마무리합니다.",
-        "tips": [
-          "전략 ① 변경 함정 포착: 'has been moved to Conference Room B'처럼 장소 변경 문장을 정확히 짚으세요.",
-          "전략 ② 시간+장소 묶기: at 10:30 AM in Conference Room B 순서로 말하면 깔끔합니다."
-        ],
-        "vocab": [
+        "questions": [
           {
-            "en": "registration",
-            "ko": "등록/접수"
+            "qNum": "Q8 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d3-part4-q8",
+            "title": "Q8. 시작 시간 및 첫 장소 확인 (15초)",
+            "promptEn": "Hi, I'm a new employee attending today's orientation. Could you tell me what time the orientation begins and where I should go first?",
+            "promptKo": "안녕하세요, 오늘 오리엔테이션에 참석하는 신입 사원입니다. 오리엔테이션이 몇 시에 시작하고 제가 어디로 먼저 가야 하는지 알려주시겠어요?",
+            "tips": [
+              "전략 ① 시작 시간(at 9:00 AM)과 첫 장소(in the Main Lobby) 두 가지를 바로 답하세요.",
+              "전략 ② 전치사 공식: 시간 앞엔 at, 장소 앞엔 in/to."
+            ],
+            "vocab": [
+              { "en": "orientation", "ko": "오리엔테이션" },
+              { "en": "registration", "ko": "등록/접수" }
+            ],
+            "patterns": [
+              { "en": "It begins at [time] with [session], and you should go to [place] first.", "ko": "Q8 기본: [시간]에 [세션]으로 시작하며, 먼저 [장소]로 가시면 됩니다." }
+            ],
+            "samples": [
+              {
+                "label": "Q8 모범 답변 (15초)",
+                "en": "Sure, the orientation begins at nine AM with Registration and Welcome, and you should go to the Main Lobby first.",
+                "koTrans": "네, 오리엔테이션은 오전 9시에 등록 및 환영 행사로 시작하며, 먼저 메인 로비로 가시면 됩니다.",
+                "ko": "15초 안에 시간·세션명·장소 세 가지를 군더더기 없이 전달하는 답안입니다."
+              }
+            ]
           },
           {
-            "en": "session",
-            "ko": "세션/시간"
-          }
-        ],
-        "patterns": [
+            "qNum": "Q9 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d3-part4-q9",
+            "title": "Q9. 잘못된 장소 정보 정정 (15초)",
+            "promptEn": "I heard the HR Policy Briefing is going to be held in Room 204, right?",
+            "promptKo": "인사 정책 브리핑이 204호에서 열린다고 들었는데, 맞나요?",
+            "tips": [
+              "전략 ① 정정 시작 공식: 'Actually, that information is not correct.'로 먼저 바로잡으세요.",
+              "전략 ② 변경 함정 포착: 표의 '(변경)' 표시를 보고 Conference Room B를 정확히 짚으세요."
+            ],
+            "vocab": [
+              { "en": "briefing", "ko": "브리핑/안내" },
+              { "en": "schedule", "ko": "일정표" }
+            ],
+            "patterns": [
+              { "en": "Actually, that is not correct. According to the schedule, [event] has been moved to [place].", "ko": "Q9 정정 공식: 사실 그건 맞지 않습니다. 일정표에 따르면 [행사]가 [장소]로 변경되었습니다." }
+            ],
+            "samples": [
+              {
+                "label": "Q9 모범 답변 (15초)",
+                "en": "Actually, that information is not correct. According to the schedule, the HR Policy Briefing at ten thirty AM has been moved to Conference Room B.",
+                "koTrans": "사실 그 정보는 맞지 않습니다. 일정표에 따르면 오전 10시 30분 인사 정책 브리핑은 대회의실 B로 옮겨졌습니다.",
+                "ko": "Q9 단골 함정 문항은 'Actually, that is not correct'가 핵심입니다."
+              }
+            ]
+          },
           {
-            "en": "The [event] at [time] has been moved from [A] to [B].",
-            "ko": "변경 안내: [시간] [행사]가 [A]에서 [B]로 이동되었습니다."
-          }
-        ],
-        "samples": [
-          {
-            "label": "Q10 변경사항 모범 답변 (30초)",
-            "en": "Sure, there is one important update to the schedule. The HR policy briefing at ten thirty AM has been moved from Room 204 to Conference Room B.",
-            "koTrans": "네, 일정에 중요한 변경 사항이 하나 있습니다. 오전 10시 30분 인사 정책 브리핑이 204호에서 대회의실 B로 옮겨졌습니다.",
-            "ko": "Q10은 변경된 1~2개 항목만 정확히 짚어 주면 만점입니다."
+            "qNum": "Q10 · 30초",
+            "prepSec": 45,
+            "speakSec": 30,
+            "audioPrefix": "d3-part4-q10",
+            "title": "Q10. 특정 장소 두 세션 모두 안내 (30초)",
+            "promptEn": "Could you give me all the details about the sessions scheduled in Conference Room B?",
+            "promptKo": "대회의실 B에서 예정된 세션들에 대한 세부 정보를 모두 알려주실 수 있나요?",
+            "tips": [
+              "전략 ① 조건 필터링: 'Conference Room B'에 해당하는 10:30 AM, 02:00 PM 두 개만 빠짐없이 읽으세요.",
+              "전략 ② 2단 나열: First, at ~ / Second, at ~ 로 끊어 주면 30초 완주가 쉽습니다."
+            ],
+            "vocab": [
+              { "en": "session", "ko": "세션/시간" },
+              { "en": "details", "ko": "세부 정보" }
+            ],
+            "patterns": [
+              { "en": "Sure, there are two sessions scheduled in [place]. First, ~. Second, ~.", "ko": "Q10 공식: 네, [장소]에 두 개의 세션이 예정되어 있습니다." }
+            ],
+            "samples": [
+              {
+                "label": "Q10 모범 답변 (30초)",
+                "en": "Sure, there are two sessions scheduled in Conference Room B. First, at ten thirty AM, there is the HR Policy Briefing. Second, at two PM, there will be a Q&A session with senior managers.",
+                "koTrans": "네, 대회의실 B에는 두 개의 세션이 예정되어 있습니다. 먼저 오전 10시 30분에는 인사 정책 브리핑이 있고, 둘째로 오후 2시에는 임원진과의 질의응답 세션이 있을 예정입니다.",
+                "ko": "조건에 맞는 두 항목을 빠짐없이 나열하면 Q10 만점입니다."
+              }
+            ]
           }
         ]
       }
@@ -1831,7 +1887,445 @@ const PARTS_DAY3 = [
     ]
   }
 ];
+const PARTS_DAY4 = [
+  {
+    "id": "part1",
+    "tab": "Part 1 · 읽기",
+    "badge": "Part 1 · 지문 읽기 (Q1~2)",
+    "prepSec": 45,
+    "speakSec": 45,
+    "sets": [
+      {
+        "audioPrefix": "d4-part1",
+        "title": "구내식당 운영 시간 변경 안내",
+        "promptEn": "Attention, all employees. Starting January fifth, the company cafeteria will open at eleven thirty, thirty minutes earlier than before. We are also adding a salad bar and a new vegetarian menu that will be served every Wednesday. Please note that the cafeteria will be closed for maintenance on the last Friday of each month.",
+        "promptKo": "직원 여러분께 알려 드립니다. 1월 5일부터 구내식당은 기존보다 30분 이른 11시 30분에 문을 엽니다. 샐러드 바와 함께 매주 수요일에 제공되는 새로운 채식 메뉴도 추가됩니다. 매달 마지막 금요일에는 시설 점검으로 식당이 문을 닫는다는 점을 참고해 주세요.",
+        "tips": [
+          "전략 ① 숫자·시간 강세: eleven thirty, thirty minutes earlier, January fifth를 또렷하게 읽어 정보 전달력을 높이세요.",
+          "전략 ② 마지막 문장 호흡: Please note that ~ 문장은 that 뒤에서 한 번 끊고, on the last Friday of each month를 한 덩어리로 읽으세요."
+        ],
+        "vocab": [
+          {
+            "en": "cafeteria",
+            "ko": "구내식당"
+          },
+          {
+            "en": "vegetarian",
+            "ko": "채식의"
+          },
+          {
+            "en": "maintenance",
+            "ko": "유지·보수"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "Starting [date], [place] will open at [time], [how much] earlier than before.",
+            "ko": "변경 공지: [날짜]부터 [장소]는 기존보다 [정도] 이른 [시간]에 엽니다."
+          },
+          {
+            "en": "Please note that [place] will be closed for [reason] on [day].",
+            "ko": "유의 사항: [요일]에는 [이유]로 [장소]가 문을 닫습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "핵심 문장 연습",
+            "en": "Starting January fifth, the company cafeteria will open at eleven thirty, thirty minutes earlier than before.",
+            "koTrans": "1월 5일부터 구내식당은 기존보다 30분 이른 11시 30분에 문을 엽니다.",
+            "ko": "시간 + 비교 표현(thirty minutes earlier)을 한 호흡에 묶으면 끊김이 줄어듭니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part2",
+    "tab": "Part 2 · 사진",
+    "badge": "Part 2 · 사진 묘사 (Q3~4)",
+    "prepSec": 45,
+    "speakSec": 30,
+    "sets": [
+      {
+        "audioPrefix": "d4-part2",
+        "photo": "images/part2-gym.png",
+        "title": "사진을 보고 30초 동안 묘사하거나 영어로 적어 보세요",
+        "promptEn": "This picture was taken inside a bright fitness center. In the foreground, a man in a gray t-shirt is lifting a dumbbell while sitting on a black bench. In the background, a woman in a pink top is walking on a treadmill beside a large window, and a rack of dumbbells is lined up against the mirror.",
+        "promptKo": "이 사진은 밝은 헬스장 안에서 찍혔습니다. 앞쪽에는 회색 티셔츠를 입은 남성이 검은 벤치에 앉아 아령을 들고 있습니다. 뒤쪽에는 분홍색 상의를 입은 여성이 큰 창가의 러닝머신 위를 걷고 있고, 거울 벽에는 아령 선반이 가지런히 놓여 있습니다.",
+        "tips": [
+          "전략 ① 동시 동작 연결: while sitting on a bench, beside a large window처럼 while·beside로 두 인물을 이어 붙이세요.",
+          "전략 ② 공간 어휘 3종: in the foreground / in the background / against the mirror로 위치를 층층이 쌓으면 IH~AL 가산점입니다."
+        ],
+        "vocab": [
+          {
+            "en": "dumbbell",
+            "ko": "아령"
+          },
+          {
+            "en": "treadmill",
+            "ko": "러닝머신"
+          },
+          {
+            "en": "mirror",
+            "ko": "거울"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "In the foreground, a man in [clothes] is [verb]-ing while sitting on [object].",
+            "ko": "전경: 앞쪽에 [복장]을 한 남성이 [사물]에 앉아 [동작] 중입니다."
+          },
+          {
+            "en": "In the background, a woman is [verb]-ing beside [object], and [thing] is lined up against [place].",
+            "ko": "배경: 뒤쪽에 여성이 [사물] 옆에서 [동작] 중이고, [사물]이 [장소]에 늘어서 있습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "고득점 모범 답변 (30초)",
+            "en": "This picture appears to be taken inside a bright fitness center. In the foreground, a man wearing a gray t-shirt is lifting a dumbbell while sitting on a black bench, and there is a water bottle and a white towel next to him. In the background, a woman in a pink top is walking on a treadmill beside a large window, and a rack of dumbbells is lined up against the mirror. Overall, the gym looks clean and well organized.",
+            "koTrans": "이 사진은 밝은 헬스장 안에서 찍힌 것으로 보입니다. 앞쪽에는 회색 티셔츠를 입은 남성이 검은 벤치에 앉아 아령을 들고 있고, 옆에 물병과 흰 수건이 있습니다. 뒤쪽에는 분홍색 상의를 입은 여성이 큰 창가의 러닝머신 위를 걷고 있고, 거울 벽에는 아령 선반이 가지런히 놓여 있습니다. 전반적으로 헬스장은 깨끗하고 정돈되어 보입니다.",
+            "ko": "사물 나열(there is ~ next to him)과 마무리 감상(clean and well organized)까지 붙이면 30초를 안정적으로 채웁니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part3",
+    "tab": "Part 3 · 응답",
+    "badge": "Part 3 · 듣고 응답하기 (Q5~7)",
+    "hasQuestions": true,
+    "sets": [
+      {
+        "topic": "여행·휴가 습관 (Travel & Vacation)",
+        "title": "여행·휴가 습관 (Travel & Vacation)",
+        "questions": [
+          {
+            "qNum": "Q5",
+            "title": "Q5. 여행 빈도와 함께 떠나는 사람",
+            "audioPrefix": "d4-part3-q5",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "How often do you travel, and who do you usually travel with?",
+            "promptKo": "여행은 얼마나 자주 하시나요? 주로 누구와 함께 떠나시나요?",
+            "tips": [
+              "빈도(once or twice a year) + 동행인(with my wife) 두 요소를 두 문장 안에 넣으세요."
+            ],
+            "vocab": [
+              {
+                "en": "twice",
+                "ko": "두 번"
+              },
+              {
+                "en": "vacation",
+                "ko": "휴가"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "I usually travel [frequency], mostly with [who].",
+                "ko": "빈도+동행: 주로 [누구]와 [빈도] 여행합니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "I usually travel once or twice a year during my vacation, and I mostly go with my wife.",
+                "koTrans": "저는 보통 휴가 기간에 1년에 한두 번 여행하고, 주로 아내와 함께 갑니다.",
+                "ko": "once or twice a year 같은 자연스러운 빈도 표현이 고득점 포인트입니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q6",
+            "title": "Q6. 가장 최근 여행지와 그곳에서 한 일",
+            "audioPrefix": "d4-part3-q6",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "Tell me about your most recent trip. Where did you go, and what did you do there?",
+            "promptKo": "가장 최근 여행에 대해 말해 주세요. 어디로 갔고, 그곳에서 무엇을 했나요?",
+            "tips": [
+              "과거 시제(visited, tried, walked)를 끝까지 유지하고, 장소 + 활동 두 정보를 모두 담으세요."
+            ],
+            "vocab": [
+              {
+                "en": "visited",
+                "ko": "방문했다"
+              },
+              {
+                "en": "seafood",
+                "ko": "해산물"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Last [month], I visited [place] and [activity].",
+                "ko": "과거 경험: 지난 [시기]에 [장소]를 가서 [활동]을 했습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "Last month, I visited a coastal town with my wife, and we walked along the beach and tried fresh seafood there.",
+                "koTrans": "지난달에 아내와 해안 마을을 방문해서 해변을 걷고 신선한 해산물을 맛보았습니다.",
+                "ko": "장소 → 활동 → 세부 정보 순서로 두 문장이면 15초가 정확히 채워집니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q7",
+            "title": "Q7. 자유여행 vs 패키지여행 선호 이유",
+            "audioPrefix": "d4-part3-q7",
+            "prepSec": 3,
+            "speakSec": 30,
+            "promptEn": "Do you prefer planning your own trip or joining a package tour? Why?",
+            "promptKo": "직접 여행 계획을 세우는 것과 패키지여행에 참여하는 것 중 어느 쪽을 선호하시나요? 이유는 무엇인가요?",
+            "tips": [
+              "First / Second 두 가지 이유(flexible schedule + save money)로 30초를 채우세요."
+            ],
+            "vocab": [
+              {
+                "en": "flexible",
+                "ko": "유연한"
+              },
+              {
+                "en": "schedule",
+                "ko": "일정"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Personally, I prefer [A] for two main reasons. First, ~. Second, ~.",
+                "ko": "양자택일 공식: 개인적으로 두 가지 이유로 [A]를 선호합니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "고득점 모범 답변 (30초)",
+                "en": "Personally, I prefer planning my own trip for two main reasons. First, my schedule is much more flexible because I can stay longer at places I really enjoy. Second, it saves money since I can choose affordable local restaurants and guesthouses. Package tours are convenient, but I do not like following a fixed group schedule.",
+                "koTrans": "개인적으로 두 가지 주요 이유로 직접 여행을 계획하는 편을 선호합니다. 첫째, 정말 마음에 드는 곳에서 더 오래 머물 수 있어 일정이 훨씬 유연합니다. 둘째, 가격이 알맞은 현지 식당과 게스트하우스를 고를 수 있어 돈이 절약됩니다. 패키지여행은 편리하지만 정해진 단체 일정을 따라가는 것은 좋지 않습니다.",
+                "ko": "긍정 근거 2개 뒤에 상대 옵션의 장점을 한 줄 인정하면 AL 수준 균형 잡힌 답변이 됩니다."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part4",
+    "tab": "Part 4 · 도표",
+    "badge": "Part 4 · 표 보고 답하기 (Q8~10)",
+    "hasQuestions": true,
+    "sets": [
+      {
+        "table": {
+          "heading": "Winter Weekend Workshop Schedule",
+          "sub": "Saturday, Dec 19 · Community Center",
+          "headers": [
+            "시간",
+            "세션 내용",
+            "장소 / 비고"
+          ],
+          "rows": [
+            [
+              "09:30 AM",
+              "Check-in & Welcome Kit",
+              "Main Lobby"
+            ],
+            [
+              "10:00 AM",
+              "Digital Photography Basics",
+              "Studio A"
+            ],
+            [
+              "11:30 AM",
+              "Creative Writing (변경)",
+              "Room 102"
+            ],
+            [
+              "01:00 PM",
+              "Lunch Break",
+              "Cafeteria"
+            ],
+            [
+              "02:00 PM",
+              "Public Speaking Practice",
+              "Room 102"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "qNum": "Q8 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d4-part4-q8",
+            "title": "Q8. 시작 시간 및 접수 장소 확인 (15초)",
+            "promptEn": "Hi, I'm here for today's workshop. Could you tell me what time the program starts and where I should check in?",
+            "promptKo": "안녕하세요, 오늘 워크숍에 참석하러 왔습니다. 프로그램이 몇 시에 시작하고 어디에서 접수해야 하는지 알려주시겠어요?",
+            "tips": [
+              "전략 ① 시간(at 9:30 AM)과 장소(in the Main Lobby) 두 정보를 첫 문장에 바로 답하세요.",
+              "전략 ② 전치사 공식: 시간 앞엔 at, 장소 앞엔 in/to."
+            ],
+            "vocab": [
+              {
+                "en": "workshop",
+                "ko": "워크숍"
+              },
+              {
+                "en": "registration",
+                "ko": "등록/접수"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "The program starts at [time] at [place], and you should check in there.",
+                "ko": "Q8 기본: [시간]에 [장소]에서 시작하며, 거기에서 접수하시면 됩니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q8 모범 답변 (15초)",
+                "en": "Sure, the program starts at nine thirty AM at the Main Lobby, and you should check in there to pick up your welcome kit.",
+                "koTrans": "네, 프로그램은 오전 9시 30분 메인 로비에서 시작하며, 거기에서 접수하고 웰컴 키트를 받으시면 됩니다.",
+                "ko": "시간·장소·접수 안내를 한 문장에 담아 15초 안에 끝내는 답안입니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q9 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d4-part4-q9",
+            "title": "Q9. 잘못된 장소 정보 정정 (15초)",
+            "promptEn": "I heard the Creative Writing workshop is going to be held in Studio A. Is that right?",
+            "promptKo": "크리에이티브 라이팅 워크숍이 스튜디오 A에서 열린다고 들었는데, 맞나요?",
+            "tips": [
+              "전략 ① 정정 시작 공식: 'Actually, that is not correct.'로 먼저 바로잡으세요.",
+              "전략 ② 변경 함정 포착: 표의 '(변경)' 표시를 보고 Room 102를 정확히 짚으세요."
+            ],
+            "vocab": [
+              {
+                "en": "moved",
+                "ko": "옮겨진"
+              },
+              {
+                "en": "schedule",
+                "ko": "일정표"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Actually, that is not correct. According to the schedule, [event] has been moved to [place].",
+                "ko": "Q9 정정 공식: 사실 그건 맞지 않습니다. 일정표에 따르면 [행사]가 [장소]로 변경되었습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q9 모범 답변 (15초)",
+                "en": "Actually, that information is not correct. According to the schedule, the Creative Writing workshop at eleven thirty AM has been moved to Room 102.",
+                "koTrans": "사실 그 정보는 맞지 않습니다. 일정표에 따르면 오전 11시 30분 크리에이티브 라이팅 워크숍은 102호로 옮겨졌습니다.",
+                "ko": "정정 문구 + 변경된 시간·장소를 함께 말해야 감점이 없습니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q10 · 30초",
+            "prepSec": 45,
+            "speakSec": 30,
+            "audioPrefix": "d4-part4-q10",
+            "title": "Q10. 특정 장소 두 세션 모두 안내 (30초)",
+            "promptEn": "Could you give me all the details about the sessions scheduled in Room 102?",
+            "promptKo": "102호에서 예정된 세션들에 대한 세부 정보를 모두 알려주실 수 있나요?",
+            "tips": [
+              "전략 ① 조건 필터링: 'Room 102'에 해당하는 11:30 AM, 02:00 PM 두 개만 빠짐없이 읽으세요.",
+              "전략 ② 2단 나열: First, at ~ / Second, at ~ 로 끊어 주면 30초 완주가 쉽습니다."
+            ],
+            "vocab": [
+              {
+                "en": "session",
+                "ko": "세션/시간"
+              },
+              {
+                "en": "details",
+                "ko": "세부 정보"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Sure, there are two sessions scheduled in [place]. First, ~. Second, ~.",
+                "ko": "Q10 공식: 네, [장소]에 두 개의 세션이 예정되어 있습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q10 모범 답변 (30초)",
+                "en": "Sure, there are two sessions scheduled in Room 102. First, at eleven thirty AM, there is the Creative Writing workshop. Second, at two PM, there will be a Public Speaking Practice session. Both sessions are in the same room, so you do not need to move.",
+                "koTrans": "네, 102호에는 두 개의 세션이 예정되어 있습니다. 먼저 오전 11시 30분에는 크리에이티브 라이팅 워크숍이 있습니다. 둘째로 오후 2시에는 퍼블릭 스피킹 연습 세션이 있을 예정입니다. 두 세션 모두 같은 방이라 이동하실 필요가 없습니다.",
+                "ko": "조건에 맞는 두 항목 + 마무리 한 줄이면 Q10 만점 구성입니다."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part5",
+    "tab": "Part 5 · 의견제시",
+    "badge": "Part 5 · 의견 제시하기 (Q11)",
+    "prepSec": 45,
+    "speakSec": 60,
+    "sets": [
+      {
+        "audioPrefix": "d4-part5",
+        "title": "업무 소통: 메시지·이메일 vs 전화 통화",
+        "promptEn": "Some people prefer to communicate with colleagues by text messages or email, while others prefer to make phone calls. Which method do you think is more effective at work, and why?",
+        "promptKo": "어떤 사람들은 동료와 소통할 때 문자나 이메일을 선호하는 반면, 다른 사람들은 전화 통화를 선호합니다. 업무에서 어느 방법이 더 효과적이라고 생각하며, 그 이유는 무엇인가요?",
+        "tips": [
+          "전략 ① 기록+시간 근거: leave a written record + respect other people's time 두 가지를 축으로 삼으세요.",
+          "전략 ② 반대 상황 인정: However, I do make a quick call when ~ 한 줄을 넣으면 균형 잡힌 AL 답변이 됩니다."
+        ],
+        "vocab": [
+          {
+            "en": "misunderstanding",
+            "ko": "오해"
+          },
+          {
+            "en": "record",
+            "ko": "기록"
+          },
+          {
+            "en": "urgent",
+            "ko": "긴급한"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "First, [method] leaves a written record, so colleagues can [action] later.",
+            "ko": "근거 1: [방법]은 기록이 남아 동료가 나중에 [행동]할 수 있습니다."
+          },
+          {
+            "en": "Second, it respects other people's time because [reason].",
+            "ko": "근거 2: [이유] 때문에 상대의 시간을 존중하는 방법입니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "60초 고득점 모범 답변 (AL 목표)",
+            "en": "Personally, I believe text messages and email are more effective for most work situations, for two main reasons. First, they leave a written record, so my colleagues can check the details later and avoid misunderstandings. For example, when I share a schedule by email, everyone can refer back to the exact time and place. Second, written messages respect other people's time, because they can reply whenever they are free instead of answering immediately. Of course, I make a quick call when a problem is urgent. For these reasons, I prefer written messages for everyday communication at work.",
+            "koTrans": "개인적으로 대부분의 업무 상황에서는 문자와 이메일이 더 효과적이라고 생각합니다. 그 이유는 두 가지입니다. 첫째, 기록이 남아 동료들이 나중에 세부 내용을 확인하고 오해를 피할 수 있습니다. 예를 들어 일정을 이메일로 공유하면 모두가 정확한 시간과 장소를 다시 확인할 수 있습니다. 둘째, 서면 메시지는 상대가 즉시 답하지 않고 자기 시간이 될 때 답할 수 있어 상대의 시간을 존중하는 방법입니다. 물론 문제가 긴급할 때는 짧게 전화를 합니다. 이러한 이유로 저는 업무에서 일상적인 소통에는 서면 메시지를 선호합니다.",
+            "ko": "주장 → 근거1+예시 → 근거2 → 예외 인정 → 결론 5단 구성으로 60초를 안정적으로 채웁니다."
+          }
+        ]
+      }
+    ]
+  }
+];
 const ARCHIVE = [
+  { date: "2026-12-16", label: "12/16 (수) · Day 4", parts: PARTS_DAY4 },
   { date: "2026-12-15", label: "12/15 (화) · Day 3", parts: PARTS_DAY3 },
   { date: "2026-12-14", label: "12/14 (월) · Day 2", parts: PARTS_DAY2 },
   { date: "2026-12-13", label: "12/13 (일) · Day 1", parts: PARTS }
@@ -2348,12 +2842,26 @@ function playVocab(word, chipEl) {
   stopSpeech();
   const span = VOCAB_SPRITE[low];
   if (!span) {
-    if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
-      const u = new SpeechSynthesisUtterance(word);
-      u.lang = "en-US";
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
+    const fallbackAudio = new Audio(`api/tts?w=${encodeURIComponent(low)}`);
+    fallbackAudio.playbackRate = rate;
+    activeAudio = fallbackAudio;
+    activePlayKey = key;
+    activePlayBtn = chipEl || null;
+    if (chipEl) chipEl.classList.add("btn-playing");
+    fallbackAudio.onended = () => {
+      if (activePlayKey === key) stopSpeech();
+    };
+    fallbackAudio.onerror = () => {
+      if (activePlayKey === key) stopSpeech();
+    };
+    fallbackAudio.play().catch(() => {
+      if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = "en-US";
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+    });
     return;
   }
   const [bIdx, start, end] = span;
@@ -2968,8 +3476,66 @@ function tapWords(text) {
   });
 }
 
-const PASSAGE_DICT = {"about":"~에 대해 / 약","admission":"입장 / 입장료","advance":"사전 / 미리","after":"~후에","afternoon":"오후","again":"다시","ago":"~전에","air":"공기 / 방송하다","airport":"공항","all":"모든","allow":"허용하다","alone":"혼자","also":"또한","among":"~사이에","and":"~와 / 그리고","another":"또 다른","any":"어떤","anything":"무엇이든","art":"미술 / 예술","asleep":"잠든","at":"~에서 / ~에","athletic":"운동용의","attention":"주의 / 주목","auditorium":"강당 / 대강당","avoid":"피하다","away":"떨어져","badge":"출입증 / 배지","bank":"은행","been":"~였었다 / ~되어 왔다","before":"~전에","behind":"~뒤에","beige":"베이지색","beside":"~옆에","better":"더 나은","biggest":"가장 큰","boarding":"탑승","book":"책 / 예약하다","both":"둘 다","bought":"샀다 (buy 과거)","brainstorming":"브레인스토밍 / 아이디어 회의","briefing":"브리핑 / 설명회","bring":"가져오다","buy":"사다","by":"~에 의해 / ~까지","cafeteria":"구내식당","calm":"차분한","card":"카드","carry":"들고 가다 / 나르다","celebrate":"축하하다 / 기념하다","central":"중앙의 / 중심의","certainly":"물론이죠 / 확실히","check":"확인하다 / 점검하다","checking":"확인하는","choosing":"선택하는","chunking":"의미 단위로 끊어 말하기","city":"도시","class":"수업","classes":"수업들","clear":"맑은 / 비우다 / 명확한","closed":"닫힌","clothes":"옷 / 의류","clothing":"의류","coats":"코트","code":"코드 / 규칙","collections":"컬렉션 / 모음","communication":"소통 / 의사소통","commuters":"통근자들","comparison":"비교","complex":"복잡한","consider":"고려하다","convenience":"편의 / 편리함","conversation":"대화","core":"핵심","counter":"카운터 / 계산대","coworkers":"동료들","credit":"신용","crowded":"붐비는","cup":"컵","daily":"매일의 / 일상의","dark":"어두운","day":"날 / 하루","days":"며칠 / 날들","definitely":"분명히 / 확실히","desk":"책상","different":"다른","digital":"디지털의","distance":"거리 / 먼 곳","dividing":"나누는","doing":"하는 것","dress":"옷 / 입다","driving":"운전하는 것","easier":"더 쉬운","eat":"먹다","end":"끝 / 종료","energy":"에너지","environmentally":"친환경적으로","escalator":"에스컬레이터","evening":"저녁","event":"행사 / 이벤트","every":"매 / 모든","everyday":"매일의 / 일상의","exercising":"운동하는 것","express":"표현하다","factor":"요인 / 요소","fall":"떨어지다 / 가을","faster":"더 빠른","fee":"요금 / 참가비","feel":"느끼다","few":"적은 / 몇몇의","financial":"재무 / 금융의","find":"찾다","finish":"끝내다","finishing":"마무리하는","first":"첫 번째 / 먼저","fit":"맞다 / 건강한","floor":"층 / 바닥","focused":"집중한","free":"무료의 / 자유로운","frequent":"빈번한 / 잦은","freshness":"신선함","friday":"금요일","friendly":"친절한","fuzzy":"보송보송한 / 흐릿한","gas":"휘발유 / 기름값","gate":"탑승구 / 문","gift":"선물","give":"주다","glass":"유리 / 잔","going":"가는","good":"좋은","green":"초록색 / 친환경의","gym":"헬스장","had":"가졌었다","hall":"홀 / 강당","happening":"일어나고 있는","has":"가지고 있다","having":"가지고 있는","heading":"향하는","headphones":"헤드폰","heard":"들었다","heavy":"심한 / 무거운","held":"열린 / 잡은","helped":"도왔다","helps":"도움이 되다","holiday":"휴일 / 연휴","hosted":"주최된","hosting":"주최하는","hour":"시간","iced":"아이스 / 차가운","ideas":"아이디어들","improves":"향상시키다","in":"~안에 / ~에서","included":"포함된","individual":"개인의 / 개별적인","instructor":"강사","interested":"관심이 있는","intranet":"사내망 / 인트라넷","iron":"철 / 다리미","it":"그것","italian":"이탈리아의","items":"품목들 / 물건들","jacket":"재킷","join":"참여하다 / 합류하다","journey":"여정 / 여행","just":"그저 / 방금","kind":"친절한 / 종류","kinds":"종류들","korean":"한국의 / 한국어","lab":"실험실 / 연구실","large":"큰","last":"지난 / 마지막의","lecture":"강의","lectures":"강의들","led":"이끌었다","like":"좋아하다 / ~같은","liked":"좋아했다","lobby":"로비","location":"위치 / 장소","looks":"~해 보인다","lot":"많음","main":"주요한","make":"만들다","makes":"만든다","making":"만드는","management":"관리 / 경영","materials":"자료 / 재료","meal":"식사","media":"미디어 / 매체","members":"회원들 / 구성원들","mind":"마음 / 정신","minutes":"분","monday":"월요일","more":"더","morning":"아침","most":"가장 / 대부분","moved":"옮겨졌다 / 이동했다","much":"많은","name":"이름","near":"가까운","nearby":"근처의","need":"필요하다","new":"새로운","next":"다음의","night":"밤","nine":"아홉","note":"메모 / 메모하다","object":"물체 / 반대하다","offering":"제공하는","on":"~위에 / ~에","online":"온라인의","open":"열린 / 열다","operate":"운영하다 / 운행하다","ordered":"주문했다","organized":"정리된 / 체계적인","orientation":"오리엔테이션 / 신입 교육","other":"다른","others":"다른 사람들","own":"자신의","pace":"속도 / 페이스","painting":"그림 / 회화","pair":"한 쌍","park":"공원 / 주차하다","parking":"주차","part":"파트 / 부분","participants":"참가자들","past":"과거 / 지난","patterns":"패턴 / 무늬","paved":"포장된","peak":"혼잡 시간대 / 정점","per":"~당","percent":"퍼센트","phone":"전화기","photography":"사진 촬영","place":"장소","planning":"계획 / 기획","pleasant":"쾌적한 / 기분 좋은","please":"부디 / 기쁘게 하다","pollution":"오염","pottery":"도예 / 도자기","printing":"인쇄하는","problem":"문제","problems":"문제들","public":"공공의 / 대중의","quality":"품질","question":"질문","rate":"비율 / 요금","read":"읽다","really":"정말로 / 진짜","recommended":"추천되는","reduces":"줄이다","registration":"등록 / 접수","relaxed":"편안한 / 여유로운","reports":"보고서들","required":"필수의 / 요구되는","ride":"탑승 / 이동","rolling":"굴리는 / 끄는","room":"방","rooms":"방들","routes":"노선들","saturday":"토요일","saves":"절약하다","saving":"절약하는","seafood":"해산물","season":"계절 / 시즌","second":"두 번째","senior":"선배 / 상급의","service":"서비스","sessions":"세션 / 시간","set":"정하다 / 세트","setup":"설정 / 준비","share":"공유하다 / 나누다","shipping":"배송","shoes":"신발","shop":"가게 / 쇼핑하다","shoppers":"쇼핑객들","show":"보여주다 / 쇼","shown":"보여진","shows":"프로그램 / 쇼","shuttle":"셔틀버스","similar":"비슷한","skills":"기술 / 역량","smart":"똑똑한 / 스마트한","smartphone":"스마트폰","solution":"해결책","solve":"해결하다","something":"무언가","spacious":"넓은 / 탁 트인","speaker":"화자 / 발표자","speaking":"말하기","special":"특별한","specific":"구체적인","spelling":"철자","spending":"지출 / 쓰는 것","starlight":"별빛","start":"시작하다","starting":"시작하는","stations":"역 / 정거장","stay":"머무르다 / 유지하다","still":"여전히","store":"가게 / 매장","streaming":"스트리밍(실시간 시청)","strolling":"거닐고 있는","studio":"스튜디오 / 작업실","subway":"지하철","suggestions":"제안들","suitcase":"여행 가방 / 캐리어","suits":"어울리다 / 정장","sunny":"화창한","sure":"확실한 / 물론","surrounded":"둘러싸인","tasks":"업무들","taught":"가르쳤다","teammates":"팀원들","tell":"말하다","terminal":"터미널","thank":"감사하다","the":"그 (정관사)","theaters":"영화관들","third":"세 번째","thirty":"서른 / 30","three":"셋 / 3","throughout":"~내내 / 전반에 걸쳐","ticket":"표 / 티켓","tight":"촉박한 / 빡빡한","times":"횟수 / 시간","tips":"팁 / 요령","to":"~로 / ~하기 위해","together":"함께","tools":"도구들","topic":"주제","toward":"~쪽으로","trail":"산책로 / 오솔길","train":"기차 / 훈련하다","training":"교육 / 훈련","travelers":"여행객들","trees":"나무들","twenty":"20 / 스물","two":"둘","until":"~까지","unwind":"긴장을 풀다 / 쉬다","using":"사용하는","visit":"방문하다","visited":"방문했다","visiting":"방문하는","waiting":"기다리는","walking":"걷는","want":"원하다","warm":"따뜻한","watch":"보다 / 시청하다","watched":"시청했다 / 보았다","watercolor":"수채화","way":"방법 / 길","wear":"입다 / 착용하다","week":"주","welcome":"환영하다","went":"갔다","what":"무엇","while":"~하는 동안","windows":"창문들","winter":"겨울","wireless":"무선의","wish":"바라다","without":"~없이","word":"단어","work":"일 / 일하다","worked":"일했다","workers":"근로자들","working":"일하는","workshops":"워크숍","wrapping":"포장하는","year":"연도 / 해","young":"젊은"};
-const PRON_KO = {"accommodate":"어커머데이트","accomplish":"어컴플리시","adjacent":"어제이선트","affordable":"어포더블","alternative":"올터너티브","anticipate":"앤티시페이트","approachable":"어프로처블","attentive":"어텐티브","beneficial":"베너피셜","collaborate":"컬래버레이트","commute":"커뮤트","commuting":"커뮤팅","compensate":"컴펀세이트","comprehensive":"컴프리헨시브","concentrate":"컨선트레이트","confidential":"컨피덴셜","congestion":"컨제스천","considerable":"컨시더러블","consistent":"컨시스턴트","consult":"컨설트","contemporary":"컨템퍼러리","contribute":"컨트리뷰트","coordinate":"코오디네이트","customize":"커스터마이즈","dedicated":"데디케이티드","demonstrate":"데먼스트레이트","dependable":"디펜더블","determine":"디터민","distraction":"디스트랙션","distractions":"디스트랙션즈","diverse":"다이버스","drastically":"드래스티컬리","efficiency":"이피션시","efficient":"이피션트","efficiently":"이피션틀리","effective":"이펙티브","eliminate":"일루미네이트","emphasize":"엠퍼사이즈","enhance":"인핸스","ensure":"인슈어","enthusiastic":"인수지애스틱","essential":"이센셜","establish":"이스태블리시","evaluate":"이밸류에이트","exceed":"익시드","exceptional":"익셉셔널","expand":"익스팬드","flexible":"플렉서블","foster":"포스터","frustrated":"프러스트레이티드","fulfill":"풀필","guarantee":"개런티","hesitate":"헤지테이트","implement":"임플리먼트","incentive":"인센티브","incorporate":"인코퍼레이트","indicate":"인디케이트","inevitable":"이네비터블","initiative":"이니셔티브","innovative":"이노베이티브","interact":"인터랙트","interfere":"인터피어","maintain":"메인테인","maximize":"맥시마이즈","minimize":"미니마이즈","motivate":"모티베이트","negotiate":"니고시에이트","notify":"노티파이","obstacle":"옵스터클","obtain":"옵테인","opportunity":"아퍼튜니티","optimize":"옵티마이즈","overcome":"오버컴","overwhelmed":"오버웰름드","participate":"파티시페이트","perspective":"퍼스펙티브","persuade":"퍼스웨이드","postpone":"포스트폰","practical":"프랙티컬","prioritize":"프라이어러타이즈","productivity":"프로덕티비티","prohibit":"프로히빗","promote":"프로모트","punctual":"펑추얼","qualified":"퀄리파이드","reasonable":"리즈너블","recommend":"레커멘드","reduction":"리덕션","reliable":"릴라이어블","reluctant":"릴럭턴트","reputation":"레퓨테이션","resolve":"리졸브","resourceful":"리소스풀","restriction":"리스트릭션","revise":"리바이즈","significant":"시그니피컨트","simultaneously":"사멀테이니어슬리","sophisticated":"소피스티케이티드","streamline":"스트림라인","substantial":"섭스탠셜","sufficient":"서피션트","summarize":"서머라이즈","sustainable":"서스테이너블","temporary":"템퍼러리","transparent":"트랜스패런트","utilize":"유틸라이즈","versatile":"버서타일","vital":"바이탈","auditorium":"오디토리엄","ingredients":"인그리디언츠","appears":"어피어즈","especially":"이스페셜리","energetic":"에너제틱","relieve":"릴리브","necessities":"네세서티즈","colleagues":"컬리그즈","proceed":"프로시드","cooperation":"코아퍼레이션","access":"액세스","maintenance":"메인터넌스","patrons":"페이트런즈","atmosphere":"애트머스피어","inconvenience":"인컨비니언스","apologize":"어폴러자이즈","schedule":"스케줄","scheduled":"스케줄드","available":"어베일러블","prefer":"프리퍼","personally":"퍼스널리","strongly":"스트롱리","environment":"인바이런먼트","convenient":"컨비니언트","convenience":"컨비니언스","celebrate":"셀러브레이트","brainstorming":"브레인스토밍","registration":"레지스트레이션","participants":"파티시펀츠","pleasant":"플레전트","spacious":"스페이셔스","freshness":"프레시니스","comparison":"컴패리즌","presentation":"프레젠테이션","workshop":"워크숍","workshops":"워크숍스","conference":"컨퍼런스","department":"디파트먼트","employee":"임플로이","employees":"임플로이즈","customer":"커스터머","customers":"커스터머즈","delivery":"딜리버리","delivered":"딜리버드","purchase":"퍼처스","exchange":"익스체인지","refund":"리펀드","discount":"디스카운트","receipt":"리시트","groceries":"그로서리즈","vegetables":"베지터블즈","restaurant":"레스토랑","supermarket":"수퍼마켓","exercise":"엑서사이즈","exercising":"엑서사이징","routine":"루틴","refreshed":"리프레시드","disappointed":"디서포인티드","satisfied":"새티스파이드","comfortable":"컴퍼터블","peaceful":"피스풀","relaxing":"릴랙싱","helpful":"헬프풀","useful":"유즈풀","important":"임포턴트","necessary":"네세서리","expensive":"익스펜시브","dangerous":"데인저러스","delicious":"딜리셔스","healthy":"헬시","usually":"유주얼리","occasionally":"어케이저널리","frequently":"프리퀀틀리","frequent":"프리퀀트","instead":"인스테드","therefore":"데어포","however":"하우에버","although":"올도우","overall":"오버롤","foreground":"포그라운드","background":"백그라운드","escalator":"에스컬레이터","suitcase":"수트케이스","passengers":"패신저즈","passenger":"패신저","travelers":"트래블러즈","terminal":"터미널","boarding":"보딩","admission":"어드미션","advance":"어드밴스","instructor":"인스트럭터","pottery":"포터리","watercolor":"워터컬러","photography":"포토그래피","communication":"커뮤니케이션","financial":"파이낸셜","management":"매니지먼트","planning":"플래닝","location":"로케이션","central":"센트럴","certainly":"서튼리","throughout":"쓰루아웃","teammates":"팀메이츠","solutions":"솔루션즈","solution":"솔루션","creative":"크리에이티브","collaborative":"컬래버러티브","deadline":"데드라인","overtime":"오버타임","whiteboard":"화이트보드","laptop":"랩톱","smartphone":"스마트폰"};
+const PASSAGE_DICT = {"marvel":"마블","comics":"만화 / 코믹스","relieve":"완화하다 / 해소하다","watched":"보았다 (watch 과거)","stress":"스트레스","regarding":"~에 관하여","really":"정말 / 실제로","help":"도움이 되다 / 돕다","movies":"영화들","movie":"영화","about":"~에 대해 / 약","admission":"입장 / 입장료","advance":"사전 / 미리","after":"~후에","afternoon":"오후","again":"다시","ago":"~전에","air":"공기 / 방송하다","airport":"공항","all":"모든","allow":"허용하다","alone":"혼자","also":"또한","among":"~사이에","and":"~와 / 그리고","another":"또 다른","any":"어떤","anything":"무엇이든","art":"미술 / 예술","asleep":"잠든","at":"~에서 / ~에","athletic":"운동용의","attention":"주의 / 주목","auditorium":"강당 / 대강당","avoid":"피하다","away":"떨어져","badge":"출입증 / 배지","bank":"은행","been":"~였었다 / ~되어 왔다","before":"~전에","behind":"~뒤에","beige":"베이지색","beside":"~옆에","better":"더 나은","biggest":"가장 큰","boarding":"탑승","book":"책 / 예약하다","both":"둘 다","bought":"샀다 (buy 과거)","brainstorming":"브레인스토밍 / 아이디어 회의","briefing":"브리핑 / 설명회","bring":"가져오다","buy":"사다","by":"~에 의해 / ~까지","cafeteria":"구내식당","calm":"차분한","card":"카드","carry":"들고 가다 / 나르다","celebrate":"축하하다 / 기념하다","central":"중앙의 / 중심의","certainly":"물론이죠 / 확실히","check":"확인하다 / 점검하다","checking":"확인하는","choosing":"선택하는","chunking":"의미 단위로 끊어 말하기","city":"도시","class":"수업","classes":"수업들","clear":"맑은 / 비우다 / 명확한","closed":"닫힌","clothes":"옷 / 의류","clothing":"의류","coats":"코트","code":"코드 / 규칙","collections":"컬렉션 / 모음","communication":"소통 / 의사소통","commuters":"통근자들","comparison":"비교","complex":"복잡한","consider":"고려하다","convenience":"편의 / 편리함","conversation":"대화","core":"핵심","counter":"카운터 / 계산대","coworkers":"동료들","credit":"신용","crowded":"붐비는","cup":"컵","daily":"매일의 / 일상의","dark":"어두운","day":"날 / 하루","days":"며칠 / 날들","definitely":"분명히 / 확실히","desk":"책상","different":"다른","digital":"디지털의","distance":"거리 / 먼 곳","dividing":"나누는","doing":"하는 것","dress":"옷 / 입다","driving":"운전하는 것","easier":"더 쉬운","eat":"먹다","end":"끝 / 종료","energy":"에너지","environmentally":"친환경적으로","escalator":"에스컬레이터","evening":"저녁","event":"행사 / 이벤트","every":"매 / 모든","everyday":"매일의 / 일상의","exercising":"운동하는 것","express":"표현하다","factor":"요인 / 요소","fall":"떨어지다 / 가을","faster":"더 빠른","fee":"요금 / 참가비","feel":"느끼다","few":"적은 / 몇몇의","financial":"재무 / 금융의","find":"찾다","finish":"끝내다","finishing":"마무리하는","first":"첫 번째 / 먼저","fit":"맞다 / 건강한","floor":"층 / 바닥","focused":"집중한","free":"무료의 / 자유로운","frequent":"빈번한 / 잦은","freshness":"신선함","friday":"금요일","friendly":"친절한","fuzzy":"보송보송한 / 흐릿한","gas":"휘발유 / 기름값","gate":"탑승구 / 문","gift":"선물","give":"주다","glass":"유리 / 잔","going":"가는","good":"좋은","green":"초록색 / 친환경의","gym":"헬스장","had":"가졌었다","hall":"홀 / 강당","happening":"일어나고 있는","has":"가지고 있다","having":"가지고 있는","heading":"향하는","headphones":"헤드폰","heard":"들었다","heavy":"심한 / 무거운","held":"열린 / 잡은","helped":"도왔다","helps":"도움이 되다","holiday":"휴일 / 연휴","hosted":"주최된","hosting":"주최하는","hour":"시간","iced":"아이스 / 차가운","ideas":"아이디어들","improves":"향상시키다","in":"~안에 / ~에서","included":"포함된","individual":"개인의 / 개별적인","instructor":"강사","interested":"관심이 있는","intranet":"사내망 / 인트라넷","iron":"철 / 다리미","it":"그것","italian":"이탈리아의","items":"품목들 / 물건들","jacket":"재킷","join":"참여하다 / 합류하다","journey":"여정 / 여행","just":"그저 / 방금","kind":"친절한 / 종류","kinds":"종류들","korean":"한국의 / 한국어","lab":"실험실 / 연구실","large":"큰","last":"지난 / 마지막의","lecture":"강의","lectures":"강의들","led":"이끌었다","like":"좋아하다 / ~같은","liked":"좋아했다","lobby":"로비","location":"위치 / 장소","looks":"~해 보인다","lot":"많음","main":"주요한","make":"만들다","makes":"만든다","making":"만드는","management":"관리 / 경영","materials":"자료 / 재료","meal":"식사","media":"미디어 / 매체","members":"회원들 / 구성원들","mind":"마음 / 정신","minutes":"분","monday":"월요일","more":"더","morning":"아침","most":"가장 / 대부분","moved":"옮겨졌다 / 이동했다","much":"많은","name":"이름","near":"가까운","nearby":"근처의","need":"필요하다","new":"새로운","next":"다음의","night":"밤","nine":"아홉","note":"메모 / 메모하다","object":"물체 / 반대하다","offering":"제공하는","on":"~위에 / ~에","online":"온라인의","open":"열린 / 열다","operate":"운영하다 / 운행하다","ordered":"주문했다","organized":"정리된 / 체계적인","orientation":"오리엔테이션 / 신입 교육","other":"다른","others":"다른 사람들","own":"자신의","pace":"속도 / 페이스","painting":"그림 / 회화","pair":"한 쌍","park":"공원 / 주차하다","parking":"주차","part":"파트 / 부분","participants":"참가자들","past":"과거 / 지난","patterns":"패턴 / 무늬","paved":"포장된","peak":"혼잡 시간대 / 정점","per":"~당","percent":"퍼센트","phone":"전화기","photography":"사진 촬영","place":"장소","planning":"계획 / 기획","pleasant":"쾌적한 / 기분 좋은","please":"부디 / 기쁘게 하다","pollution":"오염","pottery":"도예 / 도자기","printing":"인쇄하는","problem":"문제","problems":"문제들","public":"공공의 / 대중의","quality":"품질","question":"질문","rate":"비율 / 요금","read":"읽다","really":"정말로 / 진짜","recommended":"추천되는","reduces":"줄이다","registration":"등록 / 접수","relaxed":"편안한 / 여유로운","reports":"보고서들","required":"필수의 / 요구되는","ride":"탑승 / 이동","rolling":"굴리는 / 끄는","room":"방","rooms":"방들","routes":"노선들","saturday":"토요일","saves":"절약하다","saving":"절약하는","seafood":"해산물","season":"계절 / 시즌","second":"두 번째","senior":"선배 / 상급의","service":"서비스","sessions":"세션 / 시간","set":"정하다 / 세트","setup":"설정 / 준비","share":"공유하다 / 나누다","shipping":"배송","shoes":"신발","shop":"가게 / 쇼핑하다","shoppers":"쇼핑객들","show":"보여주다 / 쇼","shown":"보여진","shows":"프로그램 / 쇼","shuttle":"셔틀버스","similar":"비슷한","skills":"기술 / 역량","smart":"똑똑한 / 스마트한","smartphone":"스마트폰","solution":"해결책","solve":"해결하다","something":"무언가","spacious":"넓은 / 탁 트인","speaker":"화자 / 발표자","speaking":"말하기","special":"특별한","specific":"구체적인","spelling":"철자","spending":"지출 / 쓰는 것","starlight":"별빛","start":"시작하다","starting":"시작하는","stations":"역 / 정거장","stay":"머무르다 / 유지하다","still":"여전히","store":"가게 / 매장","streaming":"스트리밍(실시간 시청)","strolling":"거닐고 있는","studio":"스튜디오 / 작업실","subway":"지하철","suggestions":"제안들","suitcase":"여행 가방 / 캐리어","suits":"어울리다 / 정장","sunny":"화창한","sure":"확실한 / 물론","surrounded":"둘러싸인","tasks":"업무들","taught":"가르쳤다","teammates":"팀원들","tell":"말하다","terminal":"터미널","thank":"감사하다","the":"그 (정관사)","theaters":"영화관들","third":"세 번째","thirty":"서른 / 30","three":"셋 / 3","throughout":"~내내 / 전반에 걸쳐","ticket":"표 / 티켓","tight":"촉박한 / 빡빡한","times":"횟수 / 시간","tips":"팁 / 요령","to":"~로 / ~하기 위해","together":"함께","tools":"도구들","topic":"주제","toward":"~쪽으로","trail":"산책로 / 오솔길","train":"기차 / 훈련하다","training":"교육 / 훈련","travelers":"여행객들","trees":"나무들","twenty":"20 / 스물","two":"둘","until":"~까지","unwind":"긴장을 풀다 / 쉬다","using":"사용하는","visit":"방문하다","visited":"방문했다","visiting":"방문하는","waiting":"기다리는","walking":"걷는","want":"원하다","warm":"따뜻한","watch":"보다 / 시청하다","watched":"시청했다 / 보았다","watercolor":"수채화","way":"방법 / 길","wear":"입다 / 착용하다","week":"주","welcome":"환영하다","went":"갔다","what":"무엇","while":"~하는 동안","windows":"창문들","winter":"겨울","wireless":"무선의","wish":"바라다","without":"~없이","word":"단어","work":"일 / 일하다","worked":"일했다","workers":"근로자들","working":"일하는","workshops":"워크숍","wrapping":"포장하는","year":"연도 / 해","young":"젊은"};
+const PRON_KO = {"accommodate":"어커머데이트","accomplish":"어컴플리시","adjacent":"어제이선트","affordable":"어포더블","alternative":"올터너티브","anticipate":"앤티시페이트","approachable":"어프로처블","attentive":"어텐티브","beneficial":"베너피셜","collaborate":"컬래버레이트","commute":"커뮤트","commuting":"커뮤팅","compensate":"컴펀세이트","comprehensive":"컴프리헨시브","concentrate":"컨선트레이트","confidential":"컨피덴셜","congestion":"컨제스천","considerable":"컨시더러블","consistent":"컨시스턴트","consult":"컨설트","contemporary":"컨템퍼러리","contribute":"컨트리뷰트","coordinate":"코오디네이트","customize":"커스터마이즈","dedicated":"데디케이티드","demonstrate":"데먼스트레이트","dependable":"디펜더블","determine":"디터민","distraction":"디스트랙션","distractions":"디스트랙션즈","diverse":"다이버스","drastically":"드래스티컬리","efficiency":"이피션시","efficient":"이피션트","efficiently":"이피션틀리","effective":"이펙티브","eliminate":"일루미네이트","emphasize":"엠퍼사이즈","enhance":"인핸스","ensure":"인슈어","enthusiastic":"인수지애스틱","essential":"이센셜","establish":"이스태블리시","evaluate":"이밸류에이트","exceed":"익시드","exceptional":"익셉셔널","expand":"익스팬드","flexible":"플렉서블","foster":"포스터","frustrated":"프러스트레이티드","fulfill":"풀필","guarantee":"개런티","hesitate":"헤지테이트","implement":"임플리먼트","incentive":"인센티브","incorporate":"인코퍼레이트","indicate":"인디케이트","inevitable":"이네비터블","initiative":"이니셔티브","innovative":"이노베이티브","interact":"인터랙트","interfere":"인터피어","maintain":"메인테인","maximize":"맥시마이즈","minimize":"미니마이즈","motivate":"모티베이트","negotiate":"니고시에이트","notify":"노티파이","obstacle":"옵스터클","obtain":"옵테인","opportunity":"오퍼튜니티","optimize":"옵티마이즈","overcome":"오버컴","overwhelmed":"오버웰름드","participate":"파티시페이트","perspective":"퍼스펙티브","persuade":"퍼스웨이드","postpone":"포스트폰","practical":"프랙티컬","prioritize":"프라이어러타이즈","productivity":"프로덕티비티","prohibit":"프로히빗","promote":"프로모트","punctual":"펑추얼","qualified":"퀄리파이드","reasonable":"리즈너블","recommend":"레커멘드","reduction":"리덕션","reliable":"릴라이어블","reluctant":"릴럭턴트","reputation":"레퓨테이션","resolve":"리졸브","resourceful":"리소스풀","restriction":"리스트릭션","revise":"리바이즈","significant":"시그니피컨트","simultaneously":"사멀테이니어슬리","sophisticated":"소피스티케이티드","streamline":"스트림라인","substantial":"섭스탠셜","sufficient":"서피션트","summarize":"서머라이즈","sustainable":"서스테이너블","temporary":"템퍼러리","transparent":"트랜스패런트","utilize":"유틸라이즈","versatile":"버서타일","vital":"바이탈","auditorium":"오디토리엄","ingredients":"인그리디언츠","appears":"어피어즈","especially":"이스페셜리","energetic":"에너제틱","relieve":"릴리브","necessities":"네세서티즈","colleagues":"컬리그즈","proceed":"프로시드","cooperation":"코아퍼레이션","access":"액세스","maintenance":"메인터넌스","patrons":"페이트런즈","atmosphere":"애트머스피어","inconvenience":"인컨비니언스","apologize":"어폴러자이즈","schedule":"스케줄","scheduled":"스케줄드","available":"어베일러블","prefer":"프리퍼","personally":"퍼스널리","strongly":"스트롱리","environment":"인바이런먼트","convenient":"컨비니언트","convenience":"컨비니언스","celebrate":"셀러브레이트","brainstorming":"브레인스토밍","registration":"레지스트레이션","participants":"파티시펀츠","pleasant":"플레전트","spacious":"스페이셔스","freshness":"프레시니스","comparison":"컴패리즌","presentation":"프레젠테이션","workshop":"워크숍","workshops":"워크숍스","conference":"컨퍼런스","department":"디파트먼트","employee":"임플로이","employees":"임플로이즈","customer":"커스터머","customers":"커스터머즈","delivery":"딜리버리","delivered":"딜리버드","purchase":"퍼처스","exchange":"익스체인지","refund":"리펀드","discount":"디스카운트","receipt":"리시트","groceries":"그로서리즈","vegetables":"베지터블즈","restaurant":"레스토랑","supermarket":"수퍼마켓","exercise":"엑서사이즈","exercising":"엑서사이징","routine":"루틴","refreshed":"리프레시드","disappointed":"디서포인티드","satisfied":"새티스파이드","comfortable":"컴퍼터블","peaceful":"피스풀","relaxing":"릴랙싱","helpful":"헬프풀","useful":"유즈풀","important":"임포턴트","necessary":"네세서리","expensive":"익스펜시브","dangerous":"데인저러스","delicious":"딜리셔스","healthy":"헬시","usually":"유주얼리","occasionally":"어케이저널리","frequently":"프리퀀틀리","frequent":"프리퀀트","instead":"인스테드","therefore":"데어포","however":"하우에버","although":"올도우","overall":"오버롤","foreground":"포그라운드","background":"백그라운드","escalator":"에스컬레이터","suitcase":"수트케이스","passengers":"패신저즈","passenger":"패신저","travelers":"트래블러즈","terminal":"터미널","boarding":"보딩","admission":"어드미션","advance":"어드밴스","instructor":"인스트럭터","pottery":"포터리","watercolor":"워터컬러","photography":"포토그래피","communication":"커뮤니케이션","financial":"파이낸셜","management":"매니지먼트","planning":"플래닝","location":"로케이션","central":"센트럴","certainly":"서튼리","throughout":"쓰루아웃","teammates":"팀메이츠","solutions":"솔루션즈","solution":"솔루션","creative":"크리에이티브","collaborative":"컬래버러티브","deadline":"데드라인","overtime":"오버타임","whiteboard":"화이트보드","laptop":"랩탑","smartphone":"스마트폰","accessories":"액세서리즈","advantage":"어드밴티지","badge":"배지","benefits":"베너피츠","briefing":"브리핑","community":"커뮤니티","compared":"컴페어드","depart":"디파트","details":"디테일즈","discussing":"디스커싱","entrance":"엔트런스","jogging":"조깅","orientation":"오리엔테이션","perfectly":"퍼펙틀리","platform":"플랫폼","productive":"프로덕티브","reviews":"리뷰즈","session":"세션","sweater":"스웨터","twice":"트와이스","weekend":"위켄드","wooden":"우든","movie":"무비","movies":"무비즈","stress":"스트레스","marvel":"마블","comics":"코믹스","friend":"프렌드","friends":"프렌즈","watch":"와치","watching":"와칭","watched":"와치드","meeting":"미팅","airport":"에어포트","subway":"서브웨이","station":"스테이션","service":"서비스","experience":"익스피리언스","definitely":"데피니틀리","workout":"워크아웃","running":"러닝","swimming":"스위밍","travel":"트래블","music":"뮤직","hobby":"하비","vacation":"베케이션","rest":"레스트","coffee":"커피","morning":"모닝","afternoon":"애프터눈","evening":"이브닝","night":"나이트","today":"투데이","tomorrow":"투모로우","yesterday":"예스터데이","library":"라이브러리","office":"오피스","building":"빌딩","museum":"뮤지엄","theater":"시어터","cinema":"시네마","concert":"콘서트","festival":"페스티벌","seminar":"세미나","training":"트레이닝","program":"프로그램","project":"프로젝트","manager":"매니저","company":"컴퍼니","business":"비즈니스","colleague":"컬리그","interview":"인터뷰","product":"프로덕트","quality":"퀄리티","price":"프라이스","prices":"프라이시즈","coupon":"쿠폰","package":"패키지","ticket":"티켓","tickets":"티케츠","reserve":"리저브","reservation":"레저베이션","cancel":"캔슬","confirm":"컨펌","interesting":"인터레스팅","favorite":"페이버릿","popular":"파퓰러","famous":"페이머스","special":"스페셜","happy":"해피","relaxed":"릴랙스트","tired":"타이어드","busy":"비지","free":"프리","weather":"웨더","sunny":"써니","rainy":"레이니","cloudy":"클라우디","breakfast":"브렉퍼스트","lunch":"런치","dinner":"디너","shopping":"쇼핑","clothes":"클로즈","jacket":"재킷","shirt":"셔츠","shoes":"슈즈","glasses":"글래시즈","camera":"카메라","phone":"폰","computer":"컴퓨터","internet":"인터넷","website":"웹사이트","online":"온라인","offline":"오프라인","mobile":"모바일","screen":"스크린"};
+function approxKoreanPron(word) {
+  let s = String(word || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (!s) return "";
+  // Common English chunks -> natural short Korean syllables
+  const chunks = [
+    [/tion$/, "션"], [/sion$/, "전"], [/tious$/, "셔스"], [/cious$/, "셔스"],
+    [/ment$/, "먼트"], [/ness$/, "니스"], [/able$/, "어블"], [/ible$/, "이블"],
+    [/ful$/, "풀"], [/less$/, "리스"], [/ing$/, "잉"], [/ed$/, "드"],
+    [/ight/, "아이트"], [/ough/, "오"], [/augh/, "오"], [/ph/, "ㅍ"], [/sh/, "ㅅ"],
+    [/ch/, "ㅊ"], [/th/, "ㅅ"], [/qu/, "ㅋ"], [/ck/, "ㄱ"], [/wh/, "ㅇ"],
+    [/ee/, "ㅣ"], [/ea/, "ㅣ"], [/oo/, "ㅜ"], [/ou/, "ㅏ"], [/ow/, "ㅗ"],
+    [/ai/, "ㅔ"], [/ay/, "ㅔ"], [/oi/, "ㅗ"], [/oy/, "ㅗ"], [/au/, "ㅗ"], [/aw/, "ㅗ"]
+  ];
+  for (const [re, rep] of chunks) s = s.replace(re, rep);
+
+  // Compose proper Hangul syllables (초성 + 중성 + optional 종성) instead of 1-letter-1-syllable!
+  const CHO = { k:15,c:15,q:15, g:0, n:2, d:3, t:16, r:5,l:5, m:6, b:7,p:17,v:7,f:17, s:9, z:12,j:12, h:18, w:11,y:11 };
+  const JUNG = { a:0, e:4, i:20, o:8, u:13 };
+  const JONG = { k:1,c:1, g:1, n:4, l:8,r:8, m:16, b:17,p:17, s:19, t:25, d:25 };
+  const CHO_LIST = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  const JONG_LIST = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  const syl = (c, v, f = 0) => String.fromCharCode(0xAC00 + c * 588 + v * 28 + f);
+
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/[가-힣]/.test(ch)) { out += ch; i++; continue; }
+    if (/[aeiou]/.test(ch)) {
+      const v = JUNG[ch];
+      let f = 0;
+      if (i + 1 < s.length && JONG[s[i + 1]] && (i + 2 >= s.length || !/[aeiou]/.test(s[i + 2]))) {
+        f = JONG[s[i + 1]];
+        i++;
+      }
+      out += syl(11, v, f);
+      i++;
+      continue;
+    }
+    const c = CHO[ch] !== undefined ? CHO[ch] : 11;
+    if (i + 1 < s.length && /[aeiou]/.test(s[i + 1])) {
+      const v = JUNG[s[i + 1]];
+      let f = 0;
+      if (i + 2 < s.length && JONG[s[i + 2]] && (i + 3 >= s.length || !/[aeiou]/.test(s[i + 3]))) {
+        f = JONG[s[i + 2]];
+        i++;
+      }
+      out += syl(c, v, f);
+      i += 2;
+    } else {
+      // Cluster consonant: short natural vowel (으 / 이 / 우)
+      const fallbackV = (ch === "s" || ch === "t" || ch === "d" || ch === "m" || ch === "n" || ch === "r" || ch === "l" || ch === "k" || ch === "p" || ch === "b") ? 18 : 20;
+      out += syl(c, fallbackV, 0);
+      i++;
+    }
+  }
+  return out;
+}
 function getKoreanPron(word) {
   const w = String(word || "").toLowerCase().trim();
   if (!w) return "";
@@ -2979,7 +3545,10 @@ function getKoreanPron(word) {
   if (w.endsWith("ed") && w.length > 3) stems.push(w.slice(0, -2), w.slice(0, -1));
   if (w.endsWith("ing") && w.length > 4) stems.push(w.slice(0, -3), w.slice(0, -3) + "e");
   for (const s of stems) { if (PRON_KO[s]) return PRON_KO[s]; }
-  return "";
+  if (w.includes(" ")) {
+    return w.split(/\s+/).map(part => getKoreanPron(part)).filter(Boolean).join(" ");
+  }
+  return approxKoreanPron(w);
 }
 function lookupWordMeaning(word) {
   const low = String(word || "").toLowerCase().trim();
@@ -3021,8 +3590,25 @@ function openWordPicker(word, el) {
   const wpPlay = document.getElementById("wp-play");
   const wpSave = document.getElementById("wp-save");
   const wpClose = document.getElementById("wp-close");
-  wpWord.textContent = word;
+  wpWord.dataset.rawWord = word;
+  wpWord.textContent = word + (getKoreanPron(word) ? ` [${getKoreanPron(word)}]` : "");
   wpKo.value = lookupWordMeaning(word);
+  if (!wpKo.value) {
+    wpKo.placeholder = "뜻 불러오는 중...";
+    fetch(`api/word-info?w=${encodeURIComponent(word)}`)
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && d.ko && wpWord.dataset.rawWord === word && !wpKo.value) {
+          wpKo.value = d.ko;
+        }
+        wpKo.placeholder = "뜻 입력 (선택)";
+      })
+      .catch(() => {
+        wpKo.placeholder = "뜻 입력 (선택)";
+      });
+  } else {
+    wpKo.placeholder = "뜻 입력 (선택)";
+  }
   const already = getMyVocab().some(v => v.en.toLowerCase() === word.toLowerCase());
   wpStatus.textContent = already ? "이미 단어장에 있음" : "단어장에 추가할까요?";
   bar.classList.remove("hidden");
@@ -3109,17 +3695,18 @@ function renderContent() {
     </div>
   `).join("");
 
-  const tableHtml = setObj.table
+  const tableObj = setObj.table || setRaw.table;
+  const tableHtml = tableObj
     ? `<div class="schedule-box">
         <div class="schedule-head">
-          <span>📋 ${setObj.table.heading}</span>
-          <span class="schedule-sub">${setObj.table.sub}</span>
+          <span>📋 ${tableObj.heading}</span>
+          <span class="schedule-sub">${tableObj.sub}</span>
         </div>
         <table class="schedule-table">
-          <thead><tr>${setObj.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
-          <tbody>${setObj.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+          <thead><tr>${tableObj.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>${tableObj.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
         </table>
-        ${setObj.table.note ? `<div class="schedule-note">${setObj.table.note}</div>` : ""}
+        ${tableObj.note ? `<div class="schedule-note">${tableObj.note}</div>` : ""}
       </div>`
     : "";
 
@@ -3203,12 +3790,12 @@ function renderContent() {
       <div class="suggest-label" id="suggest-label">영어(2글자 이상) 또는 한글(1글자 이상)을 치면 추천 단어가 떠요</div>
       <div class="suggest-bar" id="suggest-bar"></div>
       <div class="write-controls" id="write-controls-row">
-        <button class="btn btn-primary" type="button" id="submit-eval-btn">📤 제출·평가</button>
+        <button class="btn btn-primary" type="button" id="submit-eval-btn">📤 제출 · 정밀교정</button>
         <button class="btn" type="button" id="toggle-strategy-btn">💡 고득점 전략</button>
       </div>
       <div id="strategy-output" class="ai-feedback hidden" style="white-space:normal;"></div>
       <div id="grammar-output"></div>
-      ${savedFeedback && !hideFeedback ? `<div class="ai-feedback" id="feedback-box" style="white-space:normal;"><div class="ai-feedback-title">🤖 곰둘라 평가 · 첨삭 결과</div><div style="white-space:pre-wrap;">${savedFeedback}</div></div>` : ""}
+      ${savedFeedback && !hideFeedback ? `<div class="ai-feedback" id="feedback-box" style="white-space:normal;"><div class="ai-feedback-title">🤖 곰둘라 평가 · 첨삭 결과</div><div style="white-space:pre-wrap;">${tapWords(savedFeedback)}</div></div>` : ""}
     </div>
 
     <div class="card ${showAnswers ? "" : "hidden"}" id="answer-card">
@@ -3228,6 +3815,7 @@ function renderContent() {
           <button type="button" class="vocab-chip" data-vocab="${v.en.toLowerCase()}">
             <span>🔊</span>
             <span class="vocab-en">${v.en}</span>
+            <span style="font-size:11px;color:var(--accent);font-weight:700;">[${getKoreanPron(v.en)}]</span>
             <span class="vocab-ko">${v.ko}</span>
           </button>
         `).join("")}
@@ -3479,15 +4067,61 @@ function renderContent() {
     if (btn) btn.classList.add("btn-primary");
   };
 
-  document.getElementById("submit-eval-btn").onclick = () => {
-    const sOut = document.getElementById("strategy-output");
-    const sBtn = document.getElementById("toggle-strategy-btn");
-    const eBtn = document.getElementById("submit-eval-btn");
+  const eBtn = document.getElementById("submit-eval-btn");
+  if (eBtn) {
+    eBtn.onclick = async () => {
+      const sOut = document.getElementById("strategy-output");
+      const sBtn = document.getElementById("toggle-strategy-btn");
+      if (sOut) sOut.classList.add("hidden");
+      if (sBtn) sBtn.classList.remove("btn-primary");
+      const txt = (writeBox.value || "").trim();
+      if (!txt) {
+        const out = document.getElementById("grammar-output");
+        if (out) out.innerHTML = `<div class="grammar-result">먼저 영어로 답을 적어 주세요!</div>`;
+        return;
+      }
+      localStorage.setItem(draftKey, writeBox.value);
+      sessionStorage.setItem(`hide-${feedbackKey}`, "0");
+      dirtySinceEval = false;
+      eBtn.disabled = true;
+      eBtn.textContent = "⏳ 교정 중...";
+      localStorage.setItem(feedbackKey, "⏳ 정밀교정 중... 잠시만 기다려 주세요!");
+      render();
+      try {
+        const resp = await fetch("api/correct", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: txt, partId: part.id })
+        });
+        const data = await resp.json();
+        if (data && data.ok && data.feedback) {
+          localStorage.setItem(feedbackKey, data.feedback);
+        } else {
+          localStorage.setItem(feedbackKey, "⚠️ 교정 서버 응답이 늦어지고 있어요. 잠시 후 다시 눌러 주세요.");
+        }
+      } catch (err) {
+        localStorage.setItem(feedbackKey, "⚠️ 네트워크 오류로 교정을 불러오지 못했어요. 다시 시도해 주세요.");
+      }
+      render();
+    };
+  }
+  if (false) {
+    const submitLink = null;
     if (sOut) sOut.classList.add("hidden");
     if (sBtn) sBtn.classList.remove("btn-primary");
     if (eBtn) eBtn.classList.add("btn-primary");
+    const txt = (writeBox.value || "").trim();
+    if (!txt) {
+      ev.preventDefault();
+      const out = document.getElementById("grammar-output");
+      if (out) out.innerHTML = `<div class="grammar-result">먼저 영어로 답을 적어 주세요!</div>`;
+      return;
+    }
     localStorage.setItem(draftKey, writeBox.value);
-    const txt = writeBox.value.trim();
+    sessionStorage.setItem(`hide-${feedbackKey}`, "0");
+    dirtySinceEval = false;
+    localStorage.setItem(feedbackKey, "⏳ 정밀교정 요청됨 · 곰둘라가 스펠링·관사·시제·표현을 꼼꼼히 확인하고 곧 저장해 드려요!");
+    return;
     const out = document.getElementById("grammar-output");
     if (!txt) {
       out.innerHTML = `<div class="grammar-result">먼저 영어로 답을 적어 주세요!</div>`;
@@ -3623,7 +4257,10 @@ function renderQnaBox() {
     box.innerHTML = "";
     return;
   }
-  box.innerHTML = `<div class="ai-feedback" style="margin-top:12px;white-space:normal;"><div class="ai-feedback-title">💬 곰둘라 질문 답변</div><div style="white-space:pre-wrap;">${qnaText}</div></div>`;
+  box.innerHTML = `<div class="ai-feedback" style="margin-top:12px;white-space:normal;"><div class="ai-feedback-title">💬 곰둘라 질문 답변</div><div style="white-space:pre-wrap;">${tapWords(qnaText)}</div></div>`;
+  box.querySelectorAll(".tap-word").forEach(w => {
+    w.onclick = () => openWordPicker(w.dataset.tapWord, w);
+  });
 }
 
 function render() {
@@ -3638,18 +4275,23 @@ function render() {
   try { renderQnaBox(); } catch (e) { console.error(e); }
 }
 
-document.getElementById("spd-slow").onclick = function () {
-  rate = 0.85;
+function updateSpeedUI() {
+  const el = document.getElementById("spd-val");
+  if (el) el.textContent = rate.toFixed(2).replace(/\.00$/, ".0").replace(/(\.\d)0$/, "$1") + "x";
   if (currentAudio) currentAudio.playbackRate = rate;
-  this.classList.add("active");
-  document.getElementById("spd-norm").classList.remove("active");
+  if (typeof activeAudio !== "undefined" && activeAudio) activeAudio.playbackRate = rate;
+  sessionStorage.setItem("toeic-rate", String(rate));
+}
+rate = Math.min(1.5, Math.max(0.6, parseFloat(sessionStorage.getItem("toeic-rate") || "1.0") || 1.0));
+document.getElementById("spd-minus").onclick = function () {
+  rate = Math.max(0.6, Math.round((rate - 0.1) * 10) / 10);
+  updateSpeedUI();
 };
-document.getElementById("spd-norm").onclick = function () {
-  rate = 1.0;
-  if (currentAudio) currentAudio.playbackRate = rate;
-  this.classList.add("active");
-  document.getElementById("spd-slow").classList.remove("active");
+document.getElementById("spd-plus").onclick = function () {
+  rate = Math.min(1.5, Math.round((rate + 0.1) * 10) / 10);
+  updateSpeedUI();
 };
+updateSpeedUI();
 
 render();
 </script>
