@@ -1,0 +1,3657 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>토익스피킹 매일 기출</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #141824;
+    --muted: #5d6679;
+    --line: #e4e7f0;
+    --accent: #2457f5;
+    --accent-soft: #eaf0ff;
+    --good: #118a55;
+    --good-soft: #e6f6ee;
+    --warn: #c45b00;
+    --warn-soft: #fff2e6;
+    --bad: #c93434;
+    --bad-soft: #fdecec;
+    --shadow: 0 2px 10px rgba(20, 24, 36, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f121a;
+      --card: #181d2a;
+      --ink: #f1f4fb;
+      --muted: #98a2b8;
+      --line: #272f42;
+      --accent: #638cff;
+      --accent-soft: rgba(99, 140, 255, 0.16);
+      --good: #34c784;
+      --good-soft: rgba(52, 199, 132, 0.15);
+      --warn: #ff9c47;
+      --warn-soft: rgba(255, 156, 71, 0.15);
+      --bad: #ff6b6b;
+      --bad-soft: rgba(255, 107, 107, 0.15);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(80px + env(safe-area-inset-bottom));
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 3px 0 0;
+  }
+  .speed-toggle {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .speed-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .speed-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    justify-content: space-between;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 7px 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+  }
+  .tab .dot { width: 5px; height: 5px; }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tab .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--good);
+    display: none;
+  }
+  .tab.done .dot { display: inline-block; }
+  .tab.active.done .dot { background: #fff; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .set-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .set-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .set-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .time-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .q-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .pinned-prompt {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: var(--card);
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    max-height: 30vh;
+    overflow-y: auto;
+    box-shadow: 0 6px 20px rgba(20, 24, 36, 0.14);
+  }
+  .pinned-prompt .passage-box,
+  .pinned-prompt .photo-box {
+    margin-bottom: 0;
+  }
+  .pin-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+  }
+  .pin-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pin-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .sub-tab-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sub-tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .photo-box {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+    background: var(--bg);
+  }
+  .photo-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .hidden { display: none; }
+  .passage-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 15px;
+    font-size: 16px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .passage-ko {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-playing {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #fff;
+  }
+  .btn-done {
+    background: var(--good-soft);
+    border-color: transparent;
+    color: var(--good);
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .timer-phase {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .timer-digits {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .write-area {
+    width: 100%;
+    min-height: 108px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.55;
+    resize: vertical;
+    outline: none;
+  }
+  .write-area:focus {
+    border-color: var(--accent);
+  }
+  .suggest-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0 6px;
+    font-weight: 600;
+  }
+  .suggest-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    min-height: 30px;
+  }
+  .sug-chip {
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sug-chip span {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .ai-feedback {
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-line;
+  }
+  .ai-feedback-title {
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .schedule-box {
+    margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; background: var(--card);
+  }
+  .schedule-head {
+    background: var(--accent); color: #fff; padding: 9px 12px;
+    font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .schedule-sub { font-size: 11px; font-weight: 600; opacity: 0.9; }
+  .schedule-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .schedule-table th {
+    background: var(--bg); color: var(--muted); text-align: left;
+    padding: 7px 9px; font-weight: 700; border-bottom: 1px solid var(--line);
+  }
+  .schedule-table td {
+    padding: 8px 9px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: top;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-note {
+    background: var(--bg); padding: 7px 10px; font-size: 11px;
+    color: var(--muted); border-top: 1px solid var(--line);
+  }
+  .grammar-result {
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 13px 14px;
+  }
+  .g-ok {
+    color: var(--good);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .g-fix-box {
+    background: var(--good-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .g-issue {
+    font-size: 13px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bad-soft);
+  }
+  .g-issue b { color: var(--bad); }
+  .vocab-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .vocab-chip {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .vocab-chip.playing {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .vocab-en { font-weight: 700; color: var(--ink); }
+  .vocab-ko { color: var(--muted); font-size: 11px; margin-top: 0; }
+  .pattern-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+  }
+  .pattern-item:last-child { margin-bottom: 0; }
+  .pattern-en { font-size: 13px; font-weight: 700; color: var(--accent); line-height: 1.35; }
+  .pattern-ko { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .tips-list {
+    margin: 0 0 10px;
+    padding-left: 16px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .tips-list li { margin-bottom: 4px; }
+  .sub-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 10px 0 6px;
+  }
+  .sample-item {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .sample-item:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .sample-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .status-msg { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+  .footer-cta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .write-controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .write-controls .btn,
+  .write-controls .cta-link {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 12px;
+    border-radius: 11px;
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .tap-word {
+    border-radius: 5px;
+    padding: 0 1px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .tap-word:active,
+  .tap-word.picked {
+    background: rgba(59, 130, 246, 0.25);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  #word-picker-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: calc(12px + env(safe-area-inset-top));
+    z-index: 9999;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 11px 13px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #word-picker-bar.hidden { display: none; }
+  @keyframes flipNext {
+    from { opacity: 0.25; transform: translateX(22px) rotateY(-8deg); }
+    to { opacity: 1; transform: translateX(0) rotateY(0); }
+  }
+  @keyframes flipPrev {
+    from { opacity: 0.25; transform: translateX(-22px) rotateY(8deg); }
+    to { opacity: 1; transform: translateX(0) rotateY(0); }
+  }
+  .book-card {
+    perspective: 900px;
+    padding: 16px 14px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    text-align: center;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .book-card.anim-next { animation: flipNext 0.22s ease-out; }
+  .book-card.anim-prev { animation: flipPrev 0.22s ease-out; }
+  .book-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .book-nav .set-btn:disabled { opacity: 0.35; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1 class="title">📢 토익스피킹 매일 기출</h1>
+      <p class="subtitle" style="white-space:nowrap;font-size:12px;">Part 1~5 기출 · 듣기 · 타이머 · 작문 교정</p>
+    </div>
+    <div class="speed-toggle" aria-label="재생 속도">
+      <button class="speed-btn" id="spd-slow" type="button">0.85x</button>
+      <button class="speed-btn active" id="spd-norm" type="button">1.0x</button>
+    </div>
+  </div>
+
+  <div class="date-bar" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;overflow-x:auto;">
+    <button type="button" class="set-btn" id="cal-toggle-btn" style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">📅 <span id="cal-label">12/13 (일) · Day 1</span> ▾</button>
+    <button type="button" class="set-btn" id="cram-top-btn" style="flex-shrink:0;font-weight:700;">⚡ 만능답변</button>
+    <button type="button" class="set-btn" id="vocab-top-btn" style="flex-shrink:0;font-weight:700;">📚 단어장</button>
+    <div id="date-chips" style="display:flex;gap:6px;flex-shrink:0;"></div>
+  </div>
+  <div id="cal-popup" class="card hidden" style="padding:12px;margin-bottom:12px;"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="footer-cta" id="footer-cta" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+    <span style="font-size:12px;color:var(--muted);">웹 버전 · 내 기기에만 독립 저장됩니다</span>
+  </div>
+  <div id="qna-box"></div>
+</div>
+<div id="word-picker-bar" class="hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="font-size:14px;font-weight:800;color:var(--accent);">📚 <span id="wp-word"></span></span>
+      <button type="button" class="set-btn" id="wp-play" style="padding:3px 8px;font-size:12px;">🔊 발음</button>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span id="wp-status" style="font-size:11.5px;color:var(--muted);"></span>
+      <button type="button" class="set-btn" id="wp-close" style="padding:3px 8px;font-size:12px;">✕</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <input id="wp-ko" type="text" placeholder="뜻 입력 (예: 넓은, 재료)" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;" />
+    <button type="button" class="btn btn-primary" id="wp-save" style="flex-shrink:0;padding:8px 12px;font-size:12.5px;">➕ 단어장 추가</button>
+  </div>
+</div>
+
+<script>
+const PARTS = [
+  {
+    id: "part1",
+    tab: "Part 1 · 읽기",
+    badge: "Part 1 · 지문 읽기 (Q1~2)",
+    prepSec: 45,
+    speakSec: 45,
+    sets: [
+      {
+        audioPrefix: "part1",
+        title: "도서관 안내 방송 지문",
+        promptEn: "Good morning, library patrons. Welcome to the Central City Library. Please note that our digital media lab will be closed today for scheduled maintenance. However, you can still access our book collections, study rooms, and printing stations on the second floor. If you have any questions, please visit the information desk in the main lobby. Thank you for your cooperation.",
+        promptKo: "좋은 아침입니다, 도서관 이용객 여러분. 센트럴 시티 도서관에 오신 것을 환영합니다. 오늘 디지털 미디어실은 정기 점검으로 휴관하오니 참고해 주세요. 다만 2층 도서 자료실, 열람실, 프린터 공간은 계속 이용하실 수 있습니다. 문의 사항은 메인 로비 안내 데스크로 방문해 주세요. 협조에 감사드립니다.",
+        tips: [
+          "전략 ① 첫 1문장 톤 잡기: Good morning, ~ 인사말은 밝고 또렷하게 시작하세요.",
+          "전략 ② 끊어 읽기(Chunking): patrons / Library / maintenance / floor 뒤에서 0.3초씩 쉬세요.",
+          "전략 ③ 병렬 나열 억양: book collections(↗), study rooms(↗), and printing stations(↘)."
+        ],
+        vocab: [
+          { en: "patrons", ko: "이용객들" },
+          { en: "scheduled", ko: "예정된" },
+          { en: "maintenance", ko: "정기 점검" },
+          { en: "access", ko: "이용하다" },
+          { en: "cooperation", ko: "협조" }
+        ],
+        patterns: [
+          { en: "Please note that [A] will be closed today for [B].", ko: "안내문 단골: 오늘 [B] 때문에 [A]가 휴관함을 참고해 주세요." },
+          { en: "However, you can still access [A], [B], and [C].", ko: "대안 제시: 하지만 [A], [B], [C]는 계속 이용하실 수 있습니다." }
+        ],
+        samples: [
+          {
+            label: "핵심 문장 연습 (병렬 억양)",
+            en: "You can still access our book collections, study rooms, and printing stations on the second floor.",
+            koTrans: "2층에 있는 도서 자료실, 학습실, 그리고 프린트 스테이션은 여전히 이용하실 수 있습니다.",
+            ko: "나열할 때 앞 두 개는 올리고 마지막 항목에서 내려 읽으면 자연스러워요."
+          }
+        ]
+      },
+      {
+        audioPrefix: "part1-set2",
+        title: "기차역 승강장 변경 안내",
+        promptEn: "Attention, passengers. The 3:15 express train to Busan will now depart from Platform 4 instead of Platform 2. Please check your ticket and proceed to the new platform using the escalator on your right. We apologize for any inconvenience and wish you a pleasant journey.",
+        promptKo: "승객 여러분께 안내 말씀드립니다. 오후 3시 15분 부산행 급행열차는 2번 승강장이 아닌 4번 승강장에서 출발합니다. 승차권을 확인하시고 오른쪽 에스컬레이터를 이용해 새 승강장으로 이동해 주세요. 불편을 드려 죄송하며 즐거운 여행 되시길 바랍니다.",
+        tips: [
+          "전략 ① 시간·숫자 강조: 3:15, Platform 4, Platform 2는 한 박자 천천히 또박또박 읽으세요.",
+          "전략 ② 사과 문장 톤: We apologize for any inconvenience는 차분하고 정중하게 읽으면 좋아요."
+        ],
+        vocab: [
+          { en: "passengers", ko: "승객들" },
+          { en: "depart", ko: "출발하다" },
+          { en: "platform", ko: "승강장" },
+          { en: "proceed", ko: "이동하다" },
+          { en: "inconvenience", ko: "불편" }
+        ],
+        patterns: [
+          { en: "[A] will now depart from [B] instead of [C].", ko: "변경 안내: [A]는 이제 [C] 대신 [B]에서 출발합니다." },
+          { en: "We apologize for any inconvenience.", ko: "사과 단골: 불편을 드려 대단히 죄송합니다." }
+        ],
+        samples: [
+          {
+            label: "핵심 문장 연습",
+            en: "Please check your ticket and proceed to the new platform using the escalator on your right.",
+            koTrans: "승차권을 확인하신 후 오른쪽 에스컬레이터를 이용해 새 승강장으로 이동해 주시기 바랍니다.",
+            ko: "proceed [프로시드], escalator [에스컬레이터] 발음에 유의하세요."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part2",
+    tab: "Part 2 · 사진",
+    badge: "Part 2 · 사진 묘사 (Q3~4)",
+    prepSec: 45,
+    speakSec: 30,
+    sets: [
+      {
+        audioPrefix: "part2",
+        photo: "images/part2-cafe.png",
+        title: "사진을 보고 30초 동안 묘사하거나 영어로 적어 보세요",
+        promptEn: "This picture was taken inside a cozy café. In the center of the photo, a young woman wearing a beige sweater is typing on her laptop while drinking iced coffee. In the background, two people are sitting at a wooden table and having a conversation.",
+        promptKo: "이 사진은 아늑한 카페 안에서 찍혔습니다. 사진 중앙에는 베이지색 스웨터를 입은 젊은 여성이 아이스 커피를 마시며 노트북을 치고 있습니다. 배경에는 두 사람이 나무 테이블에 앉아 대화를 나누고 있습니다.",
+        tips: [
+          "전략 ① 4단 공식 고정: [장소 한 줄] → [중심 인물(옷·동작)] → [배경 인물·사물] → [분위기 마무리].",
+          "전략 ② 현재진행형(be + -ing) 집중: 사진 속 동작은 무조건 is typing, are chatting처럼 진행형으로 말하세요.",
+          "전략 ③ 30초 꽉 채우기: 중심 인물 2문장 + 배경 1문장 + 마무리 1문장이면 딱 맞아요."
+        ],
+        vocab: [
+          { en: "foreground", ko: "앞쪽(전경)" },
+          { en: "sweater", ko: "스웨터" },
+          { en: "laptop", ko: "노트북" },
+          { en: "background", ko: "배경(뒤쪽)" },
+          { en: "atmosphere", ko: "분위기" }
+        ],
+        patterns: [
+          { en: "This picture seems to be taken inside a [place].", ko: "만능 도입: 이 사진은 [장소] 안에서 찍힌 것 같습니다." },
+          { en: "In the center, a woman in [clothes] is [verb]-ing.", ko: "인물 묘사: 중앙에 [옷차림]을 한 여성이 [동작]하고 있습니다." },
+          { en: "Overall, the atmosphere looks [adj] and [adj].", ko: "만능 마무리: 전반적으로 분위기가 [형용사]해 보입니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (30초)",
+            en: "This picture seems to be taken inside a bright, modern café. In the foreground, a woman in casual clothes is focusing on her laptop with a cup of coffee next to her. Behind her, other customers are chatting near the window. Overall, the atmosphere looks warm and relaxing.",
+            koTrans: "이 사진은 밝고 현대적인 카페 안에서 찍힌 것으로 보입니다. 앞쪽에는 편한 옷차림의 여성이 옆에 커피 한 잔을 두고 노트북에 집중하고 있습니다. 그녀 뒤쪽으로는 다른 손님들이 창가 근처에서 이야기를 나누고 있습니다. 전반적으로 분위기가 따뜻하고 여유로워 보입니다.",
+            ko: "장소 → 중심 인물 → 배경 → 분위기 순서로 깔끔하게 채운 모범 답안입니다."
+          }
+        ]
+      },
+      {
+        audioPrefix: "part2-set2",
+        photo: "images/part2-office.png",
+        title: "사무실 회의 사진 (30초 묘사 또는 작문)",
+        promptEn: "This photo was taken in a bright office meeting room. In the center, two colleagues are sitting at a table looking at a laptop together, while another person is standing near a whiteboard.",
+        promptKo: "이 사진은 밝은 사무실 회의실에서 찍혔습니다. 중앙에는 두 동료가 테이블에 앉아 함께 노트북을 보고 있고, 다른 한 명은 화이트보드 근처에 서 있습니다.",
+        tips: [
+          "전략 ① 좌우 배치 활용: On the left ~, On the right ~ 구도를 쓰면 문장이 술술 나옵니다.",
+          "전략 ② 복수 주어 수일치: two colleagues 뒤에는 반드시 are를 붙이세요 (is 쓰면 감점!)."
+        ],
+        vocab: [
+          { en: "colleagues", ko: "동료들" },
+          { en: "conference", ko: "회의" },
+          { en: "whiteboard", ko: "화이트보드" },
+          { en: "discussing", ko: "논의하는 중인" },
+          { en: "collaborative", ko: "협력적인" }
+        ],
+        patterns: [
+          { en: "On the left, two coworkers are discussing something.", ko: "왼쪽 묘사: 왼쪽에서는 두 동료가 무언가를 논의하고 있습니다." },
+          { en: "On the right, a man in a suit is standing beside a [object].", ko: "오른쪽 묘사: 오른쪽에는 정장 입은 남성이 [사물] 옆에 서 있습니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (30초)",
+            en: "This picture appears to be taken inside a modern conference room. On the left, two coworkers are discussing something while looking at a laptop screen. On the right, a man in a suit is standing beside a whiteboard. Overall, the atmosphere looks focused and collaborative.",
+            koTrans: "이 사진은 현대적인 회의실 안에서 찍힌 것으로 보입니다. 왼쪽에는 두 동료가 노트북 화면을 보며 무언가를 논의하고 있습니다. 오른쪽에는 정장을 입은 남성이 화이트보드 옆에 서 있습니다. 전반적으로 분위기가 집중되어 있고 협력적으로 보입니다.",
+            ko: "좌/우 구도 + 분위기 마무리까지 빈틈없는 답변입니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part3",
+    tab: "Part 3 · 응답",
+    badge: "Part 3 · 질문에 답하기 (Q5~7)",
+    hasQuestions: true,
+    sets: [
+      {
+        topic: "온라인 쇼핑 습관",
+        questions: [
+          {
+            qNum: "Q5",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "part3-s1-q5",
+            title: "Q5. 쇼핑 빈도와 구매 품목 (15초 답변)",
+            promptEn: "How often do you shop online, and what kinds of items do you usually buy?",
+            promptKo: "얼마나 자주 온라인 쇼핑을 하고, 주로 어떤 물건들을 사나요?",
+            tips: [
+              "전략: 15초는 두괄식 2문장 완성 (빈도 + 품목 + 간단한 이유).",
+              "팁: 첫 3초 안에 'I shop online about twice a week'를 바로 뱉으세요."
+            ],
+            vocab: [
+              { en: "necessities", ko: "생필품" },
+              { en: "convenient", ko: "편리한" },
+              { en: "usually", ko: "보통/주로" }
+            ],
+            patterns: [
+              { en: "I shop online about [twice a week].", ko: "빈도 만능: 일주일에 [두 번] 정도 온라인 쇼핑을 합니다." },
+              { en: "I usually buy [items] because it is fast and convenient.", ko: "이유 만능: 빠르고 편리해서 주로 [물건]을 삽니다." }
+            ],
+            samples: [
+              {
+                label: "Q5 모범 답변 (15초)",
+                en: "I shop online about twice a week. I usually buy daily necessities and clothes because it is much faster and more convenient than going to a store.",
+                koTrans: "저는 일주일에 두 번 정도 온라인 쇼핑을 합니다. 매장에 직접 가는 것보다 훨씬 빠르고 편리해서 주로 생필품과 옷을 삽니다.",
+                ko: "빈도 + 품목 + 이유까지 간결하고 완벽한 2문장 구성."
+              }
+            ]
+          },
+          {
+            qNum: "Q6",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "part3-s1-q6",
+            title: "Q6. 최근 온라인 구매 경험 (15초 답변)",
+            promptEn: "When was the last time you bought something online, and were you satisfied with it?",
+            promptKo: "가장 최근에 온라인으로 물건을 산 때는 언제이고, 만족스러웠나요?",
+            tips: [
+              "전략: 과거 시제 일치! bought / ordered / was satisfied.",
+              "팁: 만족한 이유로 빠른 배송(fast delivery)과 딱 맞는 핏(fit perfectly)을 쓰면 무난해요."
+            ],
+            vocab: [
+              { en: "satisfied", ko: "만족한" },
+              { en: "delivered", ko: "배송된" },
+              { en: "perfectly", ko: "완벽하게" }
+            ],
+            patterns: [
+              { en: "The last time I bought something online was [three days ago].", ko: "과거 시점: 가장 최근 온라인으로 산 것은 [3일 전]이었습니다." },
+              { en: "I was very satisfied because [reason].", ko: "만족 이유: [이유] 때문에 매우 만족스러웠습니다." }
+            ],
+            samples: [
+              {
+                label: "Q6 모범 답변 (15초)",
+                en: "The last time I bought something online was three days ago. I ordered a pair of running shoes, and I was very satisfied because they were delivered quickly and fit perfectly.",
+                koTrans: "가장 최근에 온라인으로 물건을 산 건 3일 전입니다. 러닝화를 한 켤레 주문했는데, 배송도 빠르고 사이즈도 딱 맞아서 매우 만족스러웠습니다.",
+                ko: "시점 + 품목 + 만족 이유까지 15초 안에 깔끔하게 마무리."
+              }
+            ]
+          },
+          {
+            qNum: "Q7",
+            prepSec: 30,
+            speakSec: 30,
+            audioPrefix: "part3-s1-q7",
+            title: "Q7. 온라인 쇼핑의 가장 큰 장점 (30초 답변)",
+            promptEn: "What is the biggest advantage of shopping online compared to visiting a store?",
+            promptKo: "오프라인 매장에 가는 것과 비교해 온라인 쇼핑의 가장 큰 장점은 무엇인가요?",
+            tips: [
+              "전략: 30초는 주장 + First 이유 + Second 이유 3단 구조.",
+              "팁: 시간 절약(saving time)과 가격 비교 용이(easy price comparison)가 만능 조합이에요."
+            ],
+            vocab: [
+              { en: "advantage", ko: "장점" },
+              { en: "compared", ko: "비교했을 때" },
+              { en: "commuting", ko: "이동/출퇴근" },
+              { en: "purchase", ko: "구매" }
+            ],
+            patterns: [
+              { en: "The biggest advantage is [saving time and money].", ko: "주장 만능: 가장 큰 장점은 [시간과 돈을 절약하는 것]입니다." },
+              { en: "First, I can order from home without commuting. Second, ~.", ko: "2가지 근거 나열 구조." }
+            ],
+            samples: [
+              {
+                label: "Q7 모범 답변 (30초)",
+                en: "The biggest advantage is saving time and money. First, I can order anything from home in just a few minutes without commuting. Second, it is very easy to compare prices and read customer reviews before making a purchase.",
+                koTrans: "가장 큰 장점은 시간과 돈을 절약하는 것입니다. 첫째, 밖에 나가지 않고도 집에서 몇 분 만에 원하는 물건을 주문할 수 있습니다. 둘째, 구매하기 전에 가격을 비교하고 구매자 후기를 읽어 보기가 매우 쉽습니다.",
+                ko: "30초를 가득 채우는 논리적인 고득점 답변."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        topic: "건강 관리와 운동 습관",
+        questions: [
+          {
+            qNum: "Q5",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "part3-s2-q5",
+            title: "Q5. 운동 종류와 빈도 (15초 답변)",
+            promptEn: "What kind of exercise do you usually do to stay healthy, and how often do you work out?",
+            promptKo: "건강 유지를 위해 보통 어떤 운동을 하고 얼마나 자주 하나요?",
+            tips: [
+              "전략: jogging / gym / walking 중 하나를 골라 빈도(주 3회)와 함께 바로 말하세요."
+            ],
+            vocab: [
+              { en: "exercise", ko: "운동" },
+              { en: "relieve", ko: "해소하다" },
+              { en: "energetic", ko: "활기찬" }
+            ],
+            patterns: [
+              { en: "I usually go jogging in a nearby park three times a week.", ko: "종류+장소+빈도 한 문장 완성." },
+              { en: "It helps me relieve stress and stay healthy.", ko: "효과 만능 문장." }
+            ],
+            samples: [
+              {
+                label: "Q5 모범 답변 (15초)",
+                en: "I usually go jogging in a nearby park three times a week. It helps me relieve stress and stay energetic throughout the day.",
+                koTrans: "저는 보통 일주일에 세 번 집 근처 공원에서 조깅을 합니다. 스트레스를 풀고 하루 종일 활기차게 지내는 데 도움이 됩니다.",
+                ko: "자연스러운 빈도와 건강 효과 2문장."
+              }
+            ]
+          },
+          {
+            qNum: "Q6",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "part3-s2-q6",
+            title: "Q6. 아침 운동 vs 저녁 운동 (15초 답변)",
+            promptEn: "Do you prefer working out in the morning or in the evening, and why?",
+            promptKo: "아침에 운동하는 것과 저녁에 운동하는 것 중 어느 쪽을 선호하며 그 이유는 무엇인가요?",
+            tips: [
+              "전략: A or B 선택형 질문! 'I prefer working out in the evening because ~'로 1초 만에 진입."
+            ],
+            vocab: [
+              { en: "prefer", ko: "선호하다" },
+              { en: "schedule", ko: "일정" },
+              { en: "routine", ko: "루틴" }
+            ],
+            patterns: [
+              { en: "I prefer working out in the evening after work.", ko: "저녁 운동 선호 입장." },
+              { en: "It helps me clear my mind and fall asleep better.", ko: "저녁 운동 장점 이유." }
+            ],
+            samples: [
+              {
+                label: "Q6 모범 답변 (15초)",
+                en: "I prefer working out in the evening after finishing my work. It helps me clear my mind and fall asleep much better at night.",
+                koTrans: "저는 퇴근하고 일을 마친 저녁 시간에 운동하는 것을 선호합니다. 머리를 비우고 밤에 훨씬 더 잘 자는 데 도움이 됩니다.",
+                ko: "퇴근 후 운동 + 숙면 도움 이유 완성."
+              }
+            ]
+          },
+          {
+            qNum: "Q7",
+            prepSec: 30,
+            speakSec: 30,
+            audioPrefix: "part3-s2-q7",
+            title: "Q7. 혼자 운동 vs 여럿이 함께 운동 (30초 답변)",
+            promptEn: "Do you prefer exercising alone or with other people? Why?",
+            promptKo: "혼자 운동하는 것과 다른 사람들과 함께 운동하는 것 중 어느 쪽을 선호하나요? 이유는 무엇인가요?",
+            tips: [
+              "전략: 혼자 운동(내 페이스, 기다릴 필요 없음)으로 밀면 답변 문장이 가장 쉽고 깔끔합니다."
+            ],
+            vocab: [
+              { en: "prefer", ko: "선호하다" },
+              { en: "comfortable", ko: "편안한" },
+              { en: "routine", ko: "루틴" }
+            ],
+            patterns: [
+              { en: "I prefer exercising alone because I can set my own pace.", ko: "내 페이스 맞추기 만능 이유." },
+              { en: "It is easier to focus on my routine without waiting for others.", ko: "타인 대기 불필요 만능 이유." }
+            ],
+            samples: [
+              {
+                label: "Q7 모범 답변 (30초)",
+                en: "I prefer exercising alone because I can set my own pace and schedule. It is also easier to focus on my routine without waiting for others.",
+                koTrans: "저는 제 페이스와 일정에 맞출 수 있기 때문에 혼자 운동하는 것을 선호합니다. 또한 다른 사람을 기다리지 않고 제 운동 루틴에 집중하기도 더 쉽습니다.",
+                ko: "30초 동안 군더더기 없이 고득점 받는 논리 구조."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part4",
+    tab: "Part 4 · 도표",
+    badge: "Part 4 · 제공된 정보로 답하기 (Q8~10)",
+    prepSec: 45,
+    speakSec: 30,
+    sets: [
+      {
+        audioPrefix: "part4",
+        title: "사내 워크숍 일정표 안내 (Q10 유형)",
+        table: {
+          heading: "Employee Training Workshop Schedule",
+          sub: "Friday, Oct 18 · Main Center",
+          headers: ["Time", "Session", "Speaker", "Room"],
+          rows: [
+            ["10:00 AM", "Effective Team Communication", "Minji Lee", "Room 102"],
+            ["2:00 PM", "Time Management", "Sarah Kim", "Room 201"],
+            ["4:00 PM", "Presentation Skills", "David Park", "Main Hall"]
+          ],
+          note: "* All participants should bring a laptop."
+        },
+        promptEn: "I heard there are two workshops scheduled in the afternoon. Could you give me all the details about them?",
+        promptKo: "오후에 예정된 워크숍이 두 개 있다고 들었는데, 세부 정보 좀 모두 알려주실 수 있나요?",
+        tips: [
+          "전략 ① 45초 준비 시간에 표의 '제목·날짜·시간·장소·진행자' 위치를 눈으로 콕 집어 두세요.",
+          "전략 ② Q10(30초)은 누락 주의: '두 개 다'를 물으면 'There are two ~'로 시작해 빠짐없이 읽으세요.",
+          "전략 ③ 전치사 자동화: 시간 앞엔 at, 장소 앞엔 in, 진행자는 led by / hosted by."
+        ],
+        vocab: [
+          { en: "scheduled", ko: "예정된" },
+          { en: "workshop", ko: "워크숍" },
+          { en: "details", ko: "세부 정보" },
+          { en: "session", ko: "세션/강의" },
+          { en: "presentation", ko: "발표" }
+        ],
+        patterns: [
+          { en: "Sure, there are [two] sessions scheduled in the afternoon.", ko: "Q10 도입: 네, 오후에 [두 개]의 일정이 예정되어 있습니다." },
+          { en: "At [time], there is a [title] led by [name] in [room].", ko: "항목 읽기: [시간]에는 [장소]에서 [진행자]가 맡는 [제목]이 있습니다." }
+        ],
+        samples: [
+          {
+            label: "Q10 모범 답변 (30초)",
+            en: "Sure, there are two workshops in the afternoon. First, at 2:00 PM, there is a Time Management workshop led by Sarah Kim in Room 201. After that, at 4:00 PM, a Presentation Skills session will be held by David Park in the Main Hall.",
+            koTrans: "네, 오후에 두 개의 워크숍이 있습니다. 먼저 오후 2시에는 201호에서 사라 김이 진행하는 시간 관리 워크숍이 있고요. 그다음 오후 4시에는 메인 홀에서 데이비드 박이 진행하는 프레젠테이션 스킬 세션이 열릴 예정입니다.",
+            ko: "시간 → 제목 → 진행자 → 장소 순서를 고정하면 실수가 줄어듭니다."
+          }
+        ]
+      },
+      {
+        audioPrefix: "part4-set2",
+        title: "주말 커뮤니티 아트 클래스 안내 (Q10 유형)",
+        table: {
+          heading: "Saturday Community Art Classes",
+          sub: "Green Community Center",
+          headers: ["Time", "Class", "Instructor", "Studio"],
+          rows: [
+            ["10:00 AM", "Digital Photography", "Kevin Oh", "Studio B"],
+            ["1:30 PM", "Watercolor Painting", "Emily Choi", "Studio A"],
+            ["3:30 PM", "Pottery Making", "James Han", "Studio C"]
+          ],
+          note: "* Fee: $25 per class (all art materials included)"
+        },
+        promptEn: "Could you tell me about the community art classes happening this Saturday? I am especially interested in the afternoon sessions.",
+        promptKo: "이번 토요일에 열리는 지역 미술 수업에 대해 알려주실 수 있나요? 특히 오후 수업이 궁금합니다.",
+        tips: [
+          "전략 ① 조건 필터링: 'afternoon sessions'만 물었으니 오전 수업은 빼고 오후 2개만 정확히 말하세요.",
+          "전략 ② 수동태 활용: will be taught by [강사] / will be held in [장소]."
+        ],
+        vocab: [
+          { en: "community", ko: "지역사회" },
+          { en: "especially", ko: "특히" },
+          { en: "workshop", ko: "워크숍" }
+        ],
+        patterns: [
+          { en: "Certainly. This Saturday, there are two afternoon classes.", ko: "도입: 물론이죠. 이번 토요일에 오후 수업이 두 개 있습니다." },
+          { en: "At [time], a [class] will be taught by [name] in [studio].", ko: "수업 안내: [시간]에 [장소]에서 [강사]의 [수업]이 진행됩니다." }
+        ],
+        samples: [
+          {
+            label: "Q10 모범 답변 (30초)",
+            en: "Certainly. This Saturday, there are two afternoon art classes. At 1:30 PM, a Watercolor Painting class will be taught by Emily Choi in Studio A. Then, at 3:30 PM, a Pottery Making workshop will be led by James Han in Studio C.",
+            koTrans: "물론이죠. 이번 토요일에는 오후 미술 수업이 두 개 있습니다. 오후 1시 30분에는 스튜디오 A에서 에밀리 최 강사가 수채화 수업을 진행합니다. 그리고 오후 3시 30분에는 스튜디오 C에서 제임스 한 강사가 도자기 만들기 워크숍을 이끌 예정입니다.",
+            ko: "조건에 맞는 오후 일정만 정확하게 짚은 답변입니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part5",
+    tab: "Part 5 · 의견제시",
+    badge: "Part 5 · 의견 제시하기 (Q11)",
+    prepSec: 45,
+    speakSec: 60,
+    sets: [
+      {
+        audioPrefix: "part5",
+        title: "재택근무 vs 사무실 출근",
+        promptEn: "Some people prefer working from home, while others prefer working in an office. Which do you prefer and why?",
+        promptKo: "어떤 사람들은 재택근무를 선호하고, 다른 사람들은 사무실 출근을 선호합니다. 당신은 어느 쪽을 선호하며 그 이유는 무엇인가요?",
+        tips: [
+          "전략 ① 60초 배분: 입장(10초) → First 근거+예시(20초) → Second 근거+예시(20초) → 결론(10초).",
+          "전략 ② 예시(For instance)가 등급을 가릅니다: '집중이 잘 돼요' 뒤에 구체적인 업무 상황을 붙이세요.",
+          "전략 ③ 만능 3대 근거: 시간/비용 절약, 효율(productivity) 상승, 스트레스 감소."
+        ],
+        vocab: [
+          { en: "prefer", ko: "선호하다" },
+          { en: "commuting", ko: "출퇴근" },
+          { en: "refreshed", ko: "상쾌한" },
+          { en: "productive", ko: "생산적인" },
+          { en: "distractions", ko: "방해 요소들" }
+        ],
+        patterns: [
+          { en: "Personally, I prefer [A] for two main reasons.", ko: "도입 만능: 개인적으로 두 가지 주된 이유로 [A]를 선호합니다." },
+          { en: "Instead of [A]-ing, I can [B].", ko: "대조 스킬: [A]하는 대신에, 저는 [B]할 수 있습니다." },
+          { en: "For these reasons, I strongly believe [A] is more effective.", ko: "결론 만능: 이러한 이유로 저는 [A]가 더 효과적이라고 확신합니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (60초)",
+            en: "Personally, I prefer working from home for two main reasons. First, it saves a lot of commuting time and energy. Instead of spending an hour in traffic, I can start my day refreshed and focus better on my tasks. Second, a quiet home environment helps me stay productive without frequent office distractions. For instance, I can finish complex reports much faster at home. For these reasons, I strongly believe working from home is more effective.",
+            koTrans: "개인적으로 저는 두 가지 주된 이유로 재택근무를 선호합니다. 첫째, 출퇴근 시간과 에너지를 크게 아낄 수 있습니다. 도로 위에서 한 시간을 보내는 대신 상쾌하게 하루를 시작하고 업무에 더 잘 집중할 수 있습니다. 둘째, 조용한 집 환경은 잦은 사무실 방해 없이 생산성을 유지하도록 도와줍니다. 예를 들어 집에서는 복잡한 보고서를 훨씬 빠르게 끝낼 수 있습니다. 이런 이유로 저는 재택근무가 더 효과적이라고 확신합니다.",
+            ko: "입장 + First(출퇴근 절약) + Second(집중력·예시) + 결론까지 60초 템플릿."
+          }
+        ]
+      },
+      {
+        audioPrefix: "part5-set2",
+        title: "직장 내 매일 자율 복장 찬반",
+        promptEn: "Do you agree or disagree that companies should allow employees to wear casual clothes to work every day?",
+        promptKo: "회사가 직원들에게 매일 편한 복장(캐주얼)으로 출근하는 것을 허용해야 한다는 의견에 동의하나요, 반대하나요?",
+        tips: [
+          "전략 ① 동의(agree)로 밀면 훨씬 쉬워요: '편해서 능률이 오른다' + '정장 구매/관리 시간·돈이 절약된다'.",
+          "전략 ② 마무리 연결어: Therefore, ~ benefits both employees and the company. (둘 다에게 좋다)"
+        ],
+        vocab: [
+          { en: "employees", ko: "직원들" },
+          { en: "comfortable", ko: "편안한" },
+          { en: "efficiently", ko: "효율적으로" },
+          { en: "benefits", ko: "이익을 주다" }
+        ],
+        patterns: [
+          { en: "I strongly agree that [topic] for two reasons.", ko: "찬성 도입: 두 가지 이유로 [주제]에 전적으로 동의합니다." },
+          { en: "Therefore, [A] benefits both employees and the company.", ko: "만능 결론: 따라서 [A]는 직원과 회사 모두에게 이익이 됩니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (60초)",
+            en: "I strongly agree that companies should allow casual clothes every day for two reasons. First, comfortable clothing helps employees feel relaxed and work more efficiently. Second, it saves money and time because workers do not need to buy or iron formal suits every morning. Therefore, a casual dress code benefits both employees and the company.",
+            koTrans: "저는 두 가지 이유로 회사가 매일 자율 복장을 허용해야 한다는 데 전적으로 동의합니다. 첫째, 편한 복장은 직원들이 긴장을 풀고 더 효율적으로 일하도록 돕습니다. 둘째, 직원들이 매일 아침 정장을 사거나 다림질할 필요가 없어서 돈과 시간을 아껴 줍니다. 따라서 자율 복장 규정은 직원과 회사 모두에게 이익이 됩니다.",
+            ko: "찬성 입장 + 두 가지 실용적 이유 + 상생 결론까지 깔끔한 답안입니다."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const HIGH_SCORE_VOCAB = [["accommodate", "수용하다 / 편의를 봐주다"], ["accomplish", "성취하다 / 해내다"], ["adjacent", "인접한 / 바로 옆의"], ["affordable", "가격이 알맞은 / 감당할 수 있는"], ["alternative", "대안 / 대체 가능한"], ["anticipate", "예상하다 / 기대하다"], ["approachable", "다가가기 쉬운 / 친근한"], ["attentive", "세심하게 주의를 기울이는"], ["beneficial", "유익한 / 도움이 되는"], ["collaborate", "협업하다 / 공동 작업하다"], ["commute", "통근하다 / 출퇴근"], ["compensate", "보상하다 / 만회하다"], ["comprehensive", "종합적인 / 포괄적인"], ["concentrate", "집중하다"], ["confidential", "기밀의 / 비밀의"], ["congestion", "(교통) 혼잡"], ["considerable", "상당한"], ["consistent", "일관된 / 꾸준한"], ["consult", "상의하다 / 상담하다"], ["contemporary", "현대의 / 동시대의"], ["contribute", "기여하다 / 공헌하다"], ["coordinate", "조율하다 / 조정하다"], ["customize", "맞춤 제작하다"], ["dedicated", "전념하는 / 헌신적인"], ["demonstrate", "시연하다 / 증명하다"], ["dependable", "신뢰할 수 있는 / 믿음직한"], ["determine", "결정하다 / 알아내다"], ["distraction", "주의를 산만하게 하는 것"], ["diverse", "다양한"], ["drastically", "급격히 / 과감하게"], ["efficiency", "효율성"], ["eliminate", "제거하다 / 없애다"], ["emphasize", "강조하다"], ["enhance", "높이다 / 강화하다"], ["ensure", "반드시 ~하게 하다 / 보장하다"], ["enthusiastic", "열정적인"], ["essential", "필수적인"], ["establish", "설립하다 / 확립하다"], ["evaluate", "평가하다"], ["exceed", "초과하다 / 뛰어넘다"], ["exceptional", "뛰어난 / 예외적인"], ["expand", "확장하다 / 넓히다"], ["flexible", "유연한 / 융통성 있는"], ["foster", "조성하다 / 육성하다"], ["frustrated", "좌절감을 느끼는 / 답답한"], ["fulfill", "충족시키다 / 이행하다"], ["guarantee", "보장하다"], ["hesitate", "망설이다 / 주저하다"], ["implement", "시행하다 / 실행하다"], ["incentive", "장려금 / 동기 부여"], ["incorporate", "포함하다 / 통합하다"], ["indicate", "나타내다 / 가리키다"], ["inevitable", "피할 수 없는 / 불가피한"], ["initiative", "주도권 / 새로운 계획"], ["innovative", "혁신적인"], ["interact", "소통하다 / 상호작용하다"], ["interfere", "방해하다 / 간섭하다"], ["maintain", "유지하다"], ["maximize", "극대화하다"], ["minimize", "최소화하다"], ["motivate", "동기를 부여하다"], ["negotiate", "협상하다"], ["notify", "알리다 / 통지하다"], ["obstacle", "장애물"], ["obtain", "얻다 / 획득하다"], ["opportunity", "기회"], ["optimize", "최적화하다"], ["overcome", "극복하다"], ["overwhelmed", "압도된 / 버거운"], ["participate", "참여하다"], ["perspective", "관점 / 시각"], ["persuade", "설득하다"], ["postpone", "연기하다 / 미루다"], ["practical", "실용적인"], ["prioritize", "우선순위를 정하다"], ["productivity", "생산성"], ["prohibit", "금지하다"], ["promote", "홍보하다 / 촉진하다"], ["punctual", "시간을 엄수하는"], ["qualified", "자격을 갖춘"], ["reasonable", "합리적인"], ["recommend", "추천하다"], ["reduction", "감소 / 할인"], ["reliable", "신뢰할 수 있는"], ["reluctant", "꺼리는 / 주저하는"], ["reputation", "평판 / 명성"], ["resolve", "해결하다"], ["resourceful", "지략이 뛰어난 / 대처 능력이 좋은"], ["restriction", "제한 / 규제"], ["revise", "수정하다 / 개정하다"], ["significant", "중요한 / 상당한"], ["simultaneously", "동시에"], ["sophisticated", "정교한 / 세련된"], ["streamline", "간소화하다 / 효율화하다"], ["substantial", "상당한 / 실질적인"], ["sufficient", "충분한"], ["summarize", "요약하다"], ["sustainable", "지속 가능한"], ["temporary", "일시적인"], ["transparent", "투명한"], ["utilize", "활용하다"], ["versatile", "다재다능한 / 다용도의"], ["vital", "필수적인 / 매우 중요한"]];
+// TOEIC Speaking core word bank for fuzzy spelling / similar word suggestions
+const WORD_BANK = [
+  ["picture", "사진"], ["photo", "사진"], ["taken", "찍힌"], ["inside", "안에서"], ["outside", "밖에서"],
+  ["foreground", "앞쪽(전경)"], ["background", "배경(뒤쪽)"], ["center", "중앙"], ["middle", "가운데"],
+  ["left", "왼쪽"], ["right", "오른쪽"], ["woman", "여성"], ["man", "남성"], ["people", "사람들"],
+  ["person", "사람"], ["colleague", "동료"], ["colleagues", "동료들"], ["coworker", "직장 동료"],
+  ["customer", "고객"], ["customers", "고객들"], ["wearing", "입고 있는"], ["sweater", "스웨터"],
+  ["casual", "캐주얼한"], ["formal", "정장/격식 있는"], ["clothes", "옷"], ["suit", "정장"],
+  ["sitting", "앉아 있는"], ["standing", "서 있는"], ["typing", "타이핑하는"], ["looking", "보고 있는"],
+  ["talking", "이야기하는"], ["chatting", "수다 떠는"], ["discussing", "논의하는"], ["focusing", "집중하는"],
+  ["holding", "들고 있는"], ["drinking", "마시는"], ["smiling", "미소 짓는"], ["pointing", "가리키는"],
+  ["laptop", "노트북"], ["computer", "컴퓨터"], ["screen", "화면"], ["table", "테이블"],
+  ["wooden", "나무로 된"], ["window", "창문"], ["coffee", "커피"], ["whiteboard", "화이트보드"],
+  ["office", "사무실"], ["conference", "회의"], ["meeting", "회의"], ["library", "도서관"],
+  ["restaurant", "식당"], ["atmosphere", "분위기"], ["peaceful", "평화로운"], ["relaxing", "편안한"],
+  ["productive", "생산적인"], ["collaborative", "협력적인"], ["bright", "밝은"], ["modern", "현대적인"],
+  ["cozy", "아늑한"], ["overall", "전반적으로"], ["appears", "~처럼 보이다"], ["seems", "~처럼 보이다"],
+  ["prefer", "선호하다"], ["agree", "동의하다"], ["disagree", "반대하다"], ["believe", "믿다"],
+  ["personally", "개인적으로"], ["strongly", "강하게"], ["reason", "이유"], ["reasons", "이유들"],
+  ["advantage", "장점"], ["disadvantage", "단점"], ["benefit", "혜택/이익"], ["benefits", "이익을 주다"],
+  ["convenient", "편리한"], ["comfortable", "편안한"], ["effective", "효과적인"], ["efficiently", "효율적으로"],
+  ["environment", "환경"], ["commuting", "출퇴근"], ["traffic", "교통체증"], ["schedule", "일정"],
+  ["scheduled", "예정된"], ["maintenance", "정기 점검"], ["distractions", "방해 요소"],
+  ["exercise", "운동"], ["healthy", "건강한"], ["relieve", "해소하다"], ["stress", "스트레스"],
+  ["energetic", "활기찬"], ["routine", "루틴"], ["shopping", "쇼핑"], ["purchase", "구매"],
+  ["compare", "비교하다"], ["price", "가격"], ["prices", "가격들"], ["reviews", "후기들"],
+  ["necessities", "생필품"], ["usually", "보통"], ["twice", "두 번"], ["several", "여러"],
+  ["example", "예시"], ["instance", "예를 들어"], ["instead", "대신에"], ["however", "하지만"],
+  ["therefore", "그러므로"], ["because", "왜냐하면"], ["although", "비록 ~일지라도"],
+  ["passenger", "승객"], ["passengers", "승객들"], ["platform", "승강장"], ["depart", "출발하다"],
+  ["proceed", "이동하다"], ["inconvenience", "불편"], ["apologize", "사과하다"],
+  ["available", "이용 가능한"], ["information", "정보"], ["details", "세부 정보"],
+  ["employees", "직원들"], ["company", "회사"], ["companies", "회사들"], ["manager", "매니저"],
+  ["order", "주문하다"], ["delivery", "배송"], ["fast", "빠른"], ["quickly", "빠르게"],
+  ["time", "시간"], ["money", "돈"], ["home", "집"], ["friend", "친구"], ["friends", "친구들"],
+  ["family", "가족"], ["travel", "여행"], ["food", "음식"], ["health", "건강"], ["study", "공부하다"],
+  ["important", "중요한"], ["necessary", "필요한"], ["always", "항상"], ["often", "자주"],
+  ["sometimes", "가끔"], ["usually", "보통"], ["yesterday", "어제"], ["today", "오늘"],
+  ["tomorrow", "내일"], ["happy", "행복한"], ["busy", "바쁜"], ["quiet", "조용한"],
+  ["clean", "깨끗한"], ["easy", "쉬운"], ["difficult", "어려운"], ["helpful", "도움이 되는"],
+  ["relax", "휴식하다"], ["enjoy", "즐기다"], ["focus", "집중하다"], ["choose", "선택하다"],
+  ["save", "절약하다"], ["spend", "쓰다/보내다"], ["wait", "기다리다"], ["check", "확인하다"],
+  // 생활 · 쇼핑 · 식료품 · 식자재
+  ["groceries", "식자재/식료품/장보기"], ["ingredients", "식자재/재료/성분"], ["grocery", "식료품/식자재"],
+  ["food", "음식/식품/식자재"], ["vegetables", "야채/채소"], ["fruits", "과일"], ["meat", "고기/육류"],
+  ["market", "시장/마트"], ["supermarket", "슈퍼마켓"], ["grocery store", "식료품점/마트"],
+  ["convenience store", "편의점"], ["fresh", "신선한"], ["discount", "할인"],
+  ["coupon", "쿠폰"], ["delivery", "배송"], ["free shipping", "무료배송"],
+  ["receipt", "영수증"], ["refund", "환불"], ["exchange", "교환"],
+  ["pay", "결제하다"], ["payment", "결제"], ["credit card", "신용카드"],
+  // 식당 · 카페 · 일상
+  ["restaurant", "식당"], ["cafe", "카페"], ["menu", "메뉴"],
+  ["order", "주문하다"], ["delicious", "맛있는"], ["taste", "맛"],
+  ["lunch", "점심"], ["dinner", "저녁"], ["breakfast", "아침"],
+  ["drink", "음료/마시다"], ["water", "물"], ["snack", "간식"],
+  ["cooking", "요리하기"], ["cook", "요리하다"], ["prepare", "준비하다"],
+  // 직장 · 사무실 · 업무
+  ["meeting", "회의"], ["conference", "회의/학회"], ["presentation", "발표"],
+  ["project", "프로젝트"], ["task", "업무/과제"], ["report", "보고서"],
+  ["deadline", "마감일"], ["client", "고객/거래처"], ["colleague", "동료"],
+  ["boss", "상사"], ["employee", "직원"], ["manager", "관리자"],
+  ["department", "부서"], ["team", "팀"], ["salary", "급여/월급"],
+  ["overtime", "야근"], ["commute", "출퇴근하다"], ["office", "사무실"],
+  // 감정 · 상태 · 의견
+  ["convenient", "편리한"], ["comfortable", "편안한"], ["tired", "피곤한"],
+  ["busy", "바쁜"], ["stressed", "스트레스받는"], ["satisfied", "만족스러운"],
+  ["disappointed", "실망스러운"], ["worried", "걱정되는"], ["excited", "신나는"],
+  ["safe", "안전한"], ["dangerous", "위험한"], ["important", "중요한"],
+  ["useful", "유용한"], ["effective", "효과적인"], ["efficient", "효율적인"],
+  ["reasonable", "합리적인/가격이 적당한"], ["expensive", "비싼"], ["cheap", "저렴한"],
+  // 동작 · 여가 · 취미
+  ["exercise", "운동하다"], ["workout", "운동"], ["jogging", "조깅"],
+  ["running", "달리기"], ["swimming", "수영"], ["travel", "여행하다"],
+  ["movie", "영화"], ["music", "음악"], ["hobby", "취미"],
+  ["weekend", "주말"], ["vacation", "휴가"], ["rest", "휴식"]
+];
+
+let currentPartId = sessionStorage.getItem("toeic-tab") || "part1";
+let setIndices = { part1: 0, part2: 0, part3: 0, part4: 0, part5: 0 };
+let part3QIndex = 0; // 0: Q5, 1: Q6, 2: Q7
+let isPinned = sessionStorage.getItem("pin-question") === "1";
+let rate = 1.0;
+let activePlayKey = null;
+let currentAudio = null;
+let timerInterval = null;
+let timerPhase = "idle";
+let timeLeft = 0;
+let part2Revealed = false;
+const PARTS_DAY2 = [
+  {
+    id: "part1",
+    tab: "Part 1 · 읽기",
+    badge: "Part 1 · 지문 읽기 (Q1~2)",
+    prepSec: 45,
+    speakSec: 45,
+    sets: [
+      {
+        audioPrefix: "d2-part1",
+        title: "백화점 연말 세일 안내 방송",
+        promptEn: "Attention, shoppers. Welcome to Starlight Department Store. To celebrate the winter holiday season, we are offering a thirty percent discount on all winter coats and accessories on the third floor today. Please note that the gift wrapping counter near the main entrance will stay open until nine PM. Thank you for shopping with us.",
+        promptKo: "쇼핑객 여러분께 안내 말씀드립니다. 스타라이트 백화점에 오신 것을 환영합니다. 겨울 연휴 시즌을 기념하여 오늘 3층에서 모든 겨울 코트와 액세서리를 30% 할인된 가격에 제공합니다. 정문 근처 선물 포장 코너는 밤 9시까지 운영하오니 참고해 주세요. 저희 매장을 이용해 주셔서 감사합니다.",
+        tips: [
+          "전략 ① 숫자·할인율 강조: thirty percent, third floor, nine PM을 또렷하게 끊어 읽으세요.",
+          "전략 ② 접속부/안내 도입: To celebrate ~, 뒤에서 0.3초 쉬고 주절로 넘어가면 리듬이 살아납니다."
+        ],
+        vocab: [
+          { en: "discount", ko: "할인" },
+          { en: "accessories", ko: "액세서리" },
+          { en: "entrance", ko: "입구/정문" },
+          { en: "purchase", ko: "구매" }
+        ],
+        patterns: [
+          { en: "To celebrate [event], we are offering a [30%] discount on [items].", ko: "행사 안내: [행사]를 기념해 [품목]을 [30%] 할인 제공합니다." },
+          { en: "Please note that [place] will stay open until [time].", ko: "운영 안내: [장소]는 [시간]까지 운영함을 참고해 주세요." }
+        ],
+        samples: [
+          {
+            label: "핵심 문장 연습",
+            en: "To celebrate the winter holiday season, we are offering a thirty percent discount on all winter coats and accessories on the third floor today.",
+            koTrans: "겨울 연휴 시즌을 기념하여 오늘 3층에서 모든 겨울 코트와 액세서리를 30% 할인된 가격에 제공합니다.",
+            ko: "coats and accessories 연음과 thirty/third [θ] 발음을 신경 써 보세요."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part2",
+    tab: "Part 2 · 사진",
+    badge: "Part 2 · 사진 묘사 (Q3~4)",
+    prepSec: 45,
+    speakSec: 30,
+    sets: [
+      {
+        audioPrefix: "d2-part2",
+        photo: "images/part2-airport.png",
+        title: "사진을 보고 30초 동안 묘사하거나 영어로 적어 보세요",
+        promptEn: "This picture was taken inside a spacious airport terminal. In the foreground, a man wearing a dark jacket is checking his phone while sitting next to a rolling suitcase. In the background, several travelers are walking toward the boarding gate.",
+        promptKo: "이 사진은 넓은 공항 터미널 안에서 찍혔습니다. 앞쪽에는 어두운 재킷을 입은 남성이 바퀴 달린 여행 가방 옆에 앉아 휴대폰을 확인하고 있습니다. 배경에는 여러 여행객이 탑승구 쪽으로 걸어가고 있습니다.",
+        tips: [
+          "전략 ① 장소 도입 공식: This picture seems to be taken inside an airport terminal.",
+          "전략 ② 동시 동작 연결: is checking his phone while sitting ~ 구문으로 문장 길이를 자연스럽게 늘리세요."
+        ],
+        vocab: [
+          { en: "foreground", ko: "앞쪽(전경)" },
+          { en: "passengers", ko: "승객/여행객들" },
+          { en: "schedule", ko: "일정" }
+        ],
+        patterns: [
+          { en: "In the foreground, a man in [clothes] is [verb]-ing beside [object].", ko: "인물+사물: 앞쪽에 [옷] 입은 남성이 [사물] 옆에서 [동작]하고 있습니다." },
+          { en: "In the background, a few people are walking past [place].", ko: "배경 묘사: 뒤쪽에는 몇몇 사람들이 [장소]를 지나 걸어가고 있습니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (30초)",
+            en: "This picture appears to be taken inside a busy airport terminal. In the foreground, a man in a dark jacket is looking at his smartphone with a carry-on suitcase beside him. In the background, a few passengers are walking past large glass windows. Overall, the atmosphere looks calm and organized.",
+            koTrans: "이 사진은 분주한 공항 터미널 안에서 찍힌 것으로 보입니다. 앞쪽에는 어두운 재킷을 입은 남성이 기내용 여행 가방을 옆에 두고 스마트폰을 보고 있습니다. 뒤쪽에서는 몇몇 승객들이 큰 유리창을 지나 걸어가고 있습니다. 전반적으로 분위기가 차분하고 정돈되어 보입니다.",
+            ko: "장소 → 전경 인물+사물 → 배경 → 분위기 4단계 공식 완성."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part3",
+    tab: "Part 3 · 응답",
+    badge: "Part 3 · 질문에 답하기 (Q5~7)",
+    hasQuestions: true,
+    sets: [
+      {
+        topic: "외식과 배달 음식 습관",
+        questions: [
+          {
+            qNum: "Q5",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "d2-part3-q5",
+            title: "Q5. 외식·배달 빈도와 선호 음식 (15초 답변)",
+            promptEn: "How often do you eat out or order delivery food, and what kind of food do you usually choose?",
+            promptKo: "얼마나 자주 외식하거나 배달 음식을 시켜 먹고, 보통 어떤 종류의 음식을 고르나요?",
+            tips: [
+              "전략: 두 질문(빈도 + 음식 종류)을 빠짐없이 2문장으로 답하세요."
+            ],
+            vocab: [
+              { en: "usually", ko: "보통/주로" },
+              { en: "convenient", ko: "편리한" }
+            ],
+            patterns: [
+              { en: "I eat out or order delivery about [twice a week].", ko: "빈도: 일주일에 [두 번] 정도 외식하거나 배달을 시킵니다." },
+              { en: "I usually choose [Korean food] because it is [reason].", ko: "종류+이유: [이유] 때문에 주로 [한식]을 고릅니다." }
+            ],
+            samples: [
+              {
+                label: "Q5 모범 답변 (15초)",
+                en: "I eat out or order delivery about twice a week. I usually choose Korean or Italian food because it is delicious and easy to share with my family.",
+                koTrans: "저는 일주일에 두 번 정도 외식하거나 배달 음식을 시킵니다. 맛있고 가족과 함께 나눠 먹기 좋아서 주로 한식이나 이탈리안 음식을 고릅니다.",
+                ko: "빈도 + 음식 종류 + 이유까지 15초 딱 맞는 답안."
+              }
+            ]
+          },
+          {
+            qNum: "Q6",
+            prepSec: 3,
+            speakSec: 15,
+            audioPrefix: "d2-part3-q6",
+            title: "Q6. 최근 식당 방문 경험 (15초 답변)",
+            promptEn: "When was the last time you visited a restaurant, and what did you like most about it?",
+            promptKo: "가장 최근에 식당에 간 때는 언제이고, 그곳에서 가장 좋았던 점은 무엇인가요?",
+            tips: [
+              "전략: 과거 시제(visited, went, liked) 유지! fresh ingredients, friendly service가 만능 키워드입니다."
+            ],
+            vocab: [
+              { en: "satisfied", ko: "만족한" },
+              { en: "prefer", ko: "선호하다" }
+            ],
+            patterns: [
+              { en: "The last time I visited a restaurant was [last weekend].", ko: "과거 시점: 가장 최근 식당에 간 것은 [지난 주말]이었습니다." },
+              { en: "I liked [the fresh ingredients and friendly service] the most.", ko: "만족 포인트: [신선한 재료와 친절한 서비스]가 가장 좋았습니다." }
+            ],
+            samples: [
+              {
+                label: "Q6 모범 답변 (15초)",
+                en: "The last time I visited a restaurant was last weekend. I went to a seafood restaurant near my home, and I liked the fresh ingredients and friendly service the most.",
+                koTrans: "가장 최근에 식당에 간 건 지난 주말입니다. 집 근처 해산물 식당에 갔는데, 신선한 재료와 친절한 서비스가 가장 마음에 들었습니다.",
+                ko: "시점 + 식당 종류 + 좋았던 점 2가지."
+              }
+            ]
+          },
+          {
+            qNum: "Q7",
+            prepSec: 30,
+            speakSec: 30,
+            audioPrefix: "d2-part3-q7",
+            title: "Q7. 식당 선택 시 가장 중요한 기준 (30초 답변)",
+            promptEn: "What is the most important factor you consider when choosing a restaurant? Give specific reasons.",
+            promptKo: "식당을 고를 때 가장 중요하게 고려하는 요소는 무엇인가요? 구체적인 이유를 들어 말하세요.",
+            tips: [
+              "전략: 주장(음식의 신선도·품질) + First(맛이 훨씬 좋다) + Second(가격 만족·재방문 의사) 3단 공식."
+            ],
+            vocab: [
+              { en: "advantage", ko: "장점" },
+              { en: "satisfied", ko: "만족한" }
+            ],
+            patterns: [
+              { en: "The most important factor I consider is [food quality].", ko: "주장: 제가 가장 중요하게 보는 요소는 [음식의 질]입니다." },
+              { en: "First, ~. Second, ~ makes me want to visit again.", ko: "근거 2가지 + 재방문 연결." }
+            ],
+            samples: [
+              {
+                label: "Q7 모범 답변 (30초)",
+                en: "The most important factor I consider is the quality and freshness of the food. First, fresh ingredients always make the meal taste much better. Second, good food quality makes me feel satisfied with the price I pay and want to visit again.",
+                koTrans: "제가 가장 중요하게 고려하는 요소는 음식의 질과 신선도입니다. 첫째, 신선한 재료는 항상 식사를 훨씬 더 맛있게 만듭니다. 둘째, 음식 질이 좋으면 지불한 가격에 만족감을 느끼고 다시 방문하고 싶어집니다.",
+                ko: "구체적 이유 2가지로 30초를 채우는 고득점 구조."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part4",
+    tab: "Part 4 · 도표",
+    badge: "Part 4 · 제공된 정보로 답하기 (Q8~10)",
+    prepSec: 45,
+    speakSec: 30,
+    sets: [
+      {
+        audioPrefix: "d2-part4",
+        title: "연말 지역 도서관 특별 강연 안내 (Q10 유형)",
+        table: {
+          heading: "Year-End Public Library Special Lectures",
+          sub: "Saturday, Dec 19 · City Library",
+          headers: ["Time", "Lecture", "Speaker", "Location"],
+          rows: [
+            ["10:30 AM", "Smart Financial Planning", "Hannah Kang", "Room 101"],
+            ["1:00 PM", "AI Tools for Everyday Work", "Jason Min", "Auditorium"],
+            ["3:30 PM", "Healthy Winter Cooking", "Grace Seo", "Room 204"]
+          ],
+          note: "* Free admission with a library card; advance registration required."
+        },
+        promptEn: "I heard the library is hosting two lectures in the afternoon on Saturday. Could you tell me the details of both afternoon sessions?",
+        promptKo: "토요일 오후에 도서관에서 강연이 두 개 열린다고 들었는데, 오후 두 세션의 세부 정보를 알려주실 수 있나요?",
+        tips: [
+          "전략 ① 조건 필터링: afternoon만 물었으므로 오전 10:30 강연은 제외하고 1:00 PM, 3:30 PM 두 개만 말하세요.",
+          "전략 ② 장소 표현: Auditorium 앞에는 in the Auditorium, Room 204 앞에는 in Room 204."
+        ],
+        vocab: [
+          { en: "scheduled", ko: "예정된" },
+          { en: "session", ko: "세션/강의" },
+          { en: "details", ko: "세부 정보" }
+        ],
+        patterns: [
+          { en: "Sure, there are two lectures scheduled on Saturday afternoon.", ko: "도입: 네, 토요일 오후에 두 개의 강연이 예정되어 있습니다." },
+          { en: "First, at [time], [speaker] will give a lecture on [topic] in [place].", ko: "강연 안내: 먼저 [시간]에 [장소]에서 [강사]가 [주제] 강연을 합니다." }
+        ],
+        samples: [
+          {
+            label: "Q10 모범 답변 (30초)",
+            en: "Sure, there are two lectures scheduled on Saturday afternoon. First, at 1:00 PM, Jason Min will give a lecture on AI Tools for Everyday Work in the Auditorium. After that, at 3:30 PM, there is a Healthy Winter Cooking session led by Grace Seo in Room 204.",
+            koTrans: "네, 토요일 오후에 두 개의 강연이 예정되어 있습니다. 먼저 오후 1시에는 대강당에서 제이슨 민이 '일상 업무를 위한 AI 도구' 강연을 진행합니다. 그다음 오후 3시 30분에는 204호에서 그레이스 서가 이끄는 '건강한 겨울 요리' 세션이 있습니다.",
+            ko: "오전 강연을 걸러내고 오후 2건의 시간·강사·주제·장소를 빠짐없이 전달."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "part5",
+    tab: "Part 5 · 의견제시",
+    badge: "Part 5 · 의견 제시하기 (Q11)",
+    prepSec: 45,
+    speakSec: 60,
+    sets: [
+      {
+        audioPrefix: "d2-part5",
+        title: "팀으로 일하기 vs 혼자 일하기",
+        promptEn: "Some people prefer working in a team on a project, while others prefer working alone. Which way of working do you prefer, and why?",
+        promptKo: "어떤 사람들은 프로젝트에서 팀으로 일하는 것을 선호하고, 다른 사람들은 혼자 일하는 것을 선호합니다. 당신은 어떤 방식을 선호하며 그 이유는 무엇인가요?",
+        tips: [
+          "전략 ① 팀워크(working in a team) 선택 시 만능 2대 근거: ① 아이디어 공유·빠른 문제 해결 ② 업무 분담·스트레스 감소.",
+          "전략 ② 구체적 예시(For example, when I worked on a tight deadline ~)를 꼭 1문장 넣어야 AM/AL이 나옵니다."
+        ],
+        vocab: [
+          { en: "prefer", ko: "선호하다" },
+          { en: "productive", ko: "생산적인" },
+          { en: "employees", ko: "직원들" }
+        ],
+        patterns: [
+          { en: "Personally, I prefer working in a team for two main reasons.", ko: "입장: 개인적으로 두 가지 주된 이유로 팀으로 일하는 것을 선호합니다." },
+          { en: "For example, when I worked on a tight deadline, ~.", ko: "경험 예시: 예를 들어 촉박한 마감일을 맞춰야 했을 때 ~." },
+          { en: "For these reasons, I strongly believe working in a team is more effective.", ko: "결론: 이러한 이유로 팀 작업이 더 효과적이라고 확신합니다." }
+        ],
+        samples: [
+          {
+            label: "고득점 모범 답변 (60초)",
+            en: "Personally, I prefer working in a team for two main reasons. First, team members can share different ideas and solve difficult problems much faster. For example, when I worked on a tight deadline, brainstorming with colleagues helped us find a better solution right away. Second, dividing tasks among teammates reduces individual stress and improves overall quality. For these reasons, I strongly believe working in a team is more effective.",
+            koTrans: "개인적으로 저는 두 가지 주된 이유로 팀으로 일하는 것을 선호합니다. 첫째, 팀원들이 다양한 아이디어를 공유하고 어려운 문제를 훨씬 빠르게 해결할 수 있습니다. 예를 들어 촉박한 마감일로 일했을 때, 동료들과 브레인스토밍을 한 덕분에 더 나은 해결책을 바로 찾을 수 있었습니다. 둘째, 팀원끼리 업무를 나누면 개인의 스트레스가 줄고 전반적인 완성도가 높아집니다. 이런 이유로 저는 팀으로 일하는 것이 더 효과적이라고 확신합니다.",
+            ko: "입장(10초) → First+예시(25초) → Second(15초) → 결론(10초) 60초 완벽 배분."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const PARTS_DAY3 = [
+  {
+    "id": "part1",
+    "tab": "Part 1 · 읽기",
+    "badge": "Part 1 · 지문 읽기 (Q1~2)",
+    "prepSec": 45,
+    "speakSec": 45,
+    "sets": [
+      {
+        "audioPrefix": "d3-part1",
+        "title": "사내 신규 셔틀버스 운행 안내",
+        "promptEn": "Good afternoon, staff members. Starting next Monday, our company will operate a new shuttle bus service between the main office and Central Station. The shuttle will depart every twenty minutes during peak hours. Please show your employee badge when boarding, and check the updated routes on the intranet.",
+        "promptKo": "직원 여러분 안녕하세요. 다음 주 월요일부터 본사와 센트럴역 사이에 신규 셔틀버스 노선이 운행됩니다. 셔틀은 혼잡 시간대에 20분 간격으로 출발합니다. 탑승 시 사원증을 제시해 주시고, 인트라넷에서 변경된 노선을 확인해 주세요.",
+        "tips": [
+          "전략 ① 출발·간격 강세: Starting next Monday, every twenty minutes를 또렷하게 끊어 읽으세요.",
+          "전략 ② 명령문 두 가지: Please show ~, and check ~에서 and 뒤를 살짝 올려 자연스럽게 연결하세요."
+        ],
+        "vocab": [
+          {
+            "en": "commute",
+            "ko": "통근하다 / 출퇴근"
+          },
+          {
+            "en": "depart",
+            "ko": "출발하다"
+          },
+          {
+            "en": "badge",
+            "ko": "사원증 / 출입증"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "Starting [day], our company will operate a new [service] between [A] and [B].",
+            "ko": "개시 공지: [요일]부터 [A]와 [B] 구간에 새 [서비스]를 운영합니다."
+          },
+          {
+            "en": "Please show your [ID] when [action], and check [detail].",
+            "ko": "이용 수칙: [동작] 시 [신분증]을 제시하고 [세부사항]을 확인해 주세요."
+          }
+        ],
+        "samples": [
+          {
+            "label": "핵심 문장 연습",
+            "en": "Starting next Monday, our company will operate a new shuttle bus service between the main office and Central Station.",
+            "koTrans": "다음 주 월요일부터 본사와 센트럴역 사이에 신규 셔틀버스 노선이 운행됩니다.",
+            "ko": "between A and B 구문 앞뒤에서 짧게 끊어 주면 전달력이 확 올라갑니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part2",
+    "tab": "Part 2 · 사진",
+    "badge": "Part 2 · 사진 묘사 (Q3~4)",
+    "prepSec": 45,
+    "speakSec": 30,
+    "sets": [
+      {
+        "audioPrefix": "d3-part2",
+        "photo": "images/part2-park.png",
+        "title": "사진을 보고 30초 동안 묘사하거나 영어로 적어 보세요",
+        "promptEn": "This picture was taken in a sunny outdoor park. In the foreground, a woman wearing athletic clothes and wireless headphones is jogging along a paved path. In the background, there is a wooden bench surrounded by green trees, and a couple is walking in the distance.",
+        "promptKo": "이 사진은 맑은 야외 공원에서 찍혔습니다. 앞쪽에는 운동복과 무선 헤드폰을 착용한 여성이 포장된 산책로를 따라 조깅하고 있습니다. 뒤쪽에는 푸른 나무에 둘러싸인 나무 벤치가 있고, 멀리 커플이 걷고 있습니다.",
+        "tips": [
+          "전략 ① 복장+장소 연결: wearing athletic clothes and wireless headphones로 묘사 디테일을 살리세요.",
+          "전략 ② 수동태 배경: surrounded by green trees 같은 분사구문을 넣으면 IH~AL 가산점을 받습니다."
+        ],
+        "vocab": [
+          {
+            "en": "jogging",
+            "ko": "조깅하는"
+          },
+          {
+            "en": "wooden",
+            "ko": "나무로 된"
+          },
+          {
+            "en": "peaceful",
+            "ko": "평화로운"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "In the foreground, a woman wearing [clothes] is [verb]-ing along [place].",
+            "ko": "전경 묘사: 앞쪽에 [복장]을 한 여성이 [장소]를 따라 [동작] 중입니다."
+          },
+          {
+            "en": "In the background, there is a [object] surrounded by [trees/people].",
+            "ko": "배경 묘사: 뒤쪽에는 [주변]에 둘러싸인 [사물]이 있습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "고득점 모범 답변 (30초)",
+            "en": "This picture appears to be taken in a sunny city park. In the foreground, a woman in athletic wear and headphones is jogging on a paved trail. In the background, a wooden bench and tall green trees are visible, with two people strolling in the distance. Overall, the scene looks energetic and peaceful.",
+            "koTrans": "이 사진은 맑은 도심 공원에서 찍힌 것으로 보입니다. 앞쪽에는 운동복과 헤드폰을 착용한 여성이 포장된 산책로에서 조깅하고 있습니다. 뒤쪽에는 나무 벤치와 큰 푸른 나무들이 보이고, 멀리 두 사람이 거닐고 있습니다. 전반적으로 활기차고 평화로운 분위기입니다.",
+            "ko": "strolling(거닐고 있는) 같은 동사를 섞으면 단조로움을 피할 수 있어요."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part3",
+    "tab": "Part 3 · 응답",
+    "badge": "Part 3 · 듣고 응답하기 (Q5~7)",
+    "hasQuestions": true,
+    "sets": [
+      {
+        "title": "주제: 영화·영상 시청 습관 (Movies & Streaming)",
+        "questions": [
+          {
+            "qNum": "Q5",
+            "title": "Q5. 영화·프로그램 시청 빈도와 장소",
+            "audioPrefix": "d3-part3-q5",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "How often do you watch movies or shows, and where do you usually watch them?",
+            "promptKo": "영화나 프로그램을 얼마나 자주 보시나요? 주로 어디에서 보시나요?",
+            "tips": [
+              "빈도(twice a week) + 장소(at home) 두 요소를 빠짐없이 2문장 안에 넣으세요."
+            ],
+            "vocab": [
+              {
+                "en": "twice",
+                "ko": "두 번"
+              },
+              {
+                "en": "weekend",
+                "ko": "주말"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "I usually watch [what] [frequency], mostly [where].",
+                "ko": "빈도+장소: 주로 [장소]에서 [빈도] [대상]을 봅니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "I usually watch movies or shows twice a week, mostly at home on weekends.",
+                "koTrans": "저는 보통 일주일에 두 번, 주로 주말에 집에서 영화나 프로그램을 봅니다.",
+                "ko": "간결하고 정확한 빈도·장소 답변입니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q6",
+            "title": "Q6. 최근 본 영화·프로그램과 선택 이유",
+            "audioPrefix": "d3-part3-q6",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "Tell me about the last movie or show you watched and why you chose it.",
+            "promptKo": "가장 최근에 본 영화나 프로그램이 무엇인지, 왜 그것을 선택했는지 말해 주세요.",
+            "tips": [
+              "과거 시제(watched, recommended, had)를 일관되게 유지하세요."
+            ],
+            "vocab": [
+              {
+                "en": "recommend",
+                "ko": "추천하다"
+              },
+              {
+                "en": "reviews",
+                "ko": "후기/평점"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Last [day], I watched [title/genre] because [reason].",
+                "ko": "과거 경험: 지난 [요일]에 [이유] 때문에 [영화]를 봤습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "Last Saturday, I watched a sci-fi movie at home because my friends recommended it and it had great reviews.",
+                "koTrans": "지난 토요일에 친구들이 추천해 주고 평점도 좋아서 집에서 SF 영화를 한 편 봤습니다.",
+                "ko": "추천 + 평점 두 가지 이유를 자연스럽게 묶었습니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q7",
+            "title": "Q7. 집 스트리밍 vs 영화관 관람 선호 이유",
+            "audioPrefix": "d3-part3-q7",
+            "prepSec": 3,
+            "speakSec": 30,
+            "promptEn": "Do you prefer watching movies at home through streaming services or going to a movie theater? Why?",
+            "promptKo": "집에서 스트리밍으로 영화를 보는 것과 영화관에 가는 것 중 어느 쪽을 더 선호하나요? 이유는 무엇인가요?",
+            "tips": [
+              "First / Second 두 가지 이유(affordable·convenient + avoid crowded theaters)로 30초를 채우세요."
+            ],
+            "vocab": [
+              {
+                "en": "affordable",
+                "ko": "가격이 알맞은"
+              },
+              {
+                "en": "convenient",
+                "ko": "편리한"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Personally, I prefer [A] for two main reasons. First, ~. Second, ~.",
+                "ko": "양자택일 공식: 개인적으로 두 가지 이유로 [A]를 선호합니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "고득점 모범 답변 (30초)",
+                "en": "Personally, I prefer watching movies at home for two main reasons. First, it is much more affordable and convenient since I can pause whenever I want. Second, I can avoid crowded theaters and enjoy snacks comfortably.",
+                "koTrans": "개인적으로 두 가지 주요 이유로 집에서 영화 보는 것을 선호합니다. 첫째, 원할 때 멈출 수 있고 훨씬 경제적이며 편리합니다. 둘째, 붐비는 극장을 피하고 편하게 간식을 즐길 수 있습니다.",
+                "ko": "affordable과 crowded 같은 고득점 형용사가 포인트입니다."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part4",
+    "tab": "Part 4 · 도표",
+    "badge": "Part 4 · 표 보고 답하기 (Q8~10)",
+    "prepSec": 45,
+    "speakSec": 15,
+    "sets": [
+      {
+        "audioPrefix": "d3-part4",
+        "title": "신규 직원 온보딩 세미나 일정표 (Orientation Schedule)",
+        "table": {
+          "headers": [
+            "시간",
+            "세션 내용",
+            "장소 / 비고"
+          ],
+          "rows": [
+            [
+              "09:00 AM",
+              "Registration & Welcome",
+              "Main Lobby"
+            ],
+            [
+              "09:30 AM",
+              "IT Setup Session",
+              "Room 204"
+            ],
+            [
+              "10:30 AM",
+              "HR Policy Briefing (변경)",
+              "Conference Room B"
+            ],
+            [
+              "12:00 PM",
+              "Team Lunch",
+              "Company Cafeteria"
+            ],
+            [
+              "02:00 PM",
+              "Q&A with Senior Managers",
+              "Conference Room B"
+            ]
+          ]
+        },
+        "promptEn": "Hello, welcome to the New Employee Orientation. Registration begins at nine AM in the lobby, followed by an IT setup session in Room 204. Notice that the HR policy briefing at ten thirty has been moved to Conference Room B, and the team lunch will be served at noon. Finally, a Q and A session with senior managers will wrap up the day at two PM.",
+        "promptKo": "안녕하세요, 신규 직원 오리엔테이션에 오신 것을 환영합니다. 접수는 오전 9시 로비에서 시작하며, 이어서 204호에서 IT 세팅 세션이 있습니다. 오전 10시 30분 인사 정책 브리핑은 대회의실 B로 장소가 변경되었으니 참고 바라며, 정오에는 팀 점심이 제공됩니다. 마지막으로 오후 2시에 선배 매니저들과의 질의응답으로 일정을 마무리합니다.",
+        "tips": [
+          "전략 ① 변경 함정 포착: 'has been moved to Conference Room B'처럼 장소 변경 문장을 정확히 짚으세요.",
+          "전략 ② 시간+장소 묶기: at 10:30 AM in Conference Room B 순서로 말하면 깔끔합니다."
+        ],
+        "vocab": [
+          {
+            "en": "registration",
+            "ko": "등록/접수"
+          },
+          {
+            "en": "session",
+            "ko": "세션/시간"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "The [event] at [time] has been moved from [A] to [B].",
+            "ko": "변경 안내: [시간] [행사]가 [A]에서 [B]로 이동되었습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "Q10 변경사항 모범 답변 (30초)",
+            "en": "Sure, there is one important update to the schedule. The HR policy briefing at ten thirty AM has been moved from Room 204 to Conference Room B.",
+            "koTrans": "네, 일정에 중요한 변경 사항이 하나 있습니다. 오전 10시 30분 인사 정책 브리핑이 204호에서 대회의실 B로 옮겨졌습니다.",
+            "ko": "Q10은 변경된 1~2개 항목만 정확히 짚어 주면 만점입니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part5",
+    "tab": "Part 5 · 의견제시",
+    "badge": "Part 5 · 의견 제시하기 (Q11)",
+    "prepSec": 45,
+    "speakSec": 60,
+    "sets": [
+      {
+        "audioPrefix": "d3-part5",
+        "title": "대중교통 출퇴근 vs 자가용 출퇴근",
+        "promptEn": "Some people prefer using public transportation to commute to work, while others prefer driving their own cars. Which option do you think is better, and why?",
+        "promptKo": "어떤 사람들은 출퇴근할 때 대중교통 이용을 선호하는 반면, 다른 사람들은 자가용 운전을 선호합니다. 어느 쪽이 더 낫다고 생각하며, 그 이유는 무엇인가요?",
+        "tips": [
+          "전략 ① 교통+비용 근거: heavy traffic congestion + save money on gas and parking을 결합하세요.",
+          "전략 ② 친환경 보너스: environmentally friendly + reduces air pollution은 Part 5 만능 2순위 근거입니다."
+        ],
+        "vocab": [
+          {
+            "en": "congestion",
+            "ko": "교통 혼잡"
+          },
+          {
+            "en": "efficient",
+            "ko": "효율적인"
+          },
+          {
+            "en": "environment",
+            "ko": "환경"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "First, it helps commuters avoid [problem] and save money on [cost].",
+            "ko": "근거 1: 통근자들이 [문제]를 피하고 [비용]을 아낄 수 있게 해 줍니다."
+          },
+          {
+            "en": "Second, [choice] is more environmentally friendly because it reduces [harm].",
+            "ko": "근거 2: [선택]은 [피해]를 줄여 주어 더 친환경적입니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "60초 고득점 모범 답변 (AL 목표)",
+            "en": "Personally, I strongly believe using public transportation is a much better option for daily commuting. First, it helps commuters avoid heavy traffic congestion and save money on gas and parking. For example, taking the subway allows me to arrive on time and read or study during the ride. Second, public transit is more environmentally friendly because it reduces air pollution. For these reasons, I definitely prefer public transportation over driving.",
+            "koTrans": "개인적으로 매일 출퇴근에는 대중교통을 이용하는 편이 훨씬 낫다고 강하게 생각합니다. 첫째, 통근자들이 극심한 교통 체증을 피하고 주유비와 주차비를 절약할 수 있습니다. 예를 들어 지하철을 타면 제시간에 도착할 수 있고 이동 중에 책이나 공부를 할 수 있습니다. 둘째, 대중교통은 대기 오염을 줄여 주기 때문에 훨씬 친환경적입니다. 이러한 이유로 저는 자가용 운전보다 대중교통을 분명히 선호합니다.",
+            "ko": "주장 → 근거1+구체적 예시 → 근거2 → 결론 4단 공식으로 60초를 꽉 채우세요."
+          }
+        ]
+      }
+    ]
+  }
+];
+const ARCHIVE = [
+  { date: "2026-12-15", label: "12/15 (화) · Day 3", parts: PARTS_DAY3 },
+  { date: "2026-12-14", label: "12/14 (월) · Day 2", parts: PARTS_DAY2 },
+  { date: "2026-12-13", label: "12/13 (일) · Day 1", parts: PARTS }
+];
+let currentDateIdx = Number(sessionStorage.getItem("toeic-date-idx") || 0);
+if (currentDateIdx >= ARCHIVE.length) currentDateIdx = 0;
+let calOpen = false;
+let calYear = 2026;
+let calMonth = 11; // 0-indexed: 11 = December
+
+function getActiveEntry() {
+  return ARCHIVE[currentDateIdx] || ARCHIVE[0];
+}
+function getActiveParts() {
+  return getActiveEntry().parts;
+}
+function keyPrefix() {
+  const d = getActiveEntry().date;
+  return d === "2026-12-13" ? "" : `${d}-`;
+}
+
+function renderCalendar() {
+  const pop = document.getElementById("cal-popup");
+  if (!pop) return;
+  if (!calOpen) {
+    pop.classList.add("hidden");
+    return;
+  }
+  pop.classList.remove("hidden");
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const archiveMap = new Map();
+  ARCHIVE.forEach((e, idx) => archiveMap.set(e.date, idx));
+  const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+
+  let cells = "";
+  for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const mm = String(calMonth + 1).padStart(2, "0");
+    const dd = String(d).padStart(2, "0");
+    const iso = `${calYear}-${mm}-${dd}`;
+    const idx = archiveMap.get(iso);
+    const hasEntry = idx !== undefined;
+    const isSel = idx === currentDateIdx;
+    const bg = isSel ? "var(--accent)" : hasEntry ? "var(--accent-soft)" : "transparent";
+    const col = isSel ? "#fff" : hasEntry ? "var(--accent)" : "var(--muted)";
+    const fw = hasEntry ? "800" : "500";
+    const border = hasEntry && !isSel ? "1px solid var(--accent)" : "1px solid transparent";
+    cells += `<button type="button" ${hasEntry ? `data-cal-idx="${idx}"` : "disabled"} style="height:34px;border-radius:10px;border:${border};background:${bg};color:${col};font-weight:${fw};font-size:13px;cursor:${hasEntry ? "pointer" : "default"};opacity:${hasEntry ? "1" : "0.45"};">${d}</button>`;
+  }
+
+  pop.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <button type="button" class="set-btn" id="cal-prev">◀</button>
+      <strong style="font-size:14px;">${calYear}년 ${calMonth + 1}월</strong>
+      <button type="button" class="set-btn" id="cal-next">▶</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">
+      ${weekdays.map(w => `<div>${w}</div>`).join("")}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+      ${cells}
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">파란 색으로 표시된 날짜를 누르면 해당 일자 기출로 이동해요</div>
+  `;
+
+  document.getElementById("cal-prev").onclick = () => {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  };
+  document.getElementById("cal-next").onclick = () => {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  };
+  pop.querySelectorAll("[data-cal-idx]").forEach(b => {
+    b.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      currentDateIdx = Number(b.dataset.calIdx);
+      sessionStorage.setItem("toeic-date-idx", String(currentDateIdx));
+      part2Revealed = false;
+      calOpen = false;
+      render();
+    };
+  });
+}
+
+function renderDateChips() {
+  const calLabel = document.getElementById("cal-label");
+  if (calLabel) calLabel.textContent = getActiveEntry().label;
+  const calBtn = document.getElementById("cal-toggle-btn");
+  if (calBtn) {
+    calBtn.className = "set-btn" + (currentPartId !== "cram" && currentPartId !== "vocab" ? " active" : "");
+    calBtn.onclick = () => {
+      calOpen = !calOpen;
+      renderCalendar();
+    };
+  }
+  const cramTopBtn = document.getElementById("cram-top-btn");
+  if (cramTopBtn) {
+    cramTopBtn.className = "set-btn" + (currentPartId === "cram" ? " active" : "");
+    cramTopBtn.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      calOpen = false;
+      currentPartId = currentPartId === "cram" ? "part1" : "cram";
+      sessionStorage.setItem("toeic-tab", currentPartId);
+      render();
+    };
+  }
+  const vocabTopBtn = document.getElementById("vocab-top-btn");
+  if (vocabTopBtn) {
+    vocabTopBtn.className = "set-btn" + (currentPartId === "vocab" ? " active" : "");
+    vocabTopBtn.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      calOpen = false;
+      currentPartId = currentPartId === "vocab" ? "part1" : "vocab";
+      sessionStorage.setItem("toeic-tab", currentPartId);
+      render();
+    };
+  }
+  renderCalendar();
+
+  const wrap = document.getElementById("date-chips");
+  if (wrap) wrap.innerHTML = "";
+}
+
+function editDist(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function getWordPool(setObj) {
+  const map = new Map();
+  (setObj.vocab || []).forEach(v => map.set(v.en.toLowerCase(), v.ko));
+  WORD_BANK.forEach(([en, ko]) => { if (!map.has(en)) map.set(en, ko); });
+  return Array.from(map.entries()); // [en, ko]
+}
+
+function suggestWords(rawWord, setObj) {
+  const pool = getWordPool(setObj);
+  if (/[가-힣]/.test(rawWord)) {
+    const kq = rawWord.trim();
+    if (!kq) return [];
+    const scored = [];
+    for (const [word, ko] of pool) {
+      if (ko.includes(kq)) {
+        const starts = ko.startsWith(kq) ? 0 : 1;
+        scored.push({ word, ko, score: starts + ko.length * 0.01 });
+      }
+    }
+    scored.sort((a, b) => a.score - b.score);
+    return scored.slice(0, 6);
+  }
+  const q = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+  if (q.length < 2) return [];
+  const scored = [];
+  for (const [word, ko] of pool) {
+    if (word === q) continue;
+    let score = 999;
+    if (word.startsWith(q)) {
+      score = 0.2 + (word.length - q.length) * 0.05;
+    } else if (word.includes(q)) {
+      score = 1.2 + (word.length - q.length) * 0.05;
+    } else {
+      const d = editDist(q, word);
+      if (d <= Math.max(2, Math.floor(word.length * 0.45))) {
+        score = 2 + d + (q[0] === word[0] ? -0.4 : 0);
+      }
+    }
+    if (score < 999) scored.push({ word, ko, score });
+  }
+  scored.sort((a, b) => a.score - b.score);
+  return scored.slice(0, 6);
+}
+
+function checkGrammarAndSpelling(text, setObj) {
+  const trimmed = text.trim();
+  if (!trimmed) return { empty: true };
+  const issues = [];
+  let fixed = trimmed;
+
+  const rules = [
+    {
+      re: /\bI am prefer\b/gi,
+      msg: "'prefer'는 일반동사라 'am' 없이 'I prefer'로 써야 해요.",
+      rep: () => "I prefer"
+    },
+    {
+      re: /\bI am agree\b/gi,
+      msg: "'agree' 앞에는 'am'을 쓰지 않고 'I agree'라고 해요.",
+      rep: () => "I agree"
+    },
+    {
+      re: /\bthere have\b/gi,
+      msg: "'~이 있다'는 'there have'가 아니라 'there is / there are'를 써야 해요.",
+      rep: () => "there are"
+    },
+    {
+      re: /\bthere is (two|three|many|some|several)\b/gi,
+      msg: "복수 명사 앞에는 'there is' 대신 'there are'를 써야 해요.",
+      rep: (_, w) => `there are ${w}`
+    },
+    {
+      re: /\bpeoples\b/gi,
+      msg: "'people' 자체가 복수라 뒤에 s를 붙이지 않아요.",
+      rep: () => "people"
+    },
+    {
+      re: /\bdiscuss about\b/gi,
+      msg: "'discuss'는 뒤에 'about' 없이 바로 목적어를 써요.",
+      rep: () => "discuss"
+    },
+    {
+      re: /\bmore better\b/gi,
+      msg: "'better' 자체가 비교급이라 'more'를 빼야 해요.",
+      rep: () => "better"
+    },
+    {
+      re: /\btwo colleagues is\b/gi,
+      msg: "복수 주어(colleagues) 뒤에는 'are'를 써야 해요.",
+      rep: () => "two colleagues are"
+    },
+    {
+      re: /\btwo people is\b/gi,
+      msg: "복수 주어(people) 뒤에는 'are'를 써야 해요.",
+      rep: () => "two people are"
+    },
+    {
+      re: /\bvery enjoy\b/gi,
+      msg: "동사 'enjoy'는 'very' 대신 'really enjoy'로 꾸며줘요.",
+      rep: () => "really enjoy"
+    },
+    {
+      re: /\b([Ii]) satisfied\b/g,
+      msg: "'만족했다'는 수동 표현인 'I was satisfied'로 써야 해요.",
+      rep: (_, p1) => `${p1} was satisfied`
+    },
+    {
+      re: /\bis\s+(?:very\s+)?fast\s+arrived\b/gi,
+      msg: "'arrived'는 일반동사 과거형이라 'is' 없이 'arrived very fast'로 써요.",
+      rep: () => "arrived very fast"
+    },
+    {
+      re: /\b([Ii])\s+(?:always|usually|very)\s+busy\b/g,
+      msg: "'busy'는 형용사라 주어 뒤에 be동사('I am always busy')가 꼭 들어가야 해요.",
+      rep: (m, p1) => m.replace(p1, `${p1} am`)
+    },
+    {
+      re: /\bbusy to work\b/gi,
+      msg: "'일로 바쁘다'는 'busy to work'가 아니라 'busy with work'라고 써요.",
+      rep: () => "busy with work"
+    },
+    {
+      re: /\b([Ii])\s+difficult\s+to\b/g,
+      msg: "'내가 ~하기 어렵다'는 'I difficult to'가 아니라 'it is difficult for me to' 구문을 써요.",
+      rep: () => "it is difficult for me to"
+    },
+    {
+      re: /\btwice of week\b/gi,
+      msg: "'일주일에 두 번'은 'twice of week'가 아니라 'twice a week'예요.",
+      rep: () => "twice a week"
+    },
+    {
+      re: /\barrived(\s+\w+)*\s+in my home\b/gi,
+      msg: "'도착하다' 뒤에는 'in my home' 대신 'at my home' 또는 'home'을 써요.",
+      rep: (m) => m.replace(/in my home/i, "at my home")
+    },
+    {
+      re: /\bin my home\b/gi,
+      msg: "'집에서'는 'in my home'보다 'at home'이 가장 자연스러워요.",
+      rep: () => "at home"
+    },
+    {
+      re: /\bafter workout\b/gi,
+      msg: "'운동 후에'는 'after a workout' 또는 'after working out'으로 써요.",
+      rep: () => "after working out"
+    },
+    {
+      re: /\bphote\b/gi,
+      msg: "'phote'는 오타예요. 'photo'로 고쳐야 해요.",
+      rep: () => "photo"
+    },
+    {
+      re: /\bin airport terminal\b/gi,
+      msg: "단수 가산명사 앞에는 관사가 필요해요. 실내는 'inside an airport terminal'이 자연스러워요.",
+      rep: () => "inside an airport terminal"
+    },
+    {
+      re: /\bwearing (black|white|blue|red|dark|gray|grey|brown|green) (jacket|coat|shirt|suit|sweater|dress|hat)\b/gi,
+      msg: "단수 명사(옷) 앞에는 관사 'a'를 붙여 'wearing a ...'로 써야 해요.",
+      rep: (_, c, item) => `wearing a ${c} ${item}`
+    },
+    {
+      re: /\bwatching (a|the|his|her) (mobile |cell |smart)?phone\b/gi,
+      msg: "휴대폰 화면을 볼 때는 'watch'보다 'looking at' 또는 'checking'이 자연스러워요.",
+      rep: (_, det, kind) => `looking at ${det} ${kind || ""}phone`
+    },
+    {
+      re: /\bon by hand\b/gi,
+      msg: "'on by hand'는 비문이에요. 손에 들고 있다는 'in his hand' 또는 'in her hand'로 써야 해요.",
+      rep: () => "in his hand"
+    },
+    {
+      re: /\b(in the (?:center|middle|background|foreground) of the (?:photo|picture|phote))\.\s+(there (?:is|are)|a |an |two |three |many |some )/gi,
+      msg: "'In the center/background of the photo'는 부사구라 마침표(.) 대신 쉼표(,)로 뒷문장과 이어야 해요.",
+      rep: (_, p1, p2) => `${p1}, ${p2}`
+    },
+    {
+      re: /\b(?:in|at) inside\b/gi,
+      msg: "'in inside'는 뜻이 겹쳐요. 'inside' 하나만 쓰시면 돼요.",
+      rep: () => "inside"
+    },
+    {
+      re: /\bin the park\b/gi,
+      msg: "사진 속 공원을 처음 소개할 때는 'the'보다 'in a park'가 자연스러워요.",
+      rep: () => "in a park"
+    },
+    {
+      re: /\b(a woman|a man|a person) wearing ([^.,!?]+?) and (?:she|he|they) (?:is|are)\b/gi,
+      msg: "'a woman wearing ~' 뒤에 동사가 빠졌어요. 'there is a woman wearing ~, and she is' 또는 'a woman in ~ is'로 써야 해요.",
+      rep: (_, who, outfit) => `there is ${who} wearing ${outfit}, and ${who.includes("woman") ? "she is" : "he is"}`
+    },
+    {
+      re: /\b(?:a )?(black|white|blue|red|dark|gray|grey) sport suit\b/gi,
+      msg: "운동복은 'sport suit'보다 'a ... workout outfit' 또는 '... sportswear'가 자연스러워요.",
+      rep: (_, c) => `a ${c} workout outfit`
+    },
+    {
+      re: /\blistenning\b/gi,
+      msg: "스펠링: 'listenning'은 오타예요. 'listening'('n' 한 번)으로 써야 해요.",
+      rep: () => "listening"
+    },
+    {
+      re: /\b(?:with )?listening to headphone\b/gi,
+      msg: "헤드폰을 쓰고 있을 때는 'while wearing headphones' 또는 'while listening to music with headphones'(복수형)로 써요.",
+      rep: () => "while wearing headphones"
+    },
+    {
+      re: /\bheadphone\b/gi,
+      msg: "헤드폰은 양쪽 귀에 쓰므로 항상 복수형 'headphones'로 써요.",
+      rep: () => "headphones"
+    },
+    {
+      re: /\bin the load\b/gi,
+      msg: "스펠링·전치사: 'load'는 '짐'이에요. 산책로/길은 'along the path' 또는 'on the road'로 써야 해요.",
+      rep: () => "along the path"
+    },
+    {
+      re: /\bshaking hands\b/gi,
+      msg: "참고: 사진에서 손을 잡고 걷는 모습이라면 악수(shaking hands)가 아니라 'holding hands'예요.",
+      rep: () => "holding hands"
+    },
+    {
+      re: /\bseems like to ([a-z]+)/gi,
+      msg: "'seems' 뒤에 형용사가 올 때는 'like'와 'to'를 모두 빼고 'seems + 형용사'로 써요.",
+      rep: (_, adj) => `seems ${adj}`
+    },
+    {
+      re: /\bseems to (peaceful|energetic|happy|quiet|busy|cozy|bright|relaxing|modern|comfortable)\b/gi,
+      msg: "'seems' 뒤에 형용사가 바로 올 때는 'to' 없이 'seems + 형용사'로 써요.",
+      rep: (_, adj) => `seems ${adj}`
+    },
+    {
+      re: /\bsay healthy\b/gi,
+      msg: "'건강을 유지하다'는 'say healthy'가 아니라 'stay healthy'예요.",
+      rep: () => "stay healthy"
+    },
+    {
+      re: /\bfor running\b/gi,
+      msg: "'러닝을 하다'는 'go running'으로 표현하는 게 가장 자연스러워요.",
+      rep: () => "go running"
+    },
+    {
+      re: /\bin once of week\b/gi,
+      msg: "'일주일에 한 번'은 'in'과 'of' 없이 'once a week'로 써요.",
+      rep: () => "once a week"
+    },
+    {
+      re: /\bfastfood\b/gi,
+      msg: "'fast food'는 두 단어로 띄어 씁니다.",
+      rep: () => "fast food"
+    },
+    {
+      re: /\bwiwh\b/gi,
+      msg: "스펠링: 'wiwh'는 'with'(또는 '~같은'은 'like') 오타예요.",
+      rep: () => "like"
+    },
+    {
+      re: /\bhamberger\b/gi,
+      msg: "스펠링: 'hamberger' → 'hamburger'(복수형 'hamburgers')로 고쳐야 해요.",
+      rep: () => "hamburgers"
+    },
+    {
+      re: /\bthese day is\b/gi,
+      msg: "지난 일을 말할 때는 'that day was'(그날은 ~였다)로 시제를 맞춰야 해요.",
+      rep: () => "that day was"
+    },
+    {
+      re: /\bi like most atmosphere\b/gi,
+      msg: "과거 시제와 어순·관사: 'I liked its atmosphere the most'가 자연스러워요.",
+      rep: () => "I liked its atmosphere the most"
+    },
+    {
+      re: /\bi\b/g,
+      msg: "대명사 'I'(나)는 문장 중간에서도 항상 대문자 'I'로 써야 해요.",
+      rep: () => "I"
+    }
+  ];
+
+  rules.forEach(r => {
+    if (r.re.test(fixed)) {
+      issues.push(r.msg);
+      fixed = fixed.replace(r.re, r.rep);
+    }
+  });
+
+  // Capitalize first letter of each sentence & ensure space after period
+  fixed = fixed.replace(/\.([A-Za-z])/g, ". $1");
+  fixed = fixed.replace(/(^|[.!?]\s+)([a-z])/g, (_, pre, ch) => pre + ch.toUpperCase());
+
+  if (!/[.!?]$/.test(fixed)) {
+    fixed += ".";
+  }
+
+  return { empty: false, fixed, issues };
+}
+
+const VOCAB_SPRITE = {"about":[0,0.0,1.872],"access":[0,2.122,3.994],"accessories":[0,4.244,6.14],"accommodate":[0,6.39,8.262],"accomplish":[0,8.512,10.384],"adjacent":[0,10.634,12.506],"admission":[0,12.756,14.628],"advance":[0,14.878,16.75],"advantage":[0,17.0,18.872],"affordable":[0,19.122,20.994],"after":[0,21.244,23.116],"afternoon":[0,23.366,25.238],"again":[0,25.488,27.36],"ago":[0,27.61,29.482],"agree":[0,29.732,31.604],"air":[7,161.522,163.394],"airport":[0,31.854,33.726],"all":[0,33.976,35.848],"allow":[0,36.098,37.97],"alone":[0,38.22,40.092],"also":[0,40.342,42.214],"alternative":[0,42.464,44.336],"although":[0,44.586,46.458],"always":[0,46.708,48.58],"among":[0,48.83,50.702],"and":[7,163.644,165.516],"another":[0,50.952,52.824],"anticipate":[0,53.074,54.946],"any":[0,55.196,57.068],"anything":[0,57.318,59.19],"apologize":[0,59.44,61.408],"appears":[0,61.658,63.53],"approachable":[0,63.78,65.652],"art":[0,65.902,67.774],"asleep":[0,68.024,69.896],"at":[7,165.766,167.638],"athletic":[7,167.888,169.76],"atmosphere":[0,70.146,72.018],"attention":[0,72.268,74.14],"attentive":[0,74.39,76.262],"auditorium":[0,76.512,78.384],"available":[0,78.634,80.506],"avoid":[7,170.01,171.882],"away":[0,80.756,82.628],"background":[0,82.878,84.75],"badge":[0,85.0,86.872],"bank":[0,87.122,88.994],"because":[0,89.244,91.116],"been":[7,172.132,174.004],"before":[0,91.366,93.238],"behind":[0,93.488,95.36],"beige":[0,95.61,97.482],"believe":[0,97.732,99.604],"beneficial":[0,99.854,101.726],"benefit":[0,101.976,103.848],"benefits":[0,104.098,105.97],"beside":[0,106.22,108.092],"better":[0,108.342,110.214],"biggest":[0,110.464,112.336],"boarding":[0,112.586,114.458],"book":[0,114.708,116.58],"boss":[0,116.83,118.702],"both":[0,118.952,120.824],"bought":[0,121.074,122.946],"brainstorming":[0,123.196,125.068],"breakfast":[0,125.318,127.19],"bright":[0,127.44,129.312],"bring":[0,129.562,131.434],"busy":[0,131.684,133.556],"buy":[0,133.806,135.678],"by":[7,174.254,176.126],"cafe":[0,135.928,137.8],"calm":[0,138.05,139.922],"card":[0,140.172,142.044],"carry":[0,142.294,144.166],"casual":[0,144.416,146.288],"celebrate":[0,146.538,148.41],"center":[0,148.66,150.532],"central":[0,150.782,152.654],"certainly":[0,152.904,154.776],"chatting":[0,155.026,156.898],"cheap":[0,157.148,159.02],"check":[0,159.27,161.142],"checking":[0,161.392,163.264],"choose":[0,163.514,165.386],"choosing":[0,165.636,167.508],"chunking":[0,167.758,169.63],"city":[0,169.88,171.752],"class":[0,172.002,173.874],"classes":[1,0.0,1.872],"clean":[1,2.122,3.994],"clear":[1,4.244,6.116],"client":[1,6.366,8.238],"closed":[1,8.488,10.36],"clothes":[1,10.61,12.482],"clothing":[1,12.732,14.604],"coats":[1,14.854,16.726],"code":[1,16.976,18.848],"coffee":[1,19.098,20.97],"collaborate":[1,21.22,23.092],"collaborative":[1,23.342,25.214],"colleague":[1,25.464,27.336],"colleagues":[1,27.586,29.458],"collections":[1,29.708,31.58],"comfortable":[1,31.83,33.702],"communication":[1,33.952,35.944],"community":[1,36.194,38.066],"commute":[1,38.316,40.188],"commuters":[7,176.376,178.248],"commuting":[1,40.438,42.31],"companies":[1,42.56,44.432],"company":[1,44.682,46.554],"compare":[1,46.804,48.676],"compared":[1,48.926,50.798],"comparison":[1,51.048,52.92],"compensate":[1,53.17,55.042],"complex":[1,55.292,57.164],"comprehensive":[1,57.414,59.334],"computer":[1,59.584,61.456],"concentrate":[1,61.706,63.578],"conference":[1,63.828,65.7],"confidential":[1,65.95,67.894],"congestion":[1,68.144,70.016],"consider":[1,70.266,72.138],"considerable":[1,72.388,74.26],"consistent":[1,74.51,76.382],"consult":[1,76.632,78.504],"contemporary":[1,78.754,80.626],"contribute":[1,80.876,82.748],"convenience":[1,82.998,84.87],"convenience store":[1,85.12,87.136],"convenient":[1,87.386,89.258],"conversation":[1,89.508,91.428],"cook":[1,91.678,93.55],"cooking":[1,93.8,95.672],"cooperation":[1,95.922,97.794],"coordinate":[1,98.044,99.916],"core":[1,100.166,102.038],"counter":[1,102.288,104.16],"coupon":[1,104.41,106.282],"coworker":[1,106.532,108.404],"coworkers":[1,108.654,110.526],"cozy":[1,110.776,112.648],"credit":[1,112.898,114.77],"credit card":[1,115.02,116.892],"crowded":[7,178.498,180.37],"cup":[1,117.142,119.014],"customer":[1,119.264,121.136],"customers":[1,121.386,123.258],"customize":[1,123.508,125.38],"daily":[1,125.63,127.502],"dangerous":[1,127.752,129.624],"dark":[1,129.874,131.746],"day":[1,131.996,133.868],"days":[1,134.118,135.99],"deadline":[1,136.24,138.112],"dedicated":[1,138.362,140.234],"delicious":[1,140.484,142.356],"delivered":[1,142.606,144.478],"delivery":[1,144.728,146.6],"demonstrate":[1,146.85,148.722],"depart":[1,148.972,150.844],"department":[1,151.094,152.966],"dependable":[1,153.216,155.088],"desk":[1,155.338,157.21],"details":[1,157.46,159.332],"determine":[1,159.582,161.454],"different":[1,161.704,163.576],"difficult":[1,163.826,165.698],"digital":[1,165.948,167.82],"dinner":[1,168.07,169.942],"disadvantage":[1,170.192,172.184],"disagree":[1,172.434,174.306],"disappointed":[2,0.0,1.872],"discount":[2,2.122,3.994],"discussing":[2,4.244,6.116],"distraction":[2,6.366,8.238],"distractions":[2,8.488,10.432],"diverse":[2,10.682,12.554],"dividing":[2,12.804,14.676],"doing":[7,236.008,237.88],"drastically":[2,14.926,16.798],"dress":[2,17.048,18.92],"drink":[2,19.17,21.042],"drinking":[2,21.292,23.164],"easier":[2,23.414,25.286],"easy":[2,25.536,27.408],"eat":[2,27.658,29.53],"effective":[2,29.78,31.652],"efficiency":[2,31.902,33.774],"efficient":[2,34.024,35.896],"efficiently":[2,36.146,38.018],"eliminate":[2,38.268,40.14],"emphasize":[2,40.39,42.262],"employee":[2,42.512,44.384],"employees":[2,44.634,46.506],"end":[2,46.756,48.628],"energetic":[2,48.878,50.75],"energy":[2,51.0,52.872],"enhance":[2,53.122,54.994],"enjoy":[2,55.244,57.116],"ensure":[2,57.366,59.238],"enthusiastic":[2,59.488,61.6],"entrance":[2,61.85,63.722],"environment":[2,63.972,65.844],"environmentally":[7,180.62,182.708],"escalator":[2,66.094,67.966],"especially":[2,68.216,70.088],"essential":[2,70.338,72.21],"establish":[2,72.46,74.332],"evaluate":[2,74.582,76.454],"evening":[2,76.704,78.576],"event":[2,78.826,80.698],"every":[2,80.948,82.82],"everyday":[2,83.07,84.942],"example":[2,85.192,87.064],"exceed":[2,87.314,89.186],"exceptional":[2,89.436,91.308],"exchange":[2,91.558,93.43],"excited":[2,93.68,95.552],"exercise":[2,95.802,97.722],"exercising":[2,97.972,99.892],"expand":[2,100.142,102.014],"expensive":[2,102.264,104.136],"express":[2,104.386,106.258],"factor":[2,106.508,108.38],"fall":[2,108.63,110.502],"family":[2,110.752,112.624],"fast":[2,112.874,114.746],"faster":[2,114.996,116.868],"fee":[2,117.118,118.99],"feel":[2,119.24,121.112],"few":[2,121.362,123.234],"financial":[2,123.484,125.356],"find":[2,125.606,127.478],"finish":[2,127.728,129.6],"finishing":[2,129.85,131.722],"first":[2,131.972,133.844],"fit":[2,134.094,135.966],"flexible":[2,136.216,138.088],"floor":[2,138.338,140.21],"focus":[2,140.46,142.332],"focused":[2,142.582,144.454],"focusing":[2,144.704,146.576],"food":[2,146.826,148.698],"foreground":[2,148.948,150.82],"formal":[2,151.07,152.942],"foster":[2,153.192,155.064],"free":[2,155.314,157.186],"free shipping":[2,157.436,159.308],"frequent":[2,159.558,161.43],"fresh":[2,161.68,163.552],"freshness":[2,163.802,165.674],"friday":[2,165.924,167.796],"friend":[2,168.046,169.918],"friendly":[2,170.168,172.04],"friends":[2,172.29,174.162],"fruits":[3,0.0,1.872],"frustrated":[3,2.122,3.994],"fulfill":[3,4.244,6.116],"fuzzy":[3,6.366,8.238],"gas":[7,182.958,184.83],"gate":[3,8.488,10.36],"gift":[3,10.61,12.482],"give":[3,12.732,14.604],"glass":[3,14.854,16.726],"going":[3,16.976,18.848],"good":[3,19.098,20.97],"green":[3,21.22,23.092],"groceries":[3,23.342,25.214],"grocery":[3,25.464,27.336],"grocery store":[3,27.586,29.53],"guarantee":[3,29.78,31.652],"gym":[3,31.902,33.774],"had":[7,185.08,186.952],"hall":[3,34.024,35.896],"happening":[3,36.146,38.018],"happy":[3,38.268,40.14],"has":[7,187.202,189.074],"having":[3,40.39,42.262],"heading":[3,42.512,44.384],"health":[3,44.634,46.506],"healthy":[3,46.756,48.628],"heard":[3,48.878,50.75],"heavy":[7,189.324,191.196],"held":[3,51.0,52.872],"helped":[3,53.122,54.994],"helpful":[3,55.244,57.116],"helps":[3,57.366,59.238],"hesitate":[3,59.488,61.36],"hobby":[3,61.61,63.482],"holding":[3,63.732,65.604],"holiday":[3,65.854,67.726],"home":[3,67.976,69.848],"hosted":[3,70.098,71.97],"hosting":[3,72.22,74.092],"hour":[3,74.342,76.214],"however":[3,76.464,78.336],"iced":[3,78.586,80.458],"ideas":[3,80.708,82.58],"implement":[3,82.83,84.702],"important":[3,84.952,86.824],"improves":[3,87.074,88.946],"in":[7,191.446,193.318],"incentive":[3,89.196,91.068],"included":[3,91.318,93.19],"inconvenience":[3,93.44,95.408],"incorporate":[3,95.658,97.53],"indicate":[3,97.78,99.652],"individual":[3,99.902,101.774],"inevitable":[3,102.024,103.896],"information":[3,104.146,106.018],"ingredients":[3,106.268,108.212],"initiative":[3,108.462,110.334],"innovative":[3,110.584,112.456],"inside":[3,112.706,114.578],"instance":[3,114.828,116.7],"instead":[3,116.95,118.822],"instructor":[3,119.072,120.944],"interact":[3,121.194,123.066],"interested":[3,123.316,125.188],"interfere":[3,125.438,127.31],"iron":[3,127.56,129.432],"it":[7,193.568,195.44],"italian":[3,129.682,131.554],"items":[3,131.804,133.676],"jacket":[3,133.926,135.798],"jogging":[3,136.048,137.92],"join":[7,195.69,197.562],"journey":[3,138.17,140.042],"just":[3,140.292,142.164],"kind":[3,142.414,144.286],"kinds":[3,144.536,146.408],"korean":[3,146.658,148.53],"lab":[3,148.78,150.652],"laptop":[3,150.902,152.774],"large":[3,153.024,154.896],"last":[3,155.146,157.018],"lecture":[3,157.268,159.14],"lectures":[3,159.39,161.262],"led":[3,161.512,163.384],"left":[3,163.634,165.506],"library":[3,165.756,167.628],"like":[3,167.878,169.75],"liked":[3,170.0,171.872],"lobby":[3,172.122,173.994],"location":[4,0.0,1.872],"looking":[4,2.122,3.994],"looks":[4,4.244,6.116],"lot":[4,6.366,8.238],"lunch":[4,8.488,10.36],"main":[4,10.61,12.482],"maintain":[4,12.732,14.604],"maintenance":[4,14.854,16.726],"make":[4,16.976,18.848],"makes":[4,19.098,20.97],"making":[4,21.22,23.092],"man":[4,23.342,25.214],"management":[4,25.464,27.336],"manager":[4,27.586,29.458],"market":[4,29.708,31.58],"materials":[4,31.83,33.75],"maximize":[4,34.0,35.92],"meal":[4,36.17,38.042],"meat":[4,38.292,40.164],"media":[4,40.414,42.286],"meeting":[4,42.536,44.408],"members":[4,44.658,46.53],"menu":[4,46.78,48.652],"middle":[4,48.902,50.774],"mind":[4,51.024,52.896],"minimize":[4,53.146,55.018],"minutes":[4,55.268,57.14],"modern":[4,57.39,59.262],"monday":[7,197.812,199.684],"money":[4,59.512,61.384],"more":[4,61.634,63.506],"morning":[4,63.756,65.628],"most":[4,65.878,67.75],"motivate":[4,68.0,69.872],"moved":[7,199.934,201.806],"movie":[4,70.122,71.994],"much":[4,72.244,74.116],"music":[4,74.366,76.238],"name":[4,76.488,78.36],"near":[4,78.61,80.482],"nearby":[4,80.732,82.604],"necessary":[4,82.854,84.726],"necessities":[4,84.976,86.896],"need":[4,87.146,89.018],"negotiate":[4,89.268,91.14],"new":[4,91.39,93.262],"next":[4,93.512,95.384],"night":[4,95.634,97.506],"nine":[4,97.756,99.628],"note":[4,99.878,101.75],"notify":[4,102.0,103.872],"object":[4,104.122,105.994],"obstacle":[4,106.244,108.116],"obtain":[4,108.366,110.238],"offering":[4,110.488,112.36],"office":[4,112.61,114.482],"often":[4,114.732,116.604],"on":[7,202.056,203.928],"online":[4,116.854,118.726],"open":[4,118.976,120.848],"opportunity":[4,121.098,122.97],"optimize":[4,123.22,125.092],"order":[4,125.342,127.214],"ordered":[4,127.464,129.336],"organized":[4,129.586,131.458],"other":[4,131.708,133.58],"others":[4,133.83,135.702],"outside":[4,135.952,137.824],"overall":[4,138.074,139.946],"overcome":[4,140.196,142.068],"overtime":[4,142.318,144.19],"overwhelmed":[4,144.44,146.312],"own":[4,146.562,148.434],"pace":[4,148.684,150.556],"painting":[4,150.806,152.678],"pair":[4,152.928,154.8],"park":[4,155.05,156.922],"part":[4,157.172,159.044],"participants":[4,159.294,161.214],"participate":[4,161.464,163.336],"passenger":[4,163.586,165.458],"passengers":[4,165.708,167.58],"past":[4,167.83,169.702],"patrons":[4,169.952,171.824],"patterns":[4,172.074,173.946],"pay":[5,0.0,1.872],"payment":[5,2.122,3.994],"peaceful":[5,4.244,6.116],"people":[5,6.366,8.238],"per":[5,8.488,10.36],"percent":[5,10.61,12.482],"perfectly":[5,12.732,14.604],"person":[5,14.854,16.726],"personally":[5,16.976,18.848],"perspective":[5,19.098,20.97],"persuade":[5,21.22,23.092],"phone":[5,23.342,25.214],"photo":[5,25.464,27.336],"photography":[5,27.586,29.458],"picture":[5,29.708,31.58],"place":[5,31.83,33.702],"planning":[5,33.952,35.824],"platform":[5,36.074,37.946],"pleasant":[5,38.196,40.068],"please":[5,40.318,42.19],"pointing":[5,42.44,44.312],"postpone":[5,44.562,46.434],"pottery":[5,46.684,48.556],"practical":[5,48.806,50.678],"prefer":[5,50.928,52.8],"prepare":[5,53.05,54.922],"presentation":[5,55.172,57.116],"price":[5,57.366,59.238],"prices":[5,59.488,61.36],"printing":[5,61.61,63.482],"prioritize":[5,63.732,65.724],"problem":[7,204.178,206.05],"problems":[5,65.974,67.846],"proceed":[5,68.096,69.968],"productive":[5,70.218,72.09],"productivity":[5,72.34,74.236],"prohibit":[5,74.486,76.358],"project":[5,76.608,78.48],"promote":[5,78.73,80.602],"public":[5,80.852,82.724],"punctual":[5,82.974,84.846],"purchase":[5,85.096,86.968],"qualified":[5,87.218,89.09],"quality":[5,89.34,91.212],"question":[5,91.462,93.334],"quickly":[5,93.584,95.456],"quiet":[5,95.706,97.578],"rate":[5,97.828,99.7],"read":[5,99.95,101.822],"really":[7,238.13,240.002],"reason":[5,102.072,103.944],"reasonable":[5,104.194,106.066],"reasons":[5,106.316,108.188],"receipt":[5,108.438,110.31],"recommend":[5,110.56,112.432],"recommended":[7,206.3,208.172],"reduces":[5,112.682,114.554],"reduction":[5,114.804,116.676],"refreshed":[5,116.926,118.798],"refund":[5,119.048,120.92],"registration":[5,121.17,123.066],"relax":[5,123.316,125.188],"relaxed":[5,125.438,127.31],"relaxing":[5,127.56,129.432],"reliable":[5,129.682,131.554],"relieve":[5,131.804,133.676],"reluctant":[5,133.926,135.798],"report":[5,136.048,137.92],"reports":[5,138.17,140.042],"reputation":[5,140.292,142.188],"required":[5,142.438,144.31],"resolve":[5,144.56,146.432],"resourceful":[5,146.682,148.554],"rest":[5,148.804,150.676],"restaurant":[5,150.926,152.798],"restriction":[5,153.048,154.92],"reviews":[5,155.17,157.042],"revise":[5,157.292,159.164],"right":[5,159.414,161.286],"rolling":[5,161.536,163.408],"room":[5,163.658,165.53],"rooms":[5,165.78,167.652],"routine":[5,167.902,169.774],"running":[5,170.024,171.896],"safe":[5,172.146,174.018],"salary":[6,0.0,1.872],"satisfied":[6,2.122,3.994],"saturday":[6,4.244,6.116],"save":[6,6.366,8.238],"saves":[6,8.488,10.36],"saving":[6,10.61,12.482],"schedule":[6,12.732,14.604],"scheduled":[6,14.854,16.726],"screen":[6,16.976,18.848],"seafood":[6,19.098,20.97],"season":[6,21.22,23.092],"second":[6,23.342,25.214],"seems":[6,25.464,27.336],"service":[6,27.586,29.458],"session":[6,29.708,31.58],"sessions":[6,31.83,33.702],"set":[6,33.952,35.824],"several":[6,36.074,37.946],"share":[6,38.196,40.068],"shipping":[6,40.318,42.19],"shoes":[6,42.44,44.312],"shop":[6,44.562,46.434],"shoppers":[6,46.684,48.556],"shopping":[6,48.806,50.678],"show":[7,208.422,210.294],"shown":[7,210.544,212.416],"significant":[6,50.928,52.872],"similar":[6,53.122,54.994],"simultaneously":[6,55.244,57.452],"sitting":[6,57.702,59.574],"skills":[6,59.824,61.696],"smart":[6,61.946,63.818],"smartphone":[6,64.068,65.94],"smiling":[6,66.19,68.062],"snack":[6,68.312,70.184],"solution":[6,70.434,72.306],"solve":[6,72.556,74.428],"something":[6,74.678,76.55],"sometimes":[6,76.8,78.672],"sophisticated":[6,78.922,80.89],"spacious":[6,81.14,83.012],"speaker":[6,83.262,85.134],"speaking":[6,85.384,87.256],"special":[6,87.506,89.378],"specific":[6,89.628,91.5],"spelling":[6,91.75,93.622],"spend":[6,93.872,95.744],"spending":[6,95.994,97.866],"standing":[6,98.116,99.988],"starlight":[6,100.238,102.11],"start":[6,102.36,104.232],"starting":[7,212.666,214.538],"stations":[6,104.482,106.354],"stay":[6,106.604,108.476],"still":[6,108.726,110.598],"store":[6,110.848,112.72],"streaming":[7,240.252,242.124],"streamline":[6,112.97,114.842],"stress":[6,115.092,116.964],"stressed":[6,117.214,119.086],"strongly":[6,119.336,121.208],"studio":[6,121.458,123.33],"study":[6,123.58,125.452],"substantial":[6,125.702,127.622],"sufficient":[6,127.872,129.744],"suggestions":[6,129.994,131.986],"suit":[6,132.236,134.108],"suitcase":[6,134.358,136.23],"suits":[6,136.48,138.352],"summarize":[6,138.602,140.474],"supermarket":[6,140.724,142.644],"sure":[6,142.894,144.766],"surrounded":[7,214.788,216.66],"sustainable":[6,145.016,146.912],"sweater":[6,147.162,149.034],"swimming":[6,149.284,151.156],"table":[6,151.406,153.278],"taken":[6,153.528,155.4],"talking":[6,155.65,157.522],"task":[6,157.772,159.644],"tasks":[6,159.894,161.766],"taste":[6,162.016,163.888],"taught":[6,164.138,166.01],"team":[6,166.26,168.132],"teammates":[6,168.382,170.254],"tell":[6,170.504,172.376],"temporary":[6,172.626,174.498],"terminal":[7,0.0,1.872],"thank":[7,2.122,3.994],"the":[7,216.91,218.782],"theaters":[7,219.032,220.904],"therefore":[7,4.244,6.116],"third":[7,6.366,8.238],"thirty":[7,8.488,10.36],"three":[7,10.61,12.482],"throughout":[7,12.732,14.604],"ticket":[7,14.854,16.726],"tight":[7,16.976,18.848],"time":[7,19.098,20.97],"times":[7,21.22,23.092],"tips":[7,23.342,25.214],"tired":[7,25.464,27.336],"to":[7,221.154,223.026],"today":[7,27.586,29.458],"together":[7,29.708,31.58],"tomorrow":[7,31.83,33.702],"tools":[7,33.952,35.824],"topic":[7,36.074,37.946],"toward":[7,38.196,40.068],"traffic":[7,40.318,42.19],"train":[7,42.44,44.312],"training":[7,44.562,46.434],"transparent":[7,46.684,48.556],"travel":[7,48.806,50.678],"travelers":[7,50.928,52.8],"trees":[7,223.276,225.148],"twenty":[7,225.398,227.27],"twice":[7,53.05,54.922],"two":[7,55.172,57.044],"typing":[7,57.294,59.166],"until":[7,59.416,61.288],"unwind":[7,242.374,244.246],"useful":[7,61.538,63.41],"using":[7,63.66,65.532],"usually":[7,65.782,67.654],"utilize":[7,67.904,69.776],"vacation":[7,70.026,71.898],"vegetables":[7,72.148,74.02],"versatile":[7,74.27,76.142],"visit":[7,76.392,78.264],"visited":[7,78.514,80.386],"visiting":[7,80.636,82.508],"vital":[7,82.758,84.63],"wait":[7,84.88,86.752],"waiting":[7,87.002,88.874],"walking":[7,89.124,90.996],"want":[7,91.246,93.118],"warm":[7,93.368,95.24],"watch":[7,227.52,229.392],"watched":[7,229.642,231.514],"water":[7,95.49,97.362],"watercolor":[7,97.612,99.484],"way":[7,99.734,101.606],"wear":[7,101.856,103.728],"wearing":[7,103.978,105.85],"week":[7,106.1,107.972],"weekend":[7,108.222,110.094],"welcome":[7,110.344,112.216],"went":[7,112.466,114.338],"what":[7,231.764,233.636],"while":[7,114.588,116.46],"whiteboard":[7,116.71,118.582],"window":[7,118.832,120.704],"windows":[7,120.954,122.826],"winter":[7,123.076,124.948],"wireless":[7,233.886,235.758],"wish":[7,125.198,127.07],"without":[7,127.32,129.192],"woman":[7,129.442,131.314],"wooden":[7,131.564,133.436],"word":[7,133.686,135.558],"work":[7,135.808,137.68],"worked":[7,137.93,139.802],"workers":[7,140.052,141.924],"working":[7,142.174,144.046],"workout":[7,144.296,146.168],"workshop":[7,146.418,148.29],"workshops":[7,148.54,150.412],"worried":[7,150.662,152.534],"wrapping":[7,152.784,154.656],"year":[7,154.906,156.778],"yesterday":[7,157.028,158.9],"young":[7,159.15,161.022]};
+const vocabBuckets = {};
+for (let i = 0; i < 8; i++) {
+  const a = new Audio(`audio/vocab-${i}.mp3`);
+  a.preload = "auto";
+  vocabBuckets[i] = a;
+}
+
+let vocabStopTimer = null;
+let vocabTimeHandler = null;
+let vocabBucketEl = null;
+
+function stopSpeech() {
+  if (vocabStopTimer) {
+    clearTimeout(vocabStopTimer);
+    vocabStopTimer = null;
+  }
+  if (vocabTimeHandler && vocabBucketEl) {
+    vocabBucketEl.removeEventListener("timeupdate", vocabTimeHandler);
+    vocabTimeHandler = null;
+  }
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (window.speechSynthesis) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  vocabBucketEl = null;
+  activePlayKey = null;
+  document.querySelectorAll("[data-play-key]").forEach(btn => {
+    btn.classList.remove("btn-playing");
+    btn.textContent = btn.dataset.idleLabel;
+  });
+  document.querySelectorAll(".vocab-chip.playing").forEach(c => c.classList.remove("playing"));
+}
+
+function speakSentence(text, btn) {
+  const key = "upgrade-tts";
+  if (activePlayKey === key) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+    return;
+  }
+  activePlayKey = key;
+  if (btn) {
+    btn.classList.add("btn-playing");
+    btn.textContent = "⏹ 정지";
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = rate;
+  u.onend = () => {
+    if (activePlayKey === key) {
+      activePlayKey = null;
+      if (btn) {
+        btn.classList.remove("btn-playing");
+        btn.textContent = btn.dataset.idleLabel || "🔊 업그레이드 예시 듣기";
+      }
+    }
+  };
+  u.onerror = u.onend;
+  window.speechSynthesis.speak(u);
+}
+
+function playVocab(word, chipEl) {
+  const low = String(word || "").toLowerCase().trim();
+  const key = `vocab-${low}`;
+  if (activePlayKey === key) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  const span = VOCAB_SPRITE[low];
+  if (!span) {
+    if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+    return;
+  }
+  const [bIdx, start, end] = span;
+  const audio = vocabBuckets[bIdx] || new Audio(`audio/vocab-${bIdx}.mp3`);
+  currentAudio = audio;
+  vocabBucketEl = audio;
+  activePlayKey = key;
+  if (chipEl) chipEl.classList.add("playing");
+
+  const setupWatch = () => {
+    vocabTimeHandler = () => {
+      if (activePlayKey !== key) return;
+      if (audio.currentTime >= end + 0.03) {
+        stopSpeech();
+      }
+    };
+    audio.addEventListener("timeupdate", vocabTimeHandler);
+    vocabStopTimer = setTimeout(() => {
+      if (activePlayKey === key) stopSpeech();
+    }, Math.max(300, ((end - start) / rate + 0.35) * 1000));
+  };
+
+  audio.playbackRate = rate;
+  try { audio.currentTime = start; } catch (_) {}
+  setupWatch();
+
+  const p = audio.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      audio.addEventListener("canplay", () => {
+        if (activePlayKey !== key) return;
+        try { audio.currentTime = start; } catch (_) {}
+        audio.play().catch(() => stopSpeech());
+      }, { once: true });
+    });
+  }
+}
+
+function playAudio(key, btnEl) {
+  if (activePlayKey === key) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+
+  const status = document.getElementById("speech-status");
+  if (status) status.textContent = "";
+
+  const audio = new Audio(`audio/${key}.mp3`);
+  audio.playbackRate = rate;
+  currentAudio = audio;
+  activePlayKey = key;
+  btnEl.classList.add("btn-playing");
+  btnEl.textContent = "⏹ 정지";
+
+  audio.onended = () => { if (activePlayKey === key) stopSpeech(); };
+  audio.onerror = () => {
+    if (activePlayKey === key) stopSpeech();
+    if (status) status.textContent = "오디오를 불러오지 못했어요. 다시 눌러 주세요.";
+  };
+  const p = audio.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      if (activePlayKey === key) stopSpeech();
+      if (status) status.textContent = "재생이 차단되었어요. 버튼을 한 번 더 눌러 주세요.";
+    });
+  }
+}
+
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  timerPhase = "idle";
+  updateTimerUI();
+}
+
+function startTimer(prepSec, speakSec) {
+  stopTimer();
+  timerPhase = "prep";
+  timeLeft = prepSec;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft -= 1;
+    if (timeLeft <= 0) {
+      if (timerPhase === "prep") {
+        timerPhase = "speak";
+        timeLeft = speakSec;
+      } else {
+        stopTimer();
+        const phaseEl = document.getElementById("timer-phase");
+        if (phaseEl) phaseEl.textContent = "완료! 수고하셨어요";
+        return;
+      }
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const phaseEl = document.getElementById("timer-phase");
+  const digitsEl = document.getElementById("timer-digits");
+  const startBtn = document.getElementById("timer-start-btn");
+  if (!phaseEl || !digitsEl || !startBtn) return;
+
+  const part = getActiveParts().find(p => p.id === currentPartId);
+  const sIdx = setIndices[part.id] || 0;
+  const setRaw = part.sets[sIdx] || part.sets[0];
+  const hasSubQ = Boolean(part.hasQuestions);
+  const qItem = hasSubQ ? (setRaw.questions[part3QIndex] || setRaw.questions[0]) : null;
+  const prepSec = hasSubQ ? qItem.prepSec : part.prepSec;
+  const speakSec = hasSubQ ? qItem.speakSec : part.speakSec;
+
+  if (timerPhase === "idle") {
+    phaseEl.textContent = `준비 ${prepSec}초 · 답변 ${speakSec}초`;
+    digitsEl.textContent = `${String(prepSec).padStart(2, "0")}s`;
+    startBtn.textContent = "⏱ 타이머 시작";
+  } else if (timerPhase === "prep") {
+    phaseEl.textContent = "준비 시간 (눈으로 훑어보기)";
+    digitsEl.textContent = `${String(timeLeft).padStart(2, "0")}s`;
+    startBtn.textContent = "⏹ 타이머 정지";
+  } else {
+    phaseEl.textContent = "🎙 지금 말하기!";
+    digitsEl.textContent = `${String(timeLeft).padStart(2, "0")}s`;
+    startBtn.textContent = "⏹ 타이머 정지";
+  }
+}
+
+function isSubDone(partId, sIdx, qIdx) {
+  return localStorage.getItem(`${keyPrefix()}done-${partId}-${sIdx}-${qIdx}`) === "1";
+}
+
+function isDone(partId) {
+  const activeParts = getActiveParts();
+  const part = activeParts.find(p => p.id === partId);
+  if (part && part.hasQuestions) {
+    const sIdx = setIndices[part.id] || 0;
+    const setRaw = part.sets[sIdx] || part.sets[0];
+    const qs = setRaw.questions || [];
+    const anySubKey = qs.some((_, i) => localStorage.getItem(`${keyPrefix()}done-${partId}-${sIdx}-${i}`) !== null);
+    if (anySubKey) {
+      return qs.length > 0 && qs.every((_, i) => isSubDone(partId, sIdx, i));
+    }
+  }
+  return localStorage.getItem(keyPrefix() + "done-" + partId) === "1";
+}
+
+function toggleDone(partId, sIdx, qIdx) {
+  if (qIdx !== null && qIdx !== undefined) {
+    const key = `${keyPrefix()}done-${partId}-${sIdx}-${qIdx}`;
+    const next = localStorage.getItem(key) === "1" ? "0" : "1";
+    localStorage.setItem(key, next);
+    render();
+    return;
+  }
+  const next = isDone(partId) ? "0" : "1";
+  localStorage.setItem(keyPrefix() + "done-" + partId, next);
+  render();
+}
+
+function renderTabs() {
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = "";
+  getActiveParts().forEach(p => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab" + (p.id === currentPartId ? " active" : "") + (isDone(p.id) ? " done" : "");
+    btn.innerHTML = `<span class="dot"></span><span>${p.tab}</span>`;
+    btn.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      currentPartId = p.id;
+      part2Revealed = false;
+      sessionStorage.setItem("toeic-tab", p.id);
+      render();
+    };
+    tabsEl.appendChild(btn);
+  });
+}
+
+const MASTER_CRAM = [
+  {
+    partId: "part1",
+    badge: "Part 1 · 지문 읽기 (Q1~2)",
+    title: "100% 만점 공식",
+    items: [
+      {
+        label: "📐 공식 1: 3단 나열 억양 (A↗ + B↗ + and C↘)",
+        en: "[Item A] ↗, [Item B] ↗, and [Item C] ↘.",
+        ko: "수학 규칙: 쉼표(,) 앞은 무조건 올리고(↗), and 뒤 마지막 명사만 끝을 뚝 떨어뜨려야(↘) 기계 채점 억양 만점!"
+      },
+      {
+        label: "📐 공식 2: 안내문 3단 전환 (공지 + 대안 + 사과)",
+        en: "Please note that [장소/시설] will be closed for [이유]. / However, you can still access [대안]. / We apologize for any inconvenience.",
+        ko: "수학 규칙: 'Please note' → 'However' → 'We apologize' 세 단어에만 1.2배 강세를 주면 발음 만점!"
+      }
+    ]
+  },
+  {
+    partId: "part2",
+    badge: "Part 2 · 사진 묘사 (Q3~4)",
+    title: "30초 만점 공식: 장소(5초) + 인물(15초) + 배경(7초) + 분위기(3초)",
+    items: [
+      {
+        label: "📐 공식 1: 장소 도입 [5초]",
+        en: "This picture was taken [inside an office / inside a cafe / outdoors in a park].",
+        ko: "수학 규칙: 장소 모르면 무조건 'indoors' 또는 'outdoors'만 써도 감점 0점!"
+      },
+      {
+        label: "📐 공식 2: 중심 인물 묘사 [15초] = 위치 + 옷차림 + be -ing + 손/시선",
+        en: "In the center, a woman in casual clothes is typing on a laptop, holding a coffee cup.",
+        ko: "수학 규칙: [In the center] + [a person in 옷] + [is 동작-ing] + [with/holding 사물]. 동작 2개 붙이면 AL 확정!"
+      },
+      {
+        label: "📐 공식 3: 배경 + 만능 마무리 분위기 [10초]",
+        en: "In the background, some people are chatting. Overall, the atmosphere looks warm and relaxing.",
+        ko: "수학 규칙: 시간 남으면 무조건 [Overall, the atmosphere looks ~ (busy / relaxed / focused)]로 30초 칼마감!"
+      }
+    ]
+  },
+  {
+    partId: "part3",
+    badge: "Part 3 · 일상 질의응답 (Q5~7)",
+    title: "Q5·6 (15초) = 2문장 / Q7 (30초) = 3문장 공식",
+    items: [
+      {
+        label: "📐 Q5 공식 [15초]: 의문사 직접답(10초) + 만능이유(5초)",
+        en: "I usually [동작] about twice a week. I like it because it is very fast and convenient.",
+        ko: "공식: [질문 그대로 복사해서 답] + [because it is fast and convenient]. 이 2문장이면 15초 딱 맞아요!"
+      },
+      {
+        label: "📐 Q6 공식 [15초]: 과거경험(10초) + 만족여부(5초)",
+        en: "The last time I [과거동사] was two weeks ago. I was very satisfied because the quality was great.",
+        ko: "공식: [The last time I ~ was 시점] + [I was very satisfied because ~]. 과거시제 was/bought 절대 틀리지 말 것!"
+      },
+      {
+        label: "📐 Q7 공식 [30초 AL 만점]: 입장(5초) + 근거1(12초) + 근거2(13초)",
+        en: "Personally, I prefer [선택] for two reasons. First, it saves a lot of time and money. For example, I can use that extra time for other tasks. Second, it helps me relieve stress and stay productive.",
+        ko: "공식: [입장] + [First, 시간/돈 절약 + 예시] + [Second, 스트레스 해소/효율]. 어떤 질문이 나와도 이 2개 이유면 무조건 200점 만점!"
+      }
+    ]
+  },
+  {
+    partId: "part4",
+    badge: "Part 4 · 표 정보 답하기 (Q8~10)",
+    title: "Q8·9 (15초) = 전치사 공식 / Q10 (30초) = 2단 나열",
+    items: [
+      {
+        label: "📐 Q8 공식: 일정/장소 = on 날짜 + at 시간 + in 장소",
+        en: "It will be held on [Date] at [Time] in [Room], and it will be led by [Speaker].",
+        ko: "공식: on(날짜) + at(시간) + in(장소) + led by(발표자). 4대 전치사만 넣으면 끝!"
+      },
+      {
+        label: "📐 Q9 공식: 잘못된 정보 정정 (★단골 킬러 문항)",
+        en: "Actually, that information is not correct. According to the schedule, [세션] has been canceled / moved to [새 시간].",
+        ko: "공식: [Actually, that's not correct] 먼저 외치고 + [표 내용 취소/변경] 읽기. 채점관이 가장 좋아하는 정답 패턴!"
+      },
+      {
+        label: "📐 Q10 공식 [30초]: 서두(5초) + 첫째(12초) + 둘째(13초)",
+        en: "Sure, there are two sessions scheduled. First, at [Time], there is a [제목] led by [이름] in [장소]. Second, at [Time], a [제목] will be held in [장소].",
+        ko: "공식: [Sure, there are 2 sessions] + [First, at 시간, 제목 in 장소] + [Second, at 시간, 제목 in 장소]. 조건 2개 다 읽으면 30초 만점!"
+      }
+    ]
+  },
+  {
+    partId: "part5",
+    badge: "Part 5 · 의견 제시 (Q11, 60초)",
+    title: "60초 AL 완성 수학 공식: 주장(10s) + 이유1(20s) + 이유2(20s) + 결론(10s)",
+    items: [
+      {
+        label: "📐 1단계: 명확한 입장 선언 [10초]",
+        en: "I strongly agree that [주제 그대로 복사] for two main reasons.",
+        ko: "공식: I strongly agree that ~ (또는 Personally, I prefer A over B for two reasons.)"
+      },
+      {
+        label: "📐 2단계: 이유 1 [시간/비용 절약 + 구체적 예시] [20초]",
+        en: "First, it saves a lot of time and money. For example, people do not have to spend hours commuting in heavy traffic, so they can start their day refreshed.",
+        ko: "공식: First, it saves time and money + For example, 구체적 시간/비용 낭비 방지."
+      },
+      {
+        label: "📐 3단계: 이유 2 [생산성/스트레스] [20초]",
+        en: "Second, it increases productivity and reduces stress. Instead of dealing with frequent distractions, people can focus much better on their tasks.",
+        ko: "공식: Second, it increases efficiency/productivity + Instead of [반대 단점], they can focus better."
+      },
+      {
+        label: "📐 4단계: 만능 결론 [10초]",
+        en: "For these reasons, I strongly believe that [주제] is much more beneficial.",
+        ko: "공식: For these reasons, I strongly believe that ~ 로 60초 칼같이 마무리!"
+      }
+    ]
+  }
+];
+
+let cramFilter = "all";
+
+function renderCramMode() {
+  const el = document.getElementById("content");
+  const filters = [
+    { id: "all", label: "전체" },
+    { id: "part1", label: "Part 1" },
+    { id: "part2", label: "Part 2" },
+    { id: "part3", label: "Part 3" },
+    { id: "part4", label: "Part 4" },
+    { id: "part5", label: "Part 5" }
+  ];
+  const shown = cramFilter === "all" ? MASTER_CRAM : MASTER_CRAM.filter(s => s.partId === cramFilter);
+  el.innerHTML = `
+    <div class="card">
+      <div class="badge-row"><span class="badge">⚡ 상황별 시험 직전 만능답변</span></div>
+      <h2 class="q-title" style="margin-bottom:4px">상황만 골라 바로 쓰는 마스터 템플릿</h2>
+      <p class="subtitle" style="margin:0 0 10px">원하는 파트를 누르면 해당 상황별 만능 틀만 딱 볼 수 있어요.</p>
+      <div style="display:flex;gap:4px;margin-bottom:12px;justify-content:space-between;">
+        ${filters.map(f => `<button type="button" class="set-btn ${cramFilter === f.id ? "active" : ""}" data-cram-filter="${f.id}" style="flex:1;padding:6px 2px;font-size:11px;font-weight:700;text-align:center;min-width:0;">${f.label}</button>`).join("")}
+      </div>
+      ${shown.map(sec => `
+        <div class="sample-item" style="margin-bottom:14px;">
+          <div class="sample-label">${sec.badge} · ${sec.title}</div>
+          ${sec.items.map(it => `
+            <div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);">
+              <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:4px;">${it.label}</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);">${tapWords(it.en)}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:5px;">💡 ${tapWords(it.ko)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `;
+  el.querySelectorAll("[data-cram-filter]").forEach(btn => {
+    btn.onclick = () => {
+      cramFilter = btn.dataset.cramFilter;
+      renderCramMode();
+    };
+  });
+  el.querySelectorAll(".tap-word").forEach(w => {
+    w.onclick = () => openWordPicker(w.dataset.tapWord, w);
+  });
+}
+
+let vocabFilter = "all";
+let vocabHideMeaning = false;
+let vocabCardIdx = 0;
+let vocabCardReveal = false;
+let vocabCardAnim = "";
+let poolPageIdx = 0;
+let poolPageAnim = "";
+
+function getMyVocab() {
+  try {
+    const raw = localStorage.getItem("my-vocab-list");
+    if (raw) {
+      const list = JSON.parse(raw);
+      let changed = false;
+      list.forEach(it => {
+        if (it && !it.ko && typeof lookupWordMeaning === "function") {
+          const k = lookupWordMeaning(it.en);
+          if (k) { it.ko = k; changed = true; }
+        }
+      });
+      if (changed) localStorage.setItem("my-vocab-list", JSON.stringify(list));
+      return list;
+    }
+  } catch (_) {}
+  return [
+    { en: "ingredients", ko: "재료 / 식자재", ex: "I liked the fresh ingredients the most.", done: false }
+  ];
+}
+
+function saveMyVocab(list) {
+  localStorage.setItem("my-vocab-list", JSON.stringify(list));
+}
+
+function getDismissedVocab() {
+  try {
+    const raw = localStorage.getItem("dismissed-vocab-list");
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  return [];
+}
+
+function saveDismissedVocab(list) {
+  localStorage.setItem("dismissed-vocab-list", JSON.stringify(list));
+}
+
+function getAllArchiveVocab() {
+  const seen = new Set();
+  const out = [];
+  (typeof HIGH_SCORE_VOCAB !== "undefined" ? HIGH_SCORE_VOCAB : []).forEach(([en, ko]) => {
+    const k = String(en || "").toLowerCase();
+    if (k && !seen.has(k)) {
+      seen.add(k);
+      out.push({ en, ko });
+    }
+  });
+  ARCHIVE.forEach(entry => {
+    entry.parts.forEach(p => {
+      p.sets.forEach(s => {
+        const list = p.hasQuestions ? s.questions.flatMap(q => q.vocab || []) : (s.vocab || []);
+        list.forEach(v => {
+          const k = v.en.toLowerCase();
+          if (!seen.has(k)) {
+            seen.add(k);
+            out.push(v);
+          }
+        });
+      });
+    });
+  });
+  return out;
+}
+
+function renderVocabMode() {
+  const el = document.getElementById("content");
+  const myList = getMyVocab();
+  const shown = myList.filter(item => {
+    if (vocabFilter === "todo") return !item.done;
+    if (vocabFilter === "done") return item.done;
+    return true;
+  });
+  if (vocabCardIdx >= shown.length) vocabCardIdx = Math.max(0, shown.length - 1);
+  if (vocabCardIdx < 0) vocabCardIdx = 0;
+  const curCard = shown[vocabCardIdx] || null;
+  const curRealIdx = curCard ? myList.indexOf(curCard) : -1;
+
+  const archiveVocab = getAllArchiveVocab();
+  const mySet = new Set(myList.map(x => x.en.toLowerCase()));
+  const dismissedSet = new Set(getDismissedVocab().map(x => x.toLowerCase()));
+  const poolVocab = archiveVocab.filter(v => {
+    const k = v.en.toLowerCase();
+    return !mySet.has(k) && !dismissedSet.has(k);
+  });
+  const poolPerPage = 6;
+  const poolTotalPages = Math.max(1, Math.ceil(poolVocab.length / poolPerPage));
+  if (poolPageIdx >= poolTotalPages) poolPageIdx = poolTotalPages - 1;
+  if (poolPageIdx < 0) poolPageIdx = 0;
+  const shownPool = poolVocab.slice(poolPageIdx * poolPerPage, (poolPageIdx + 1) * poolPerPage);
+
+  const cAnim = vocabCardAnim;
+  const pAnim = poolPageAnim;
+  vocabCardAnim = "";
+  poolPageAnim = "";
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="badge-row"><span class="badge">📚 내 단어장</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="set-btn ${vocabFilter === "all" ? "active" : ""}" data-vf="all">전체 (${myList.length})</button>
+          <button type="button" class="set-btn ${vocabFilter === "todo" ? "active" : ""}" data-vf="todo">미암기 (${myList.filter(x => !x.done).length})</button>
+          <button type="button" class="set-btn ${vocabFilter === "done" ? "active" : ""}" data-vf="done">완료 (${myList.filter(x => x.done).length})</button>
+        </div>
+        <button type="button" class="set-btn ${vocabHideMeaning ? "active" : ""}" id="v-hide-toggle">${vocabHideMeaning ? "🙈 뜻 가림" : "👀 뜻 보임"}</button>
+      </div>
+      ${!curCard ? `<p class="subtitle" style="margin:12px 0;text-align:center;">표시할 단어가 없어요. 아래 필수 어휘나 지문에서 단어를 담아 보세요!</p>` : `
+        <div id="my-book-card" class="book-card ${cAnim}" style="opacity:${curCard.done ? "0.75" : "1"};">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--muted);">📖 ${vocabCardIdx + 1} / ${shown.length}</span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="set-btn ${curCard.done ? "active" : ""}" data-v-done="${curRealIdx}" style="padding:4px 9px;font-size:11px;">${curCard.done ? "✓ 완료" : "외움"}</button>
+              <button type="button" class="set-btn" data-v-del="${curRealIdx}" style="padding:4px 9px;font-size:11px;">삭제</button>
+            </div>
+          </div>
+          <div style="margin:6px 0 10px;">
+            <button type="button" class="vocab-chip" data-vocab="${curCard.en.toLowerCase()}" style="font-size:17px;padding:9px 16px;">
+              🔊 <b>${curCard.en}</b>
+            </button>
+            ${getKoreanPron(curCard.en) ? `<div style="margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);">[${getKoreanPron(curCard.en)}]</div>` : ""}
+          </div>
+          <div id="v-meaning-box" style="padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;">
+            ${vocabHideMeaning && !vocabCardReveal ? "🙈 눌러서 뜻 확인" : (curCard.ko || "뜻 미입력")}
+          </div>
+          ${curCard.ex ? `<div style="margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45;">예) ${curCard.ex}</div>` : ""}
+        </div>
+        <div class="book-nav">
+          <button type="button" class="set-btn" id="v-prev-btn" ${vocabCardIdx <= 0 ? "disabled" : ""}>‹ 이전</button>
+          <span style="font-size:11.5px;color:var(--muted);">좌우로 밀어서 넘기기</span>
+          <button type="button" class="set-btn" id="v-next-btn" ${vocabCardIdx >= shown.length - 1 ? "disabled" : ""}>다음 ›</button>
+        </div>
+      `}
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h3 class="q-title" style="margin:0;">📝 기출 필수 어휘 모아보기</h3>
+        <span style="font-size:11.5px;color:var(--muted);">남은 추천 ${poolVocab.length}개</span>
+      </div>
+      <p class="subtitle" style="margin:0 0 8px">좌우로 책 넘기듯 넘기면서 +로 담고 ✕로 지워 보세요.</p>
+      <div id="pool-book-wrap" class="${pAnim}" style="touch-action:pan-y;display:flex;flex-direction:column;gap:7px;">
+        ${shownPool.length === 0 ? `<p class="subtitle" style="margin:8px 0">추천 단어를 모두 확인했어요!</p>` : shownPool.map(v => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:11px;background:var(--bg);border:1px solid var(--line);">
+            <button type="button" class="vocab-chip" data-vocab="${v.en.toLowerCase()}" style="flex:1;min-width:0;justify-content:flex-start;padding:6px 10px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔊 <b>${v.en}</b><span style="overflow:hidden;text-overflow:ellipsis;">${v.ko}</span></button>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              <button type="button" class="btn btn-primary" data-v-pick-en="${v.en}" data-v-pick-ko="${v.ko}" style="padding:7px 11px;font-size:12.5px;border-radius:9px;">+ 담기</button>
+              <button type="button" class="set-btn" data-v-dismiss="${v.en}" style="padding:7px 10px;font-size:12.5px;border-radius:9px;">삭제</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="book-nav">
+        <button type="button" class="set-btn" id="pool-prev-btn" ${poolPageIdx <= 0 ? "disabled" : ""}>‹ 이전</button>
+        <span style="font-size:11.5px;color:var(--muted);font-weight:700;">${poolPageIdx + 1} / ${poolTotalPages} 페이지</span>
+        <button type="button" class="set-btn" id="pool-next-btn" ${poolPageIdx >= poolTotalPages - 1 ? "disabled" : ""}>다음 ›</button>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-vf]").forEach(btn => {
+    btn.onclick = () => { vocabFilter = btn.dataset.vf; vocabCardIdx = 0; vocabCardReveal = false; renderVocabMode(); };
+  });
+  document.getElementById("v-hide-toggle").onclick = () => {
+    vocabHideMeaning = !vocabHideMeaning;
+    vocabCardReveal = false;
+    renderVocabMode();
+  };
+  const mBox = document.getElementById("v-meaning-box");
+  if (mBox) {
+    mBox.onclick = () => {
+      if (vocabHideMeaning) {
+        vocabCardReveal = !vocabCardReveal;
+        renderVocabMode();
+      }
+    };
+  }
+  const goCard = (delta) => {
+    const next = vocabCardIdx + delta;
+    if (next < 0 || next >= shown.length) return;
+    vocabCardIdx = next;
+    vocabCardReveal = false;
+    vocabCardAnim = delta > 0 ? "anim-next" : "anim-prev";
+    renderVocabMode();
+  };
+  const vPrev = document.getElementById("v-prev-btn");
+  const vNext = document.getElementById("v-next-btn");
+  if (vPrev) vPrev.onclick = () => goCard(-1);
+  if (vNext) vNext.onclick = () => goCard(1);
+  const myBookCard = document.getElementById("my-book-card");
+  if (myBookCard) {
+    let sx = 0;
+    myBookCard.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    myBookCard.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (dx < -40) goCard(1);
+      else if (dx > 40) goCard(-1);
+    }, { passive: true });
+  }
+
+  const goPool = (delta) => {
+    const next = poolPageIdx + delta;
+    if (next < 0 || next >= poolTotalPages) return;
+    poolPageIdx = next;
+    poolPageAnim = delta > 0 ? "anim-next" : "anim-prev";
+    renderVocabMode();
+  };
+  const pPrev = document.getElementById("pool-prev-btn");
+  const pNext = document.getElementById("pool-next-btn");
+  if (pPrev) pPrev.onclick = () => goPool(-1);
+  if (pNext) pNext.onclick = () => goPool(1);
+  const poolWrap = document.getElementById("pool-book-wrap");
+  if (poolWrap) {
+    let sx = 0;
+    poolWrap.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    poolWrap.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (dx < -40) goPool(1);
+      else if (dx > 40) goPool(-1);
+    }, { passive: true });
+  }
+  el.querySelectorAll("[data-v-done]").forEach(btn => {
+    btn.onclick = () => {
+      const list = getMyVocab();
+      const idx = Number(btn.dataset.vDone);
+      if (list[idx]) list[idx].done = !list[idx].done;
+      saveMyVocab(list);
+      renderVocabMode();
+    };
+  });
+  el.querySelectorAll("[data-v-del]").forEach(btn => {
+    btn.onclick = () => {
+      const list = getMyVocab();
+      list.splice(Number(btn.dataset.vDel), 1);
+      saveMyVocab(list);
+      renderVocabMode();
+    };
+  });
+  el.querySelectorAll("[data-v-pick-en]").forEach(btn => {
+    btn.onclick = () => {
+      const list = getMyVocab();
+      list.unshift({ en: btn.dataset.vPickEn, ko: btn.dataset.vPickKo, ex: "", done: false });
+      saveMyVocab(list);
+      renderVocabMode();
+    };
+  });
+  el.querySelectorAll("[data-v-dismiss]").forEach(btn => {
+    btn.onclick = () => {
+      const dis = getDismissedVocab();
+      const w = btn.dataset.vDismiss;
+      if (w && !dis.some(x => x.toLowerCase() === w.toLowerCase())) {
+        dis.push(w);
+        saveDismissedVocab(dis);
+      }
+      renderVocabMode();
+    };
+  });
+  el.querySelectorAll(".vocab-chip").forEach(c => {
+    c.onclick = () => playVocab(c.dataset.vocab, c);
+  });
+}
+
+function tapWords(text) {
+  return String(text || "").replace(/\b([A-Za-z][A-Za-z'-]{1,})\b/g, (w) => {
+    const clean = w.replace(/^'+|'+$/g, "");
+    return `<span class="tap-word" data-tap-word="${clean}">${w}</span>`;
+  });
+}
+
+const PASSAGE_DICT = {"about":"~에 대해 / 약","admission":"입장 / 입장료","advance":"사전 / 미리","after":"~후에","afternoon":"오후","again":"다시","ago":"~전에","air":"공기 / 방송하다","airport":"공항","all":"모든","allow":"허용하다","alone":"혼자","also":"또한","among":"~사이에","and":"~와 / 그리고","another":"또 다른","any":"어떤","anything":"무엇이든","art":"미술 / 예술","asleep":"잠든","at":"~에서 / ~에","athletic":"운동용의","attention":"주의 / 주목","auditorium":"강당 / 대강당","avoid":"피하다","away":"떨어져","badge":"출입증 / 배지","bank":"은행","been":"~였었다 / ~되어 왔다","before":"~전에","behind":"~뒤에","beige":"베이지색","beside":"~옆에","better":"더 나은","biggest":"가장 큰","boarding":"탑승","book":"책 / 예약하다","both":"둘 다","bought":"샀다 (buy 과거)","brainstorming":"브레인스토밍 / 아이디어 회의","briefing":"브리핑 / 설명회","bring":"가져오다","buy":"사다","by":"~에 의해 / ~까지","cafeteria":"구내식당","calm":"차분한","card":"카드","carry":"들고 가다 / 나르다","celebrate":"축하하다 / 기념하다","central":"중앙의 / 중심의","certainly":"물론이죠 / 확실히","check":"확인하다 / 점검하다","checking":"확인하는","choosing":"선택하는","chunking":"의미 단위로 끊어 말하기","city":"도시","class":"수업","classes":"수업들","clear":"맑은 / 비우다 / 명확한","closed":"닫힌","clothes":"옷 / 의류","clothing":"의류","coats":"코트","code":"코드 / 규칙","collections":"컬렉션 / 모음","communication":"소통 / 의사소통","commuters":"통근자들","comparison":"비교","complex":"복잡한","consider":"고려하다","convenience":"편의 / 편리함","conversation":"대화","core":"핵심","counter":"카운터 / 계산대","coworkers":"동료들","credit":"신용","crowded":"붐비는","cup":"컵","daily":"매일의 / 일상의","dark":"어두운","day":"날 / 하루","days":"며칠 / 날들","definitely":"분명히 / 확실히","desk":"책상","different":"다른","digital":"디지털의","distance":"거리 / 먼 곳","dividing":"나누는","doing":"하는 것","dress":"옷 / 입다","driving":"운전하는 것","easier":"더 쉬운","eat":"먹다","end":"끝 / 종료","energy":"에너지","environmentally":"친환경적으로","escalator":"에스컬레이터","evening":"저녁","event":"행사 / 이벤트","every":"매 / 모든","everyday":"매일의 / 일상의","exercising":"운동하는 것","express":"표현하다","factor":"요인 / 요소","fall":"떨어지다 / 가을","faster":"더 빠른","fee":"요금 / 참가비","feel":"느끼다","few":"적은 / 몇몇의","financial":"재무 / 금융의","find":"찾다","finish":"끝내다","finishing":"마무리하는","first":"첫 번째 / 먼저","fit":"맞다 / 건강한","floor":"층 / 바닥","focused":"집중한","free":"무료의 / 자유로운","frequent":"빈번한 / 잦은","freshness":"신선함","friday":"금요일","friendly":"친절한","fuzzy":"보송보송한 / 흐릿한","gas":"휘발유 / 기름값","gate":"탑승구 / 문","gift":"선물","give":"주다","glass":"유리 / 잔","going":"가는","good":"좋은","green":"초록색 / 친환경의","gym":"헬스장","had":"가졌었다","hall":"홀 / 강당","happening":"일어나고 있는","has":"가지고 있다","having":"가지고 있는","heading":"향하는","headphones":"헤드폰","heard":"들었다","heavy":"심한 / 무거운","held":"열린 / 잡은","helped":"도왔다","helps":"도움이 되다","holiday":"휴일 / 연휴","hosted":"주최된","hosting":"주최하는","hour":"시간","iced":"아이스 / 차가운","ideas":"아이디어들","improves":"향상시키다","in":"~안에 / ~에서","included":"포함된","individual":"개인의 / 개별적인","instructor":"강사","interested":"관심이 있는","intranet":"사내망 / 인트라넷","iron":"철 / 다리미","it":"그것","italian":"이탈리아의","items":"품목들 / 물건들","jacket":"재킷","join":"참여하다 / 합류하다","journey":"여정 / 여행","just":"그저 / 방금","kind":"친절한 / 종류","kinds":"종류들","korean":"한국의 / 한국어","lab":"실험실 / 연구실","large":"큰","last":"지난 / 마지막의","lecture":"강의","lectures":"강의들","led":"이끌었다","like":"좋아하다 / ~같은","liked":"좋아했다","lobby":"로비","location":"위치 / 장소","looks":"~해 보인다","lot":"많음","main":"주요한","make":"만들다","makes":"만든다","making":"만드는","management":"관리 / 경영","materials":"자료 / 재료","meal":"식사","media":"미디어 / 매체","members":"회원들 / 구성원들","mind":"마음 / 정신","minutes":"분","monday":"월요일","more":"더","morning":"아침","most":"가장 / 대부분","moved":"옮겨졌다 / 이동했다","much":"많은","name":"이름","near":"가까운","nearby":"근처의","need":"필요하다","new":"새로운","next":"다음의","night":"밤","nine":"아홉","note":"메모 / 메모하다","object":"물체 / 반대하다","offering":"제공하는","on":"~위에 / ~에","online":"온라인의","open":"열린 / 열다","operate":"운영하다 / 운행하다","ordered":"주문했다","organized":"정리된 / 체계적인","orientation":"오리엔테이션 / 신입 교육","other":"다른","others":"다른 사람들","own":"자신의","pace":"속도 / 페이스","painting":"그림 / 회화","pair":"한 쌍","park":"공원 / 주차하다","parking":"주차","part":"파트 / 부분","participants":"참가자들","past":"과거 / 지난","patterns":"패턴 / 무늬","paved":"포장된","peak":"혼잡 시간대 / 정점","per":"~당","percent":"퍼센트","phone":"전화기","photography":"사진 촬영","place":"장소","planning":"계획 / 기획","pleasant":"쾌적한 / 기분 좋은","please":"부디 / 기쁘게 하다","pollution":"오염","pottery":"도예 / 도자기","printing":"인쇄하는","problem":"문제","problems":"문제들","public":"공공의 / 대중의","quality":"품질","question":"질문","rate":"비율 / 요금","read":"읽다","really":"정말로 / 진짜","recommended":"추천되는","reduces":"줄이다","registration":"등록 / 접수","relaxed":"편안한 / 여유로운","reports":"보고서들","required":"필수의 / 요구되는","ride":"탑승 / 이동","rolling":"굴리는 / 끄는","room":"방","rooms":"방들","routes":"노선들","saturday":"토요일","saves":"절약하다","saving":"절약하는","seafood":"해산물","season":"계절 / 시즌","second":"두 번째","senior":"선배 / 상급의","service":"서비스","sessions":"세션 / 시간","set":"정하다 / 세트","setup":"설정 / 준비","share":"공유하다 / 나누다","shipping":"배송","shoes":"신발","shop":"가게 / 쇼핑하다","shoppers":"쇼핑객들","show":"보여주다 / 쇼","shown":"보여진","shows":"프로그램 / 쇼","shuttle":"셔틀버스","similar":"비슷한","skills":"기술 / 역량","smart":"똑똑한 / 스마트한","smartphone":"스마트폰","solution":"해결책","solve":"해결하다","something":"무언가","spacious":"넓은 / 탁 트인","speaker":"화자 / 발표자","speaking":"말하기","special":"특별한","specific":"구체적인","spelling":"철자","spending":"지출 / 쓰는 것","starlight":"별빛","start":"시작하다","starting":"시작하는","stations":"역 / 정거장","stay":"머무르다 / 유지하다","still":"여전히","store":"가게 / 매장","streaming":"스트리밍(실시간 시청)","strolling":"거닐고 있는","studio":"스튜디오 / 작업실","subway":"지하철","suggestions":"제안들","suitcase":"여행 가방 / 캐리어","suits":"어울리다 / 정장","sunny":"화창한","sure":"확실한 / 물론","surrounded":"둘러싸인","tasks":"업무들","taught":"가르쳤다","teammates":"팀원들","tell":"말하다","terminal":"터미널","thank":"감사하다","the":"그 (정관사)","theaters":"영화관들","third":"세 번째","thirty":"서른 / 30","three":"셋 / 3","throughout":"~내내 / 전반에 걸쳐","ticket":"표 / 티켓","tight":"촉박한 / 빡빡한","times":"횟수 / 시간","tips":"팁 / 요령","to":"~로 / ~하기 위해","together":"함께","tools":"도구들","topic":"주제","toward":"~쪽으로","trail":"산책로 / 오솔길","train":"기차 / 훈련하다","training":"교육 / 훈련","travelers":"여행객들","trees":"나무들","twenty":"20 / 스물","two":"둘","until":"~까지","unwind":"긴장을 풀다 / 쉬다","using":"사용하는","visit":"방문하다","visited":"방문했다","visiting":"방문하는","waiting":"기다리는","walking":"걷는","want":"원하다","warm":"따뜻한","watch":"보다 / 시청하다","watched":"시청했다 / 보았다","watercolor":"수채화","way":"방법 / 길","wear":"입다 / 착용하다","week":"주","welcome":"환영하다","went":"갔다","what":"무엇","while":"~하는 동안","windows":"창문들","winter":"겨울","wireless":"무선의","wish":"바라다","without":"~없이","word":"단어","work":"일 / 일하다","worked":"일했다","workers":"근로자들","working":"일하는","workshops":"워크숍","wrapping":"포장하는","year":"연도 / 해","young":"젊은"};
+const PRON_KO = {"accommodate":"어커머데이트","accomplish":"어컴플리시","adjacent":"어제이선트","affordable":"어포더블","alternative":"올터너티브","anticipate":"앤티시페이트","approachable":"어프로처블","attentive":"어텐티브","beneficial":"베너피셜","collaborate":"컬래버레이트","commute":"커뮤트","commuting":"커뮤팅","compensate":"컴펀세이트","comprehensive":"컴프리헨시브","concentrate":"컨선트레이트","confidential":"컨피덴셜","congestion":"컨제스천","considerable":"컨시더러블","consistent":"컨시스턴트","consult":"컨설트","contemporary":"컨템퍼러리","contribute":"컨트리뷰트","coordinate":"코오디네이트","customize":"커스터마이즈","dedicated":"데디케이티드","demonstrate":"데먼스트레이트","dependable":"디펜더블","determine":"디터민","distraction":"디스트랙션","distractions":"디스트랙션즈","diverse":"다이버스","drastically":"드래스티컬리","efficiency":"이피션시","efficient":"이피션트","efficiently":"이피션틀리","effective":"이펙티브","eliminate":"일루미네이트","emphasize":"엠퍼사이즈","enhance":"인핸스","ensure":"인슈어","enthusiastic":"인수지애스틱","essential":"이센셜","establish":"이스태블리시","evaluate":"이밸류에이트","exceed":"익시드","exceptional":"익셉셔널","expand":"익스팬드","flexible":"플렉서블","foster":"포스터","frustrated":"프러스트레이티드","fulfill":"풀필","guarantee":"개런티","hesitate":"헤지테이트","implement":"임플리먼트","incentive":"인센티브","incorporate":"인코퍼레이트","indicate":"인디케이트","inevitable":"이네비터블","initiative":"이니셔티브","innovative":"이노베이티브","interact":"인터랙트","interfere":"인터피어","maintain":"메인테인","maximize":"맥시마이즈","minimize":"미니마이즈","motivate":"모티베이트","negotiate":"니고시에이트","notify":"노티파이","obstacle":"옵스터클","obtain":"옵테인","opportunity":"아퍼튜니티","optimize":"옵티마이즈","overcome":"오버컴","overwhelmed":"오버웰름드","participate":"파티시페이트","perspective":"퍼스펙티브","persuade":"퍼스웨이드","postpone":"포스트폰","practical":"프랙티컬","prioritize":"프라이어러타이즈","productivity":"프로덕티비티","prohibit":"프로히빗","promote":"프로모트","punctual":"펑추얼","qualified":"퀄리파이드","reasonable":"리즈너블","recommend":"레커멘드","reduction":"리덕션","reliable":"릴라이어블","reluctant":"릴럭턴트","reputation":"레퓨테이션","resolve":"리졸브","resourceful":"리소스풀","restriction":"리스트릭션","revise":"리바이즈","significant":"시그니피컨트","simultaneously":"사멀테이니어슬리","sophisticated":"소피스티케이티드","streamline":"스트림라인","substantial":"섭스탠셜","sufficient":"서피션트","summarize":"서머라이즈","sustainable":"서스테이너블","temporary":"템퍼러리","transparent":"트랜스패런트","utilize":"유틸라이즈","versatile":"버서타일","vital":"바이탈","auditorium":"오디토리엄","ingredients":"인그리디언츠","appears":"어피어즈","especially":"이스페셜리","energetic":"에너제틱","relieve":"릴리브","necessities":"네세서티즈","colleagues":"컬리그즈","proceed":"프로시드","cooperation":"코아퍼레이션","access":"액세스","maintenance":"메인터넌스","patrons":"페이트런즈","atmosphere":"애트머스피어","inconvenience":"인컨비니언스","apologize":"어폴러자이즈","schedule":"스케줄","scheduled":"스케줄드","available":"어베일러블","prefer":"프리퍼","personally":"퍼스널리","strongly":"스트롱리","environment":"인바이런먼트","convenient":"컨비니언트","convenience":"컨비니언스","celebrate":"셀러브레이트","brainstorming":"브레인스토밍","registration":"레지스트레이션","participants":"파티시펀츠","pleasant":"플레전트","spacious":"스페이셔스","freshness":"프레시니스","comparison":"컴패리즌","presentation":"프레젠테이션","workshop":"워크숍","workshops":"워크숍스","conference":"컨퍼런스","department":"디파트먼트","employee":"임플로이","employees":"임플로이즈","customer":"커스터머","customers":"커스터머즈","delivery":"딜리버리","delivered":"딜리버드","purchase":"퍼처스","exchange":"익스체인지","refund":"리펀드","discount":"디스카운트","receipt":"리시트","groceries":"그로서리즈","vegetables":"베지터블즈","restaurant":"레스토랑","supermarket":"수퍼마켓","exercise":"엑서사이즈","exercising":"엑서사이징","routine":"루틴","refreshed":"리프레시드","disappointed":"디서포인티드","satisfied":"새티스파이드","comfortable":"컴퍼터블","peaceful":"피스풀","relaxing":"릴랙싱","helpful":"헬프풀","useful":"유즈풀","important":"임포턴트","necessary":"네세서리","expensive":"익스펜시브","dangerous":"데인저러스","delicious":"딜리셔스","healthy":"헬시","usually":"유주얼리","occasionally":"어케이저널리","frequently":"프리퀀틀리","frequent":"프리퀀트","instead":"인스테드","therefore":"데어포","however":"하우에버","although":"올도우","overall":"오버롤","foreground":"포그라운드","background":"백그라운드","escalator":"에스컬레이터","suitcase":"수트케이스","passengers":"패신저즈","passenger":"패신저","travelers":"트래블러즈","terminal":"터미널","boarding":"보딩","admission":"어드미션","advance":"어드밴스","instructor":"인스트럭터","pottery":"포터리","watercolor":"워터컬러","photography":"포토그래피","communication":"커뮤니케이션","financial":"파이낸셜","management":"매니지먼트","planning":"플래닝","location":"로케이션","central":"센트럴","certainly":"서튼리","throughout":"쓰루아웃","teammates":"팀메이츠","solutions":"솔루션즈","solution":"솔루션","creative":"크리에이티브","collaborative":"컬래버러티브","deadline":"데드라인","overtime":"오버타임","whiteboard":"화이트보드","laptop":"랩톱","smartphone":"스마트폰"};
+function getKoreanPron(word) {
+  const w = String(word || "").toLowerCase().trim();
+  if (!w) return "";
+  if (PRON_KO[w]) return PRON_KO[w];
+  const stems = [];
+  if (w.endsWith("s") && w.length > 3) stems.push(w.slice(0, -1));
+  if (w.endsWith("ed") && w.length > 3) stems.push(w.slice(0, -2), w.slice(0, -1));
+  if (w.endsWith("ing") && w.length > 4) stems.push(w.slice(0, -3), w.slice(0, -3) + "e");
+  for (const s of stems) { if (PRON_KO[s]) return PRON_KO[s]; }
+  return "";
+}
+function lookupWordMeaning(word) {
+  const low = String(word || "").toLowerCase().trim();
+  if (!low) return "";
+  const findExact = (w) => {
+    if (typeof PASSAGE_DICT !== "undefined" && PASSAGE_DICT[w]) return PASSAGE_DICT[w];
+    const inHs = (typeof HIGH_SCORE_VOCAB !== "undefined" ? HIGH_SCORE_VOCAB : []).find(x => Array.isArray(x) && x[0].toLowerCase() === w);
+    if (inHs) return inHs[1];
+    const inArc = getAllArchiveVocab().find(v => v.en.toLowerCase() === w);
+    if (inArc) return inArc.ko;
+    const inBank = (typeof WORD_BANK !== "undefined" ? WORD_BANK : []).find(x => Array.isArray(x) && x[0].toLowerCase() === w);
+    if (inBank) return inBank[1];
+    return "";
+  };
+  let hit = findExact(low);
+  if (hit) return hit;
+  const stems = [];
+  if (low.endsWith("ies") && low.length > 4) stems.push(low.slice(0, -3) + "y");
+  if (low.endsWith("es") && low.length > 3) stems.push(low.slice(0, -2), low.slice(0, -1));
+  if (low.endsWith("s") && low.length > 3) stems.push(low.slice(0, -1));
+  if (low.endsWith("ied") && low.length > 4) stems.push(low.slice(0, -3) + "y");
+  if (low.endsWith("ed") && low.length > 3) stems.push(low.slice(0, -2), low.slice(0, -1));
+  if (low.endsWith("ing") && low.length > 4) stems.push(low.slice(0, -3), low.slice(0, -3) + "e");
+  if (low.endsWith("ly") && low.length > 4) stems.push(low.slice(0, -2));
+  for (const s of stems) {
+    hit = findExact(s);
+    if (hit) return hit;
+  }
+  return "";
+}
+
+function openWordPicker(word, el) {
+  document.querySelectorAll(".tap-word.picked").forEach(x => x.classList.remove("picked"));
+  if (el) el.classList.add("picked");
+  const bar = document.getElementById("word-picker-bar");
+  const wpWord = document.getElementById("wp-word");
+  const wpKo = document.getElementById("wp-ko");
+  const wpStatus = document.getElementById("wp-status");
+  const wpPlay = document.getElementById("wp-play");
+  const wpSave = document.getElementById("wp-save");
+  const wpClose = document.getElementById("wp-close");
+  wpWord.textContent = word;
+  wpKo.value = lookupWordMeaning(word);
+  const already = getMyVocab().some(v => v.en.toLowerCase() === word.toLowerCase());
+  wpStatus.textContent = already ? "이미 단어장에 있음" : "단어장에 추가할까요?";
+  bar.classList.remove("hidden");
+  playVocab(word, wpPlay);
+  if (wpPlay) wpPlay.onclick = () => playVocab(word, wpPlay);
+  wpSave.onclick = () => {
+    const list = getMyVocab();
+    const ko = wpKo.value.trim();
+    const idx = list.findIndex(v => v.en.toLowerCase() === word.toLowerCase());
+    if (idx >= 0) {
+      if (ko) list[idx].ko = ko;
+    } else {
+      list.unshift({ en: word, ko, ex: "", done: false });
+    }
+    saveMyVocab(list);
+    wpStatus.textContent = "✓ 추가됨!";
+    setTimeout(() => bar.classList.add("hidden"), 700);
+  };
+  wpClose.onclick = () => {
+    bar.classList.add("hidden");
+    document.querySelectorAll(".tap-word.picked").forEach(x => x.classList.remove("picked"));
+  };
+}
+
+
+
+function renderContent() {
+  const askLink = document.getElementById("ask-gumdul-link");
+  const footerCta = document.getElementById("footer-cta");
+  if (currentPartId === "cram") {
+    if (askLink && footerCta && askLink.parentElement !== footerCta) {
+      footerCta.prepend(askLink);
+    }
+    renderCramMode();
+    return;
+  }
+  if (currentPartId === "vocab") {
+    if (askLink && footerCta && askLink.parentElement !== footerCta) {
+      footerCta.prepend(askLink);
+    }
+    renderVocabMode();
+    return;
+  }
+  const activeParts = getActiveParts();
+  const part = activeParts.find(p => p.id === currentPartId) || activeParts[0];
+  const sIdx = setIndices[part.id] || 0;
+  const setRaw = part.sets[sIdx] || part.sets[0];
+  const hasSubQ = Boolean(part.hasQuestions);
+  const qItem = hasSubQ ? (setRaw.questions[part3QIndex] || setRaw.questions[0]) : null;
+  const setObj = hasSubQ ? qItem : setRaw;
+  const prepSec = hasSubQ ? qItem.prepSec : part.prepSec;
+  const speakSec = hasSubQ ? qItem.speakSec : part.speakSec;
+  const done = hasSubQ ? isSubDone(part.id, sIdx, part3QIndex) : isDone(part.id);
+  const isPhotoPart = Boolean(setObj.photo);
+  const showAnswers = !isPhotoPart || part2Revealed;
+  const kp = keyPrefix();
+  const draftKey = `${kp}draft-${part.id}-${sIdx}-${hasSubQ ? part3QIndex : 0}`;
+  const feedbackKey = `${kp}feedback-${part.id}-${sIdx}-${hasSubQ ? part3QIndex : 0}`;
+  const savedDraft = localStorage.getItem(draftKey) || "";
+  const savedFeedback = localStorage.getItem(feedbackKey) || "";
+  const hideFeedback = sessionStorage.getItem(`hide-${feedbackKey}`) === "1";
+  const el = document.getElementById("content");
+
+  const subTabsHtml = hasSubQ
+    ? `<div class="sub-tabs">
+        ${setRaw.questions.map((q, i) =>
+          `<button type="button" class="sub-tab-btn ${i === part3QIndex ? "active" : ""}" data-sub-q="${i}">${q.qNum}${isSubDone(part.id, sIdx, i) ? " ✓" : ""}</button>`
+        ).join("")}
+      </div>`
+    : "";
+
+  const samplesHtml = setObj.samples.map((s, idx) => `
+    <div class="sample-item">
+      <div class="sample-label">${s.label}</div>
+      <div class="passage-box">
+        <div>${tapWords(s.en)}</div>
+        ${s.koTrans ? `<div class="hidden" id="trans-${idx}" style="color:var(--ink);margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;line-height:1.55;">🇰🇷 ${s.koTrans}</div>` : ""}
+        <div class="passage-ko">${s.ko}</div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" type="button" data-play-key="${setObj.audioPrefix}-s-${idx}" data-idle-label="🔊 모범 답변 듣기">🔊 모범 답변 듣기</button>
+        ${s.koTrans ? `<button class="btn" type="button" data-trans-idx="${idx}">📖 해석 보기</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  const tableHtml = setObj.table
+    ? `<div class="schedule-box">
+        <div class="schedule-head">
+          <span>📋 ${setObj.table.heading}</span>
+          <span class="schedule-sub">${setObj.table.sub}</span>
+        </div>
+        <table class="schedule-table">
+          <thead><tr>${setObj.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>${setObj.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+        ${setObj.table.note ? `<div class="schedule-note">${setObj.table.note}</div>` : ""}
+      </div>`
+    : "";
+
+  const mainPromptHtml = isPhotoPart
+    ? `<div class="photo-box"><img src="${setObj.photo}" alt="TOEIC Speaking Part 2 사진"></div>`
+    : `${tableHtml}<div class="passage-box">
+        <div>${tapWords(setObj.promptEn)}</div>
+        <div class="passage-ko">${setObj.promptKo}</div>
+      </div>`;
+
+  const promptControlsHtml = isPhotoPart
+    ? `<div class="controls">
+        <button class="btn btn-primary" type="button" id="toggle-reveal-btn">${part2Revealed ? "🙈 답변 숨기기" : "👀 답변 보기"}</button>
+        <button class="btn ${done ? "btn-done" : ""}" type="button" id="done-btn">${done ? "✅ 오늘 완료함" : "☐ 완료 체크"}</button>
+      </div>`
+    : `<div class="controls">
+        <button class="btn btn-primary" type="button" id="play-prompt" data-play-key="${setObj.audioPrefix}-prompt" data-idle-label="🔊 지문·질문 듣기">🔊 지문·질문 듣기</button>
+        <button class="btn ${done ? "btn-done" : ""}" type="button" id="done-btn">${done ? "✅ 오늘 완료함" : "☐ 완료 체크"}</button>
+      </div>`;
+
+  const photoExtraPromptHtml = isPhotoPart
+    ? `<div class="sample-item">
+        <div class="sample-label">사진 핵심 묘사 (영어 · 한글)</div>
+        <div class="passage-box">
+          <div>${tapWords(setObj.promptEn)}</div>
+          <div class="passage-ko">${setObj.promptKo}</div>
+        </div>
+        <div class="controls">
+          <button class="btn" type="button" id="play-prompt" data-play-key="${setObj.audioPrefix}-prompt" data-idle-label="🔊 핵심 묘사 듣기">🔊 핵심 묘사 듣기</button>
+        </div>
+      </div>`
+    : "";
+
+  const setButtonsHtml = part.sets.map((_, i) =>
+    `<button type="button" class="set-btn ${i === sIdx ? "active" : ""}" data-set-idx="${i}">문제 ${i + 1}</button>`
+  ).join("");
+
+  const promptBlockHtml = `
+    <div class="${isPinned ? "pinned-prompt" : ""}" id="prompt-wrap">
+      ${isPinned ? `<div class="pin-bar"><button type="button" class="pin-btn active" id="pin-btn-inner">📌 지문 고정됨 (해제)</button></div>` : ""}
+      ${mainPromptHtml}
+    </div>
+  `;
+
+  el.innerHTML = `
+    ${isPinned ? promptBlockHtml : ""}
+    <div class="card" id="question-card">
+      <div class="badge-row">
+        <span class="badge">${part.badge}</span>
+        <div class="set-switch">
+          ${setButtonsHtml}
+          <button type="button" class="pin-btn ${isPinned ? "active" : ""}" id="pin-btn">${isPinned ? "📌 고정됨" : "📌 고정"}</button>
+        </div>
+      </div>
+      <h2 class="q-title">${hasSubQ
+        ? (() => {
+            const topicLine = (setRaw.topic || setRaw.title || "").replace(/^주제:\s*/, "");
+            const qTitle = (setObj.title || setObj.qNum || "").replace(/\s*\(\d+초\s*답변\)/g, "");
+            return topicLine && qTitle
+              ? `<div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px;">${topicLine}</div><div>${qTitle}</div>`
+              : (topicLine || qTitle);
+          })()
+        : (setObj.title || "").replace(/\s*\(\d+초\s*답변\)/g, "")}</h2>
+      ${subTabsHtml}
+      ${isPinned ? "" : promptBlockHtml}
+      ${promptControlsHtml}
+      <div class="status-msg" id="speech-status"></div>
+
+      <div class="timer-box">
+        <div>
+          <div class="timer-phase" id="timer-phase">준비 ${prepSec}초 · 답변 ${speakSec}초</div>
+          <div class="timer-digits" id="timer-digits">${String(prepSec).padStart(2, "0")}s</div>
+        </div>
+        <button class="btn" type="button" id="timer-start-btn">⏱ 타이머 시작</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="q-title">✍️ 말 못할 때 작문 연습 · 유사 단어 추천</h3>
+      <textarea class="write-area" id="write-box" placeholder="영어로 답을 적어 보세요. 단어가 안 떠오르면 한글로 쳐도(예: 편리, 집중, 회의) 아래에 영어 단어가 떠요!">${savedDraft}</textarea>
+      <div class="suggest-label" id="suggest-label">영어(2글자 이상) 또는 한글(1글자 이상)을 치면 추천 단어가 떠요</div>
+      <div class="suggest-bar" id="suggest-bar"></div>
+      <div class="write-controls" id="write-controls-row">
+        <button class="btn btn-primary" type="button" id="submit-eval-btn">📤 제출·평가</button>
+        <button class="btn" type="button" id="toggle-strategy-btn">💡 고득점 전략</button>
+      </div>
+      <div id="strategy-output" class="ai-feedback hidden" style="white-space:normal;"></div>
+      <div id="grammar-output"></div>
+      ${savedFeedback && !hideFeedback ? `<div class="ai-feedback" id="feedback-box" style="white-space:normal;"><div class="ai-feedback-title">🤖 곰둘라 평가 · 첨삭 결과</div><div style="white-space:pre-wrap;">${savedFeedback}</div></div>` : ""}
+    </div>
+
+    <div class="card ${showAnswers ? "" : "hidden"}" id="answer-card">
+      <h3 class="q-title">🎙 모범 답변 &amp; 듣기</h3>
+      ${photoExtraPromptHtml}
+      ${samplesHtml}
+    </div>
+
+    <div class="card ${showAnswers ? "" : "hidden"}" id="skills-card">
+      <h3 class="q-title">💡 포인트 · 어휘 · 자주 쓰는 표현</h3>
+      <ul class="tips-list">
+        ${setObj.tips.map(t => `<li>${tapWords(t)}</li>`).join("")}
+      </ul>
+      <div class="sub-head">주요 어휘 (누르면 발음 재생)</div>
+      <div class="vocab-grid">
+        ${(setObj.vocab || []).map(v => `
+          <button type="button" class="vocab-chip" data-vocab="${v.en.toLowerCase()}">
+            <span>🔊</span>
+            <span class="vocab-en">${v.en}</span>
+            <span class="vocab-ko">${v.ko}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="sub-head">자주 쓰이는 표현</div>
+      ${(setObj.patterns || []).map(pt => `
+        <div class="pattern-item">
+          <div class="pattern-en">${tapWords(pt.en)}</div>
+          <div class="pattern-ko">${pt.ko}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  const togglePin = () => {
+    isPinned = !isPinned;
+    sessionStorage.setItem("pin-question", isPinned ? "1" : "0");
+    render();
+  };
+  document.getElementById("pin-btn").onclick = togglePin;
+  const innerPinBtn = document.getElementById("pin-btn-inner");
+  if (innerPinBtn) innerPinBtn.onclick = togglePin;
+
+  el.querySelectorAll("[data-vocab]").forEach(c => {
+    c.onclick = () => playVocab(c.dataset.vocab, c);
+  });
+
+  el.querySelectorAll("[data-trans-idx]").forEach(btn => {
+    btn.onclick = () => {
+      const box = document.getElementById(`trans-${btn.dataset.transIdx}`);
+      if (!box) return;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "📖 해석 보기" : "🙈 해석 숨기기";
+    };
+  });
+
+  el.querySelectorAll("[data-set-idx]").forEach(b => {
+    b.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      setIndices[part.id] = Number(b.dataset.setIdx);
+      part2Revealed = false;
+      render();
+    };
+  });
+
+  el.querySelectorAll("[data-sub-q]").forEach(b => {
+    b.onclick = () => {
+      stopSpeech();
+      stopTimer();
+      part3QIndex = Number(b.dataset.subQ);
+      render();
+    };
+  });
+
+  const playPromptBtn = document.getElementById("play-prompt");
+  if (playPromptBtn) {
+    playPromptBtn.onclick = function () { playAudio(`${setObj.audioPrefix}-prompt`, this); };
+  }
+  const revealBtn = document.getElementById("toggle-reveal-btn");
+  if (revealBtn) {
+    revealBtn.onclick = () => { part2Revealed = !part2Revealed; render(); };
+  }
+  setObj.samples.forEach((s, idx) => {
+    const b = el.querySelector(`[data-play-key="${setObj.audioPrefix}-s-${idx}"]`);
+    if (b) {
+      b.onclick = function () { playAudio(`${setObj.audioPrefix}-s-${idx}`, this); };
+    }
+  });
+  document.getElementById("done-btn").onclick = () => toggleDone(part.id, sIdx, hasSubQ ? part3QIndex : null);
+  document.getElementById("timer-start-btn").onclick = () => {
+    if (timerPhase === "idle") startTimer(prepSec, speakSec);
+    else stopTimer();
+  };
+
+  // Live writing + fuzzy word suggestions
+  const writeBox = document.getElementById("write-box");
+  const sugBar = document.getElementById("suggest-bar");
+  const sugLabel = document.getElementById("suggest-label");
+  let dirtySinceEval = false;
+
+  function refreshSuggestions() {
+    const val = writeBox.value;
+    const caret = writeBox.selectionStart || val.length;
+    const before = val.slice(0, caret);
+    const m = before.match(/([A-Za-z]{2,}|[가-힣]+)$/);
+    sugBar.innerHTML = "";
+    if (!m) {
+      sugLabel.textContent = "영어(2글자 이상) 또는 한글(1글자 이상)을 치면 추천 단어가 떠요";
+      return;
+    }
+    const raw = m[1];
+    const sugs = suggestWords(raw, setObj);
+    if (!sugs.length) {
+      sugLabel.textContent = `'${raw}'와 맞는 추천 단어가 없어요.`;
+      return;
+    }
+    sugLabel.textContent = `'${raw}' → 아래 단어를 누르면 영어로 바뀌어요:`;
+    sugs.forEach(({ word, ko }) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "sug-chip";
+      chip.innerHTML = `${word}<span>${ko}</span>`;
+      chip.onclick = () => {
+        const after = val.slice(caret);
+        const replacedBefore = before.slice(0, before.length - raw.length) + word + " ";
+        writeBox.value = replacedBefore + after;
+        localStorage.setItem(draftKey, writeBox.value);
+        writeBox.focus();
+        writeBox.setSelectionRange(replacedBefore.length, replacedBefore.length);
+        refreshSuggestions();
+      };
+      sugBar.appendChild(chip);
+    });
+  }
+
+  writeBox.addEventListener("input", () => {
+    dirtySinceEval = true;
+    localStorage.setItem(draftKey, writeBox.value);
+    refreshSuggestions();
+  });
+
+  document.getElementById("toggle-strategy-btn").onclick = () => {
+    const sOut = document.getElementById("strategy-output");
+    const btn = document.getElementById("toggle-strategy-btn");
+    const evalBtn = document.getElementById("submit-eval-btn");
+    const fbBox = document.getElementById("feedback-box");
+    const gOut = document.getElementById("grammar-output");
+    if (!sOut) return;
+    if (!sOut.classList.contains("hidden")) {
+      sOut.classList.add("hidden");
+      if (btn) btn.classList.remove("btn-primary");
+      if (evalBtn) evalBtn.classList.add("btn-primary");
+      if (fbBox) fbBox.classList.remove("hidden");
+      return;
+    }
+    if (fbBox) fbBox.classList.add("hidden");
+    if (gOut) gOut.innerHTML = "";
+    if (evalBtn) evalBtn.classList.remove("btn-primary");
+    const txt = writeBox.value.trim();
+    const low = txt.toLowerCase();
+    const words = txt.split(/\s+/).filter(Boolean);
+    const qLow = (setObj.promptEn || "").toLowerCase();
+    const checks = [];
+    const upgrades = [];
+
+    if (!txt) {
+      checks.push("⚠️ 아직 작성한 답안이 없어요. 한두 문장이라도 적고 다시 누르면 내 답안 기준으로 AL/AM 전략을 분석해 드려요!");
+    } else {
+      // Repetition check
+      const freqMap = {};
+      const stop = new Set(["the","a","an","is","are","was","were","in","on","at","to","of","and","or","it","i","my","they","she","he","for","with","that","this"]);
+      words.map(w => w.toLowerCase().replace(/[^a-z']/g, "")).filter(w => w.length > 2 && !stop.has(w)).forEach(w => {
+        freqMap[w] = (freqMap[w] || 0) + 1;
+      });
+      const repeated = Object.entries(freqMap).filter(([, c]) => c >= 2).map(([w]) => w);
+      if (repeated.length) {
+        const altMap = { watch: "stream / enjoy", usually: "mostly / tend to", good: "beneficial / relaxing", nice: "pleasant / cozy", like: "prefer / enjoy", buy: "purchase / order", eat: "dine / have" };
+        const hints = repeated.map(w => altMap[w] ? `${w} → ${altMap[w]}` : w).join(", ");
+        upgrades.push(`🔁 반복 단어 피하기 (${hints}): 같은 단어를 연달아 쓰지 않고 바꿔 말하면 AL 어휘 점수가 올라가요.`);
+      }
+
+      if (part.id === "part2") {
+        const hasLoc = /(taken|park|cafe|office|airport|room|street|market|library)/i.test(low);
+        const hasCenter = /(center|middle|foreground|left|right)/i.test(low);
+        const hasBg = /(background|behind|next to)/i.test(low);
+        const hasMood = /(overall|seems|appears|atmosphere|peaceful|busy|energetic|cozy)/i.test(low);
+        checks.push(`장소(${hasLoc ? "⭕" : "❌"}) · 중심위치(${hasCenter ? "⭕" : "❌"}) · 배경(${hasBg ? "⭕" : "❌"}) · 분위기(${hasMood ? "⭕" : "❌"})`);
+        if (!hasMood) upgrades.push("💡 마무리 문장으로 `Overall, the atmosphere seems peaceful.` 한 줄을 붙이면 30초 완주 + AL 구조 완성!");
+        if (words.length < 35) upgrades.push(`📏 현재 ${words.length}단어 → 배경 사물이나 날씨·옷차림 묘사를 1문장 더 붙여 45~60단어를 맞추세요.`);
+      } else if (part.id === "part3") {
+        const targetMin = part3QIndex === 2 ? 38 : 18;
+        const hasBecause = /(because|since|so|helps|convenient|relax|unwind|save|prefer)/i.test(low);
+        if (words.length < targetMin) {
+          upgrades.push(`📏 현재 ${words.length}단어 → ${part3QIndex === 2 ? "30초(40~55단어)" : "15초(20~30단어)"} 기준에 맞춰 이유나 구체적 예시를 1문장 더 붙이세요.`);
+        } else {
+          checks.push(`⭕ 분량(${words.length}단어)이 답변 시간에 아주 알맞아요!`);
+        }
+        if (!hasBecause) {
+          upgrades.push("💡 묻는 말만 답하고 끝내지 말고 `because it helps me relax` 같은 짧은 이유를 덧붙이면 IM3 → IH/AL로 바로 올라가요.");
+        } else {
+          checks.push("⭕ 이유/근거 표현까지 들어가 있어 고득점 흐름이에요!");
+        }
+        if (/watch/.test(qLow) && /watch/.test(low)) {
+          upgrades.push("✨ 고급 표현: 두 번째 `watch` 대신 `stream movies`나 `enjoy watching them on a big screen`을 써 보세요.");
+        }
+      } else if (part.id === "part4") {
+        const hasTimeOrNum = /(\d|am|pm|room|hall|fee|free|cancel|move|instead)/i.test(low);
+        checks.push(hasTimeOrNum ? "⭕ 표의 핵심 숫자·시간·변경점이 잘 반영됐어요!" : "❌ 표의 구체적인 시간·장소·비용을 반드시 넣어야 해요.");
+        if (!/(actually|instead|unfortunately|please note|according)/i.test(low)) {
+          upgrades.push("💡 `Actually, it has been moved to...` / `Instead of...` 같은 연결어를 넣으면 전달력이 AL 수준으로 올라가요.");
+        }
+      } else if (part.id === "part5") {
+        const hasStance = /(prefer|agree|disagree|believe|think)/i.test(low);
+        const hasFirst = /\bfirst\b/i.test(low);
+        const hasSecond = /\bsecond\b|moreover|also/i.test(low);
+        checks.push(`입장(${hasStance ? "⭕" : "❌"}) · 근거1(${hasFirst ? "⭕" : "❌"}) · 근거2(${hasSecond ? "⭕" : "❌"})`);
+        if (words.length < 60) upgrades.push(`📏 현재 ${words.length}단어 → 60초 분량(80단어 이상)을 채우려면 각 이유 뒤에 구체적인 개인 경험/예시를 1문장씩 붙이세요.`);
+      } else {
+        checks.push("⭕ Part 1은 문장 끝 억양(나열 A↑, B↑, C↓)과 의미 단위 끊어 읽기가 핵심이에요!");
+      }
+    }
+
+    let upgradedExample = "";
+    if (txt) {
+      const baseRes = checkGrammarAndSpelling(txt, setObj);
+      upgradedExample = baseRes.fixed || txt;
+      // Upgrade second occurrence of common repeated words
+      let watchSeen = 0;
+      upgradedExample = upgradedExample.replace(/\bwatch\b/gi, (m) => {
+        watchSeen += 1;
+        return watchSeen === 2 ? "enjoy streaming" : m;
+      });
+      let usuallySeen = 0;
+      upgradedExample = upgradedExample.replace(/\busually\b/gi, (m) => {
+        usuallySeen += 1;
+        return usuallySeen === 2 ? "mostly" : m;
+      });
+      if (part.id === "part2" && !/(overall|seems|appears|atmosphere)/i.test(upgradedExample)) {
+        upgradedExample += " Overall, the atmosphere seems very peaceful.";
+      } else if (part.id === "part3" && !/(because|since|so|helps)/i.test(upgradedExample)) {
+        upgradedExample += part3QIndex === 2
+          ? " Overall, it saves a lot of time and is much more convenient."
+          : " Doing so really helps me unwind after a busy day.";
+      } else if (part.id === "part4" && !/^(according|actually|please)/i.test(upgradedExample)) {
+        upgradedExample = "According to the schedule, " + upgradedExample.charAt(0).toLowerCase() + upgradedExample.slice(1);
+      } else if (part.id === "part5" && !/(for these reasons|in conclusion)/i.test(upgradedExample)) {
+        upgradedExample += " For these reasons, I strongly believe this option is much more beneficial.";
+      }
+    } else if (setObj.samples && setObj.samples[0]) {
+      upgradedExample = setObj.samples[0].en;
+    }
+
+    sOut.innerHTML = `
+      <div class="ai-feedback-title">💡 곰둘라 고득점(IH~AL) 전략</div>
+      ${checks.length ? `<div style="margin-bottom:8px;">${checks.map(c => `<div>${tapWords(c)}</div>`).join("")}</div>` : ""}
+      ${upgrades.length ? `<div style="margin-bottom:10px;">${upgrades.map(u => `<div style="margin-bottom:4px;">${tapWords(u)}</div>`).join("")}</div>` : ""}
+      ${upgradedExample ? `<div style="margin-bottom:10px;padding:10px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);"><div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:4px;">✨ ${txt ? "내 답안 AL 업그레이드 예시" : "고득점 전략 적용 예시 답변"}</div><div style="font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);">${tapWords(upgradedExample)}</div><div class="controls" style="margin-top:8px;"><button class="btn btn-primary" type="button" id="play-upgrade-btn" data-play-key="upgrade-tts" data-idle-label="🔊 업그레이드 예시 듣기">🔊 업그레이드 예시 듣기</button></div></div>` : ""}
+      ${(setObj.patterns && setObj.patterns.length) ? `<div style="font-weight:700;margin-top:4px;margin-bottom:4px;font-size:12px;color:var(--muted);">바로 붙여 쓸 수 있는 AL 핵심 표현</div>${setObj.patterns.map(pt => `<div style="margin-bottom:4px;"><b>${tapWords(pt.en)}</b><br><span style="color:var(--muted);font-size:12px;">${pt.ko}</span></div>`).join("")}` : ""}
+    `;
+    const playUpBtn = document.getElementById("play-upgrade-btn");
+    if (playUpBtn && upgradedExample) {
+      playUpBtn.onclick = () => speakSentence(upgradedExample, playUpBtn);
+    }
+    sOut.querySelectorAll(".tap-word").forEach(w => {
+      w.onclick = () => openWordPicker(w.dataset.tapWord, w);
+    });
+    sOut.classList.remove("hidden");
+    if (btn) btn.classList.add("btn-primary");
+  };
+
+  document.getElementById("submit-eval-btn").onclick = () => {
+    const sOut = document.getElementById("strategy-output");
+    const sBtn = document.getElementById("toggle-strategy-btn");
+    const eBtn = document.getElementById("submit-eval-btn");
+    if (sOut) sOut.classList.add("hidden");
+    if (sBtn) sBtn.classList.remove("btn-primary");
+    if (eBtn) eBtn.classList.add("btn-primary");
+    localStorage.setItem(draftKey, writeBox.value);
+    const txt = writeBox.value.trim();
+    const out = document.getElementById("grammar-output");
+    if (!txt) {
+      out.innerHTML = `<div class="grammar-result">먼저 영어로 답을 적어 주세요!</div>`;
+      return;
+    }
+    const fbBox = document.getElementById("feedback-box");
+    if (fbBox && !dirtySinceEval) {
+      sessionStorage.setItem(`hide-${feedbackKey}`, "1");
+      render();
+      return;
+    }
+    sessionStorage.setItem(`hide-${feedbackKey}`, "0");
+    dirtySinceEval = false;
+    const res = checkGrammarAndSpelling(txt, setObj);
+    const words = txt.split(/\s+/).filter(Boolean);
+    const lowTxt = txt.toLowerCase();
+    let fitMsg = "";
+    let missingList = [];
+    let tipsText = "";
+
+    if (part.id === "part2") {
+      const hasPlace = /(in|at|inside|outside|cafe|office|room|meeting|desk|table|airport|terminal)/i.test(txt);
+      const hasAction = /(is|are)\s+\w+ing|\b(wearing|holding|looking|checking|sitting|walking|standing|typing|talking|reading|smiling|watching)\b/i.test(txt);
+      const hasBg = /(background|left|right|center|middle|front|behind|next to)/i.test(txt);
+      if (!hasPlace) missingList.push("장소/배경 언급(This picture was taken at/in ~)");
+      if (!hasAction) missingList.push("인물 동작 묘사(is / are + -ing)");
+      if (!hasBg) missingList.push("위치 표현(on the left/right, in the background)");
+      fitMsg = missingList.length === 0
+        ? "⭕ 장소 · 인물 동작 · 위치 구성까지 시험 채점 기준을 모두 충족했어요!"
+        : `⚠️ 보완 필요: ${missingList.join(", ")}`;
+      tipsText = "장소 → 중심 인물 동작(be + -ing) → 주변/분위기 순서로 30초를 채우면 고득점이 나와요!";
+    } else if (part.id === "part3") {
+      const qLow = (setObj.promptEn || "").toLowerCase();
+      if (/how often/.test(qLow) && !/(once|twice|times|every|always|usually|often|sometimes|daily|week|month|day)/.test(lowTxt)) {
+        missingList.push("빈도 표현(every day, twice a week 등)");
+      }
+      if (/\bwhere\b/.test(qLow) && !/(home|house|room|theater|cinema|cafe|park|gym|office|restaurant|store|online|couch|bed|tv|screen|place|\bat\b|\bin\b|\bon\b)/.test(lowTxt)) {
+        missingList.push("장소 표현(at home, at a movie theater 등)");
+      }
+      if (/what (?:kind|type|do you usually|items|food)/.test(qLow) && !/(buy|order|eat|watch|movie|show|drama|food|grocer|cloth|book|item|burger|coffee|music|run|walk|gym|exercise|yoga)/.test(lowTxt)) {
+        missingList.push("구체적인 대상/종류");
+      }
+      if (/last time/.test(qLow)) {
+        if (!/(ago|last|yesterday|week|month|year|day)/.test(lowTxt)) missingList.push("마지막 시점(two weeks ago, last weekend 등)");
+        if (!/(satisf|happy|good|great|disappoint|like|love|enjoy|best|most|favorite)/.test(lowTxt)) missingList.push("만족/선호 이유");
+      }
+      if (/\bwhen\b|what time/.test(qLow) && !/last time/.test(qLow) && !/(morning|afternoon|evening|night|after|before|weekend|weekday|\d|am|pm)/.test(lowTxt)) {
+        missingList.push("선호 시간대(in the morning, after work 등)");
+      }
+      if (part3QIndex === 2) {
+        if (!/(because|since|so|reason|first|second|advantage|save|convenient|focus|pace|prefer|better|easy|cheap|comfort|enjoy)/.test(lowTxt)) {
+          missingList.push("선택/장점에 대한 구체적 이유(because ~)");
+        }
+        if (words.length < 18) missingList.push("30초 답변 분량 보충(최소 2~3문장)");
+      }
+      fitMsg = missingList.length === 0
+        ? "⭕ 질문에서 물어본 핵심 요소를 빠짐없이 정확히 답했어요!"
+        : `⚠️ 질문 대비 빠진 요소: ${missingList.join(" / ")}`;
+      tipsText = part3QIndex === 2
+        ? "Q7은 30초 답변이므로 결론 1문장 + 이유/예시 2문장으로 말해야 감점이 없어요!"
+        : "Q5·6은 15초 답변이므로 질문에서 묻는 두 가지를 첫 문장부터 바로 답하는 게 핵심이에요!";
+    } else if (part.id === "part4") {
+      const hasDetail = /(\d|am|pm|room|hall|studio|cancel|change|move|instead|fee|dollar|free)/i.test(txt);
+      fitMsg = hasDetail
+        ? "⭕ 표의 핵심 정보(시간·장소·변경사항)를 잘 짚어 답했어요!"
+        : "⚠️ 표에 나온 구체적인 숫자·시간·장소·변경 내용을 꼭 넣어서 답해야 해요.";
+      tipsText = "Part 4는 표의 정보를 빠짐없이 정확하게 전달하는 게 최우선이에요!";
+    } else if (part.id === "part5") {
+      const hasStance = /(agree|disagree|prefer|think|believe|opinion)/i.test(txt);
+      const hasReasons = /(first|second|because|reason|also|moreover|example)/i.test(txt);
+      if (!hasStance) missingList.push("명확한 입장 선언(I prefer / I agree)");
+      if (!hasReasons) missingList.push("근거/예시 연결어(First, Second, For example)");
+      if (words.length < 25) missingList.push("60초 분량 보충(최소 4~5문장)");
+      fitMsg = missingList.length === 0
+        ? "⭕ 입장 · 근거 · 분량 모두 Part 5 채점 기준에 잘 맞아요!"
+        : `⚠️ 보완 필요: ${missingList.join(" / ")}`;
+      tipsText = "60초 의견 제시는 입장 선언 → First + 예시 → Second + 예시 → 마무리 한 문장 구조가 가장 안정적이에요!";
+    } else {
+      fitMsg = "⭕ 지문 읽기 연습을 완료하셨어요!";
+      tipsText = "끊어 읽기와 끝 억양을 살려 자신감 있게 소리 내어 읽어 보세요!";
+    }
+
+    const gradeHint = missingList.length === 0 && res.issues.length === 0
+      ? "IH~AL (150~170+ 수준) · 과제 수행 완벽!"
+      : missingList.length === 0
+        ? "IM3~IH (130~150 수준) · 질문 핵심은 잘 맞췄고 문법만 다듬으면 점수가 확 올라가요!"
+        : "IM1~IM2 (110~130 수준) · 질문에서 빠진 요소를 채워 넣으면 바로 점수 상승!";
+
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const ss = String(now.getSeconds()).padStart(2, "0");
+
+    const grammarBlock = res.issues.length
+      ? `✏️ 문법 · 스펠링 · 표현 교정:\n${res.issues.map((m, idx) => `${idx + 1}) ${m}`).join("\n")}\n✅ 교정 문장:\n${res.fixed}`
+      : `✏️ 문법 · 스펠링 체크: 주요 오류가 보이지 않아요!\n✅ 입력 문장:\n${res.fixed}`;
+
+    const feedbackText = `🕒 방금 평가됨 (${hh}:${mm}:${ss})
+📊 예상 수준: ${gradeHint}
+📌 질문 적합도: ${fitMsg}
+${grammarBlock}
+💡 추천 고득점 팁: ${tipsText}`;
+
+    localStorage.setItem(feedbackKey, feedbackText);
+    render();
+  };
+
+  el.querySelectorAll(".tap-word").forEach(w => {
+    w.onclick = () => openWordPicker(w.dataset.tapWord, w);
+  });
+  updateTimerUI();
+  if (askLink && footerCta && askLink.parentElement !== footerCta) {
+    footerCta.prepend(askLink);
+  }
+}
+
+function renderQnaBox() {
+  const box = document.getElementById("qna-box");
+  if (!box) return;
+  let qnaText = "";
+  if (currentPartId !== "cram" && currentPartId !== "vocab") {
+    const activeParts = getActiveParts();
+    const part = activeParts.find(p => p.id === currentPartId) || activeParts[0];
+    const sIdx = setIndices[part.id] || 0;
+    const hasSubQ = Boolean(part.hasQuestions);
+    const qnaKey = `${keyPrefix()}qna-${part.id}-${sIdx}-${hasSubQ ? part3QIndex : 0}`;
+    qnaText = localStorage.getItem(qnaKey) || "";
+  }
+  if (!qnaText) {
+    qnaText = localStorage.getItem("latest-qna") || "";
+  }
+  if (!qnaText) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = `<div class="ai-feedback" style="margin-top:12px;white-space:normal;"><div class="ai-feedback-title">💬 곰둘라 질문 답변</div><div style="white-space:pre-wrap;">${qnaText}</div></div>`;
+}
+
+function render() {
+  try { renderDateChips(); } catch (e) { console.error(e); }
+  try { renderTabs(); } catch (e) { console.error(e); }
+  try {
+    renderContent();
+  } catch (e) {
+    const el = document.getElementById("content");
+    if (el) el.innerHTML = `<div class="card"><p style="color:#ef4444;font-weight:700;">화면 오류: ${String(e && e.message ? e.message : e)}</p></div>`;
+  }
+  try { renderQnaBox(); } catch (e) { console.error(e); }
+}
+
+document.getElementById("spd-slow").onclick = function () {
+  rate = 0.85;
+  if (currentAudio) currentAudio.playbackRate = rate;
+  this.classList.add("active");
+  document.getElementById("spd-norm").classList.remove("active");
+};
+document.getElementById("spd-norm").onclick = function () {
+  rate = 1.0;
+  if (currentAudio) currentAudio.playbackRate = rate;
+  this.classList.add("active");
+  document.getElementById("spd-slow").classList.remove("active");
+};
+
+render();
+</script>
+</body>
+</html>
