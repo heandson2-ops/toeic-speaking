@@ -54,7 +54,7 @@ function toggle(id) {
 document.getElementById("list").innerHTML = EPS.map((ep, idx) => `
   <div class="card">
     <div class="head" onclick="toggle('${ep.id}')">
-      <div class="title">${esc(ep.title)}</div>
+      <div class="title">🟢 ${esc(ep.title)}</div>
       <div class="actions">
         <a class="btn" href="ep${ep.num}.mp4" download="ep${ep.num}.mp4" onclick="event.stopPropagation()">⬇ 다운</a>
         <button class="btn sub" id="tbtn-${ep.id}" onclick="event.stopPropagation(); toggle('${ep.id}')">${idx === 0 ? '▲ 닫기' : '▼ 열기'}</button>
