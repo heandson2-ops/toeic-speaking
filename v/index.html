@@ -3,38 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orange Cat Chaos — 영상 다운로드 보관함</title>
+<title>Orange Cat Chaos — 영상 다운로드 & 업로드 복사</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0f1115; color: #f3f5f8; margin: 0; padding: 16px; }
-  .wrap { max-width: 600px; margin: 0 auto; }
+  .wrap { max-width: 640px; margin: 0 auto; }
   h1 { font-size: 18px; margin: 0 0 6px; }
   p { font-size: 13px; color: #9aa3b2; margin: 0 0 16px; }
-  .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #181b22; border: 1px solid #2a303d; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
-  .title { font-size: 14px; font-weight: 700; }
-  .btn { background: #7c5cff; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .card { background: #181b22; border: 1px solid #2a303d; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .title { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .btn { background: #7c5cff; color: #fff; text-decoration: none; border: none; padding: 7px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn.sub { background: #20242e; border: 1px solid #2a303d; }
+  .box { margin-top: 10px; border-top: 1px solid #2a303d; padding-top: 10px; display: none; }
+  .box.open { display: block; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
+  .lbl { font-size: 12px; font-weight: 700; color: #9aa3b2; }
+  .copy { background: #22c55e; color: #0b130e; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .pre { background: #0f1115; border: 1px solid #2a303d; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🎬 Orange Cat Chaos 영상 보관함</h1>
-  <p>원하는 에피소드의 다운로드 버튼을 누르면 바로 저장하거나 재생할 수 있어요.</p>
-  <div class="item"><span class="title">EP.19 🐾 먹보냥 유리 테이블 아래 찌부 루프</span><a class="btn" href="ep19.mp4" download="ep19.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.18 🕶️ 포메 디바 편의점 알바 댄스</span><a class="btn" href="ep18.mp4" download="ep18.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.17 🧹 거실 로봇청소기 슬랩스틱</span><a class="btn" href="ep17.mp4" download="ep17.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.16 🚨 새벽 돈 다발 급습 (곰돌이 경찰)</span><a class="btn" href="ep16.mp4" download="ep16.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.15 🕺 편의점 앞 골든이 댄스</span><a class="btn" href="ep15.mp4" download="ep15.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.14 🙊 이불 속 몰래 돈 세다 딱 걸림</span><a class="btn" href="ep14.mp4" download="ep14.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.13 🛒 3AM 카트 하이스트 2탄</span><a class="btn" href="ep13.mp4" download="ep13.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.12 📱 복도 치즈냥이 댄스</span><a class="btn" href="ep12.mp4" download="ep12.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.11 🕺 야간 편의점 앞 치즈냥이 댄스</span><a class="btn" href="ep11.mp4" download="ep11.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.10 🏖️ 수영장 구출 작전</span><a class="btn" href="ep10.mp4" download="ep10.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.09 ⛸️ 허당냥 피겨스케이팅 대실패</span><a class="btn" href="ep09.mp4" download="ep09.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.08 🛒 마트 카트 드리프트 vs 곰돌이 경찰</span><a class="btn" href="ep08.mp4" download="ep08.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.07 🥞 먹보냥 팬케이크 대참사</span><a class="btn" href="ep07.mp4" download="ep07.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.06 🐻 곰 경찰에게 걸린 선물 썰매</span><a class="btn" href="ep06.mp4" download="ep06.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.05 🎄 인간 크리스마스 트리 냥이탑</span><a class="btn" href="ep05.mp4" download="ep05.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.04 🎄 산타 썰매 치즈냥이 5마리</span><a class="btn" href="ep04.mp4" download="ep04.mp4">⬇ 다운</a></div>
-  <div class="item"><span class="title">EP.03 🛵 치즈냥이 5마리 스쿠터</span><a class="btn" href="ep03.mp4" download="ep03.mp4">⬇ 다운</a></div>
+  <h1>🎬 Orange Cat Chaos 영상 & 업로드 보관함</h1>
+  <p>영상 다운받고 바로 아래 <strong>복사</strong> 버튼 눌러서 유튜브·인스타·틱톡에 붙여넣으시면 돼요.</p>
+  <div id="list"></div>
 </div>
+<script>
+const EPS = [{"id": "ep-19", "num": "19", "title": "EP.19 🐾 먹보냥 유리 테이블 아래 찌부 루프", "up": {"yt_title": "So Round From Below! 🐾😹 (EP.19)", "yt_desc": "Shot from under the glass table: maximum squish 🐾\n\n유리 테이블 아래에서 올려다보면 이렇게 찌부됩니다 🐾\n\nTag someone who melts at this face 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cute, funny, viral, animals, pets, cat, orangecat, aicat, kitten, chubbycat, shorts, catlovers, funnycats", "ig_caption": "유리 테이블 아래에서 본 먹보냥 🐾 볼살이 유리에 납작 퍼지는 7초 루프\n\nSquished from below 🐾\n\n#cat #kucing #gato #猫 #แมว #orangecat #chubbycat #catlovers #aicat", "tt_caption": "유리 테이블 아래에서 올려다보면 이렇게 찌부됩니다 🐾😹 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-18", "num": "18", "title": "EP.18 🕶️ 포메 디바 편의점 알바 댄스", "up": {"yt_title": "🕶️ 포메 디바 편의점 알바 댄스 (EP.18)", "yt_desc": "🕶️ 포메 디바 편의점 알바 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🕶️ 포메 디바 편의점 알바 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🕶️ 포메 디바 편의점 알바 댄스 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-17", "num": "17", "title": "EP.17 🧹 거실 로봇청소기 슬랩스틱 (먹보냥·허당냥)", "up": {"yt_title": "🧹 거실 로봇청소기 슬랩스틱 (먹보냥·허당냥) (EP.17)", "yt_desc": "🧹 거실 로봇청소기 슬랩스틱 (먹보냥·허당냥)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🧹 거실 로봇청소기 슬랩스틱 (먹보냥·허당냥)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🧹 거실 로봇청소기 슬랩스틱 (먹보냥·허당냥) 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-16", "num": "16", "title": "EP.16 🚨 새벽 돈 다발 급습 (곰돌이 경찰 출동)", "up": {"yt_title": "🚨 새벽 돈 다발 급습 (곰돌이 경찰 출동) (EP.16)", "yt_desc": "🚨 새벽 돈 다발 급습 (곰돌이 경찰 출동)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🚨 새벽 돈 다발 급습 (곰돌이 경찰 출동)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🚨 새벽 돈 다발 급습 (곰돌이 경찰 출동) 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-15", "num": "15", "title": "EP.15 🕺 편의점 앞 골든이 댄스 (치즈냥이 심사위원)", "up": {"yt_title": "🕺 편의점 앞 골든이 댄스 (치즈냥이 심사위원) (EP.15)", "yt_desc": "🕺 편의점 앞 골든이 댄스 (치즈냥이 심사위원)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🕺 편의점 앞 골든이 댄스 (치즈냥이 심사위원)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🕺 편의점 앞 골든이 댄스 (치즈냥이 심사위원) 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-14", "num": "14", "title": "EP.14 🙊 이불 속 몰래 돈 세다 딱 걸림", "up": {"yt_title": "🙊 이불 속 몰래 돈 세다 딱 걸림 (EP.14)", "yt_desc": "🙊 이불 속 몰래 돈 세다 딱 걸림\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🙊 이불 속 몰래 돈 세다 딱 걸림\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🙊 이불 속 몰래 돈 세다 딱 걸림 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-13", "num": "13", "title": "EP.13 🛒 3AM 카트 하이스트 2탄", "up": {"yt_title": "🛒 3AM 카트 하이스트 2탄 (EP.13)", "yt_desc": "🛒 3AM 카트 하이스트 2탄\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🛒 3AM 카트 하이스트 2탄\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🛒 3AM 카트 하이스트 2탄 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-12", "num": "12", "title": "EP.12 📱 복도 치즈냥이 댄스", "up": {"yt_title": "📱 복도 치즈냥이 댄스 (EP.12)", "yt_desc": "📱 복도 치즈냥이 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "📱 복도 치즈냥이 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "📱 복도 치즈냥이 댄스 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-11", "num": "11", "title": "EP.11 🕺 야간 편의점 앞 치즈냥이 댄스", "up": {"yt_title": "🕺 야간 편의점 앞 치즈냥이 댄스 (EP.11)", "yt_desc": "🕺 야간 편의점 앞 치즈냥이 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🕺 야간 편의점 앞 치즈냥이 댄스\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🕺 야간 편의점 앞 치즈냥이 댄스 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-10", "num": "10", "title": "EP.10 🏖️ 수영장 구출 작전 (강아지+고양이)", "up": {"yt_title": "🏖️ 수영장 구출 작전 (강아지+고양이) (EP.10)", "yt_desc": "🏖️ 수영장 구출 작전 (강아지+고양이)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🏖️ 수영장 구출 작전 (강아지+고양이)\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🏖️ 수영장 구출 작전 (강아지+고양이) 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-09", "num": "09", "title": "EP.09 ⛸️ 허당냥 피겨스케이팅 대실패", "up": {"yt_title": "⛸️ 허당냥 피겨스케이팅 대실패 (EP.09)", "yt_desc": "⛸️ 허당냥 피겨스케이팅 대실패\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "⛸️ 허당냥 피겨스케이팅 대실패\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "⛸️ 허당냥 피겨스케이팅 대실패 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-08", "num": "08", "title": "EP.08 🛒 마트 카트 드리프트 vs 곰돌이 경찰", "up": {"yt_title": "🛒 마트 카트 드리프트 vs 곰돌이 경찰 (EP.08)", "yt_desc": "🛒 마트 카트 드리프트 vs 곰돌이 경찰\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🛒 마트 카트 드리프트 vs 곰돌이 경찰\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🛒 마트 카트 드리프트 vs 곰돌이 경찰 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-07", "num": "07", "title": "EP.07 🥞 먹보냥 팬케이크 대참사", "up": {"yt_title": "🥞 먹보냥 팬케이크 대참사 (EP.07)", "yt_desc": "🥞 먹보냥 팬케이크 대참사\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🥞 먹보냥 팬케이크 대참사\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🥞 먹보냥 팬케이크 대참사 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-06", "num": "06", "title": "EP.06 🐻 곰 경찰에게 걸린 선물 썰매", "up": {"yt_title": "🐻 곰 경찰에게 걸린 선물 썰매 (EP.06)", "yt_desc": "🐻 곰 경찰에게 걸린 선물 썰매\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🐻 곰 경찰에게 걸린 선물 썰매\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🐻 곰 경찰에게 걸린 선물 썰매 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-05", "num": "05", "title": "EP.05 🎄 인간 크리스마스 트리 냥이탑", "up": {"yt_title": "🎄 인간 크리스마스 트리 냥이탑 (EP.05)", "yt_desc": "🎄 인간 크리스마스 트리 냥이탑\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🎄 인간 크리스마스 트리 냥이탑\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🎄 인간 크리스마스 트리 냥이탑 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-04", "num": "04", "title": "EP.04 🎄 산타 썰매 치즈냥이 5마리", "up": {"yt_title": "🎄 산타 썰매 치즈냥이 5마리 (EP.04)", "yt_desc": "🎄 산타 썰매 치즈냥이 5마리\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "🎄 산타 썰매 치즈냥이 5마리\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "🎄 산타 썰매 치즈냥이 5마리 😹🐾 #cat #kucing #gato #猫 #แมว"}}, {"id": "ep-03", "num": "03", "title": "EP.03 치즈냥이 5마리 스쿠터", "up": {"yt_title": "치즈냥이 5마리 스쿠터 (EP.03)", "yt_desc": "치즈냥이 5마리 스쿠터\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "yt_tags": "cat, orangecat, aicat, funnycats, cute, viral, animals, pets, kitten, comedy, shorts, catlovers", "ig_caption": "치즈냥이 5마리 스쿠터\n\nWhat happened next? Comment below! 👇\n\n#cat #kucing #gato #猫 #แมว", "tt_caption": "치즈냥이 5마리 스쿠터 😹🐾 #cat #kucing #gato #猫 #แมว"}}];
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function copyTxt(btn, text) {
+  const done = () => { const o = btn.textContent; btn.textContent = "복사됨!"; setTimeout(() => btn.textContent = o, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else { fallback(text, done); }
+}
+function fallback(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta); done();
+}
+function toggle(id) { document.getElementById("box-" + id).classList.toggle("open"); }
+document.getElementById("list").innerHTML = EPS.map((ep, idx) => `
+  <div class="card">
+    <div class="head">
+      <div class="title">${esc(ep.title)}</div>
+      <div class="actions">
+        <a class="btn" href="ep${ep.num}.mp4" download="ep${ep.num}.mp4">⬇ 다운</a>
+        <button class="btn sub" onclick="toggle('${ep.id}')">📋 복사</button>
+      </div>
+    </div>
+    <div class="box ${idx === 0 ? 'open' : ''}" id="box-${ep.id}">
+      <div class="row"><span class="lbl">유튜브 쇼츠 · 제목</span><button class="copy" data-v="${encodeURIComponent(ep.up.yt_title)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
+      <div class="pre">${esc(ep.up.yt_title)}</div>
+      <div class="row"><span class="lbl">유튜브 쇼츠 · 설명</span><button class="copy" data-v="${encodeURIComponent(ep.up.yt_desc)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
+      <div class="pre">${esc(ep.up.yt_desc)}</div>
+      <div class="row"><span class="lbl">유튜브 쇼츠 · 숨은 태그</span><button class="copy" data-v="${encodeURIComponent(ep.up.yt_tags)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
+      <div class="pre">${esc(ep.up.yt_tags)}</div>
+      <div class="row"><span class="lbl">인스타 릴스 · 캡션+태그</span><button class="copy" data-v="${encodeURIComponent(ep.up.ig_caption)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
+      <div class="pre">${esc(ep.up.ig_caption)}</div>
+      <div class="row"><span class="lbl">틱톡 · 캡션+태그</span><button class="copy" data-v="${encodeURIComponent(ep.up.tt_caption)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
+      <div class="pre">${esc(ep.up.tt_caption)}</div>
+    </div>
+  </div>
+`).join("");
+</script>
 </body>
 </html>
