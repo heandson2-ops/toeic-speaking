@@ -45,14 +45,19 @@ function fallback(text, done) {
   try { document.execCommand("copy"); } catch(e) {}
   document.body.removeChild(ta); done();
 }
-function toggle(id) { document.getElementById("box-" + id).classList.toggle("open"); }
+function toggle(id) {
+  const box = document.getElementById("box-" + id);
+  const btn = document.getElementById("tbtn-" + id);
+  const isOpen = box.classList.toggle("open");
+  if (btn) btn.textContent = isOpen ? "▲ 닫기" : "▼ 열기";
+}
 document.getElementById("list").innerHTML = EPS.map((ep, idx) => `
   <div class="card">
     <div class="head" onclick="toggle('${ep.id}')">
       <div class="title">${esc(ep.title)}</div>
       <div class="actions">
         <a class="btn" href="ep${ep.num}.mp4" download="ep${ep.num}.mp4" onclick="event.stopPropagation()">⬇ 다운</a>
-        <button class="btn sub" onclick="event.stopPropagation(); toggle('${ep.id}')">📋 정보</button>
+        <button class="btn sub" id="tbtn-${ep.id}" onclick="event.stopPropagation(); toggle('${ep.id}')">${idx === 0 ? '▲ 닫기' : '▼ 열기'}</button>
       </div>
     </div>
     <div class="box ${idx === 0 ? 'open' : ''}" id="box-${ep.id}">
