@@ -101,10 +101,10 @@ document.getElementById("list").innerHTML = EPS.map((ep, idx) => `
       <div class="title">🟢 ${esc(ep.title)}</div>
       <div class="actions">
         <button class="btn" type="button" onclick="event.stopPropagation(); saveVideo(this, '${ep.num}')">⬇ 다운</button>
-        <button class="btn sub" id="tbtn-${ep.id}" onclick="event.stopPropagation(); toggle('${ep.id}')">${idx === 0 ? '▲ 닫기' : '▼ 열기'}</button>
+        <button class="btn sub" id="tbtn-${ep.id}" onclick="event.stopPropagation(); toggle('${ep.id}')">▼ 열기</button>
       </div>
     </div>
-    <div class="box ${idx === 0 ? 'open' : ''}" id="box-${ep.id}">
+    <div class="box" id="box-${ep.id}">
       <div class="row"><span class="lbl">유튜브 쇼츠 · 제목</span><button class="copy" data-v="${encodeURIComponent(ep.up.yt_title)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
       <div class="pre">${esc(ep.up.yt_title)}</div>
       <div class="row"><span class="lbl">유튜브 쇼츠 · 설명</span><button class="copy" data-v="${encodeURIComponent(ep.up.yt_desc)}" onclick="copyTxt(this, decodeURIComponent(this.dataset.v))">복사</button></div>
