@@ -51,29 +51,43 @@ function toggle(id) {
   const isOpen = box.classList.toggle("open");
   if (btn) btn.textContent = isOpen ? "▲ 닫기" : "▼ 열기";
 }
+const cachedFiles = {};
 async function saveVideo(btn, num) {
   const url = "ep" + num + ".mp4";
   const filename = "ep" + num + ".mp4";
-  const orig = btn.textContent;
   try {
+    if (cachedFiles[num] && navigator.share) {
+      await navigator.share({ files: [cachedFiles[num]], title: filename });
+      return;
+    }
     if (navigator.share) {
       btn.textContent = "⏳ 준비 중";
       const res = await fetch(url);
       const blob = await res.blob();
       const file = new File([blob], filename, { type: "video/mp4" });
+      cachedFiles[num] = file;
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: filename });
-        btn.textContent = orig;
-        return;
+        try {
+          await navigator.share({ files: [file], title: filename });
+          btn.textContent = "📤 사진첩 저장";
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") {
+            btn.textContent = "📤 사진첩 저장";
+            return;
+          }
+          btn.textContent = "📤 사진첩 저장";
+          return;
+        }
       }
     }
   } catch (err) {
     if (err && err.name === "AbortError") {
-      btn.textContent = orig;
+      btn.textContent = "⬇ 다운";
       return;
     }
   }
-  btn.textContent = orig;
+  btn.textContent = "⬇ 다운";
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
