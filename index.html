@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>토익스피킹 매일 기출</title>
-<!-- Day 8 (2026-12-20) · 3 -->
+<!-- Day 9 (2026-12-21) · 3 -->
 <style>
   :root {
     --bg: #f6f7fb;
@@ -4080,7 +4080,476 @@ const PARTS_DAY8 = [
     ]
   }
 ];
+const PARTS_DAY9 = [
+  {
+    "id": "part1",
+    "tab": "Part 1 · 읽기",
+    "badge": "Part 1 · 지문 읽기 (Q1~2)",
+    "prepSec": 45,
+    "speakSec": 45,
+    "sets": [
+      {
+        "audioPrefix": "d9-part1",
+        "title": "동네 빵집 신제품·예약 픽업 안내 방송",
+        "promptEn": "Good morning, and welcome to Sunrise Bakery. Our fresh sourdough bread comes out of the oven every day at eight AM and five PM. Today's special is a maple pecan loaf, which is only available until the end of December. If you ordered a cake for the holidays, please pick it up at the counter on the right at least one day before your party. Customers who spend more than twenty dollars will receive a free cup of coffee, and our baking class registration opens this Friday at ten AM on our website.",
+        "promptKo": "좋은 아침입니다, 선라이즈 베이커리에 오신 것을 환영합니다. 저희 갓 구운 사워도우 빵은 매일 오전 8시와 오후 5시에 오븐에서 나옵니다. 오늘의 특별 메뉴는 메이플 피칸 덩이 빵으로, 12월 말까지만 판매합니다. 연말용 케이크를 주문하신 분은 파티 최소 하루 전에 오른쪽 계산대에서 찾아가 주시기 바랍니다. 20달러 이상 구매하시는 고객께는 무료 커피 한 잔을 드리며, 저희 베이킹 클래스 접수는 이번 주 금요일 오전 10시에 웹사이트에서 시작됩니다.",
+        "tips": [
+          "전략 ① 숫자·시간 또박또박: eight AM, five PM, ten AM, twenty dollars처럼 시간과 금액은 한 박자 천천히 강조해 읽으세요.",
+          "전략 ② 안내 방송 리듬: Today's special is ... / If you ordered ... / Customers who spend ... / and our baking class registration ... 네 문장 사이에서 짧게 쉬고, 마지막 문장의 새 정보(Friday at ten AM)를 살짝 강조하세요."
+        ],
+        "vocab": [
+          {
+            "en": "sourdough",
+            "ko": "사워도우 (천연 발효 빵)"
+          },
+          {
+            "en": "loaf",
+            "ko": "덩이 빵 / 한 덩이"
+          },
+          {
+            "en": "pick up",
+            "ko": "찾다 / 수령하다"
+          },
+          {
+            "en": "available",
+            "ko": "구할 수 있는 / 판매 중인"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "Today's special is [item], which is only available until [time].",
+            "ko": "오늘의 특가: 오늘의 특별 메뉴는 [시간]까지만 판매하는 [품목]입니다."
+          },
+          {
+            "en": "Customers who spend more than [amount] will receive [benefit].",
+            "ko": "혜택 안내: [금액] 이상 쓰는 고객은 [혜택]을 받습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "핵심 문장 연습 (숫자·시간 강조)",
+            "en": "Our fresh sourdough bread comes out of the oven every day at eight AM and five PM.",
+            "koTrans": "저희 갓 구운 사워도우 빵은 매일 오전 8시와 오후 5시에 오븐에서 나옵니다.",
+            "ko": "every day at eight AM and five PM에서 at과 and 뒤의 시간을 또렷하게 끊어 읽으면 안내 방송처럼 들립니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part2",
+    "tab": "Part 2 · 사진",
+    "badge": "Part 2 · 사진 묘사 (Q3~4)",
+    "prepSec": 45,
+    "speakSec": 30,
+    "sets": [
+      {
+        "audioPrefix": "d9-part2",
+        "photo": "images/part2-bakery.jpg",
+        "title": "사진을 보고 30초 동안 묘사하거나 영어로 적어 보세요",
+        "promptEn": "This picture was taken inside a bright neighborhood bakery. In the foreground on the left, a young woman in a cream knit sweater with a brown crossbody bag is holding a wooden tray and tongs, looking at the bread on the shelves. In the foreground on the right, a baker in a white apron and a white cap is arranging fresh croissants with tongs behind a glass counter.",
+        "promptKo": "이 사진은 밝은 동네 빵집 안에서 찍혔습니다. 왼쪽 앞에는 크림색 니트 스웨터에 갈색 크로스백을 멘 젊은 여성이 나무 쟁반과 집게를 들고 선반 위의 빵을 보고 있습니다. 오른쪽 앞에는 흰 앞치마와 흰 모자를 쓴 제빵사가 유리 카운터 뒤에서 집게로 갓 구운 크루아상을 정리하고 있습니다.",
+        "tips": [
+          "전략 ① 왼쪽·오른쪽 대조: In the foreground on the left / On the right로 손님과 제빵사를 나란히 놓으며 시작하세요.",
+          "전략 ② 동작+소품 묶음: holding a wooden tray and tongs / arranging fresh croissants with tongs처럼 현재진행형 뒤에 도구를 붙이면 AL 디테일 점수를 받습니다.",
+          "전략 ③ 배경 요소: wooden shelves filled with loaves of bread, a chalkboard menu, a large window with sunlight을 한 문장에 묶으세요."
+        ],
+        "vocab": [
+          {
+            "en": "tray",
+            "ko": "쟁반 / 트레이"
+          },
+          {
+            "en": "tongs",
+            "ko": "집게"
+          },
+          {
+            "en": "apron",
+            "ko": "앞치마"
+          },
+          {
+            "en": "croissant",
+            "ko": "크루아상"
+          },
+          {
+            "en": "loaf",
+            "ko": "덩이 빵"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "In the foreground on the left, a [person] in [clothes] is holding [item] and looking at [thing].",
+            "ko": "전경 왼쪽: [옷]을 입은 [사람]이 [물건]을 들고 [것]을 보고 있습니다."
+          },
+          {
+            "en": "Behind the glass counter, a baker in [clothes] is arranging [items] with [tool].",
+            "ko": "유리 카운터 뒤: [옷]을 입은 제빵사가 [도구]로 [물건]을 정리하고 있습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "고득점 모범 답변 (30초)",
+            "en": "This picture appears to be taken inside a cozy, bright bakery in the morning. In the foreground on the left, a young woman in a cream knit sweater with a brown crossbody bag is holding a wooden tray and tongs, looking at rows of fresh bread on wooden shelves. On the right, a baker wearing a white apron and a white cap is standing behind a glass counter, arranging golden croissants on a tray with tongs. In the background, there are wooden shelves filled with loaves of bread, a chalkboard menu on the brick wall, and a large window with warm sunlight. Overall, the bakery looks warm and inviting.",
+            "koTrans": "이 사진은 아침의 아늑하고 밝은 빵집 안에서 찍힌 것으로 보입니다. 왼쪽 앞에는 크림색 니트 스웨터에 갈색 크로스백을 멘 젊은 여성이 나무 쟁반과 집게를 들고 나무 선반 위의 갓 구운 빵들을 보고 있습니다. 오른쪽에는 흰 앞치마와 흰 모자를 쓴 제빵사가 유리 카운터 뒤에 서서 집게로 황금빛 크루아상들을 쟁반에 정리하고 있습니다. 배경에는 빵이 가득 놓인 나무 선반, 벽돌 벽의 칠판 메뉴, 따뜻한 햇살이 들어오는 큰 창문이 있습니다. 전반적으로 빵집은 따뜻하고 정겨워 보입니다.",
+            "ko": "위치 3단(foreground left/right, background) + 시설·소품(wooden shelves, chalkboard menu, glass counter) + 분위기 마무리(warm and inviting)로 30초를 채웁니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part3",
+    "tab": "Part 3 · 응답",
+    "badge": "Part 3 · 듣고 응답하기 (Q5~7)",
+    "hasQuestions": true,
+    "sets": [
+      {
+        "topic": "빵·베이킹 (Bakery & Baking)",
+        "title": "빵·베이킹 (Bakery & Baking)",
+        "questions": [
+          {
+            "qNum": "Q5",
+            "title": "Q5. 빵집 방문 빈도와 즐겨 먹는 빵",
+            "audioPrefix": "d9-part3-q5",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "How often do you go to a bakery, and what kind of bread do you usually buy?",
+            "promptKo": "얼마나 자주 빵집에 가나요? 보통 어떤 빵을 사나요?",
+            "tips": [
+              "빈도(once or twice a week) + 주로 사는 빵(sourdough loaf, croissants) + 용도(for breakfast)를 한 문장에 담으면 15초가 알찹니다."
+            ],
+            "vocab": [
+              {
+                "en": "bakery",
+                "ko": "빵집 / 베이커리"
+              },
+              {
+                "en": "croissant",
+                "ko": "크루아상"
+              },
+              {
+                "en": "fresh",
+                "ko": "신선한 / 갓 구운"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "I go to a bakery [frequency]. I usually buy [item] because [reason].",
+                "ko": "빈도+품목: [빈도] 빵집에 갑니다. [이유] 때문에 보통 [품목]을 삽니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "I go to a bakery about once or twice a week, usually on my way home from work. I usually buy a loaf of fresh sourdough bread and a few croissants for breakfast the next morning.",
+                "koTrans": "저는 주로 퇴근길에 일주일에 한두 번 정도 빵집에 갑니다. 보통 다음 날 아침 식사용으로 갓 구운 사워도우 덩이 빵 하나와 크루아상 몇 개를 삽니다.",
+                "ko": "빈도(once or twice a week)와 시간(usually on my way home)을 먼저 답하고, usually buy로 품목을 붙이면 자연스럽습니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q6",
+            "title": "Q6. 최근 인상 깊었던 빵집 방문",
+            "audioPrefix": "d9-part3-q6",
+            "prepSec": 3,
+            "speakSec": 15,
+            "promptEn": "Tell me about a bakery you visited recently. What did you enjoy most about it?",
+            "promptKo": "최근에 방문한 빵집에 대해 말해 주세요. 무엇이 가장 좋았나요?",
+            "tips": [
+              "과거 시제(visited / enjoyed / gave)로 끝까지 유지하고, 빵 냄새나 시식 같은 구체적인 장면 하나를 붙이세요."
+            ],
+            "vocab": [
+              {
+                "en": "aroma",
+                "ko": "향기"
+              },
+              {
+                "en": "freshly baked",
+                "ko": "갓 구운"
+              },
+              {
+                "en": "neighborhood",
+                "ko": "동네 / 근처"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Last [time], I visited a small bakery in [place]. I enjoyed [thing] most because [reason].",
+                "ko": "과거 경험: 지난 [시기]에 [장소]의 작은 빵집에 갔습니다. [이유] 때문에 [것]이 가장 좋았습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "모범 답변 (15초)",
+                "en": "Last Saturday, I visited a small bakery near my apartment. I enjoyed the smell of freshly baked bread most, and the owner even gave me a warm croissant to taste while I was waiting.",
+                "koTrans": "지난 토요일, 저는 아파트 근처의 작은 빵집에 갔습니다. 갓 구운 빵 냄새가 가장 좋았고, 사장님이 기다리는 동안 따뜻한 크루아상 하나를 맛보라고 건네주셨습니다.",
+                "ko": "시기·장소를 먼저 말하고, 가장 좋았던 점을 냄새나 친절 같은 감각적 디테일로 말하면 15초 답변이 생생해집니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q7",
+            "title": "Q7. 집에서 베이킹 vs 빵집에서 사기",
+            "audioPrefix": "d9-part3-q7",
+            "prepSec": 3,
+            "speakSec": 30,
+            "promptEn": "Do you prefer baking bread at home or buying it from a bakery? Please explain why.",
+            "promptKo": "집에서 빵을 직접 굽는 것과 빵집에서 사는 것 중 어느 쪽을 선호하나요? 이유를 설명해 주세요.",
+            "tips": [
+              "First / Second로 근거 2개(시간·노력 절약 + 신선함·다양성)를 만들고, 집에서 굽는 즐거움이라는 장점도 한 줄 인정하세요."
+            ],
+            "vocab": [
+              {
+                "en": "knead",
+                "ko": "반죽을 치대다"
+              },
+              {
+                "en": "ingredient",
+                "ko": "재료"
+              },
+              {
+                "en": "time-consuming",
+                "ko": "시간이 많이 드는"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Personally, I prefer [A] for two reasons. First, ~. Second, ~.",
+                "ko": "선호 비교: 개인적으로 두 가지 이유로 [A]를 선호합니다. 첫째, ~ 둘째, ~"
+              }
+            ],
+            "samples": [
+              {
+                "label": "고득점 모범 답변 (30초)",
+                "en": "Personally, I prefer buying bread from a bakery for two main reasons. First, baking bread at home takes a lot of time and effort. You have to measure the ingredients, knead the dough, and wait for hours for it to rise. Second, bakeries offer a much wider variety of fresh bread every day, from sourdough to croissants, and I can buy just what I need. Of course, baking at home can be a fun hobby, and the smell of fresh bread is wonderful. However, when I am busy, going to a bakery is much more convenient and reliable.",
+                "koTrans": "개인적으로 저는 두 가지 이유로 빵집에서 빵을 사는 것을 더 선호합니다. 첫째, 집에서 빵을 굽는 것은 시간과 노력이 많이 듭니다. 재료를 계량하고 반죽을 치대고, 빵이 부풀 때까지 몇 시간을 기다려야 합니다. 둘째, 빵집에서는 사워도우부터 크루아상까지 매일 훨씬 다양한 신선한 빵을 팔기 때문에 필요한 만큼만 살 수 있습니다. 물론 집에서 굽는 것은 재미있는 취미가 될 수 있고 갓 구운 빵 냄새도 멋집니다. 하지만 바쁠 때는 빵집에 가는 것이 훨씬 편리하고 믿을 수 있습니다.",
+                "ko": "근거 2개 + 반대 장점 인정 + 조건부 결론까지 넣으면 AL 구성이 완성됩니다."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part4",
+    "tab": "Part 4 · 도표",
+    "badge": "Part 4 · 표 보고 답하기 (Q8~10)",
+    "hasQuestions": true,
+    "sets": [
+      {
+        "table": {
+          "heading": "Riverside Culinary Studio · Saturday Baking Class Schedule",
+          "sub": "Saturday, Dec 21 · Riverside Culinary Studio",
+          "headers": [
+            "시간",
+            "클래스명",
+            "강의실 / 비고"
+          ],
+          "rows": [
+            [
+              "09:00 AM",
+              "Beginner Sourdough Bread",
+              "Kitchen Room 1"
+            ],
+            [
+              "10:30 AM",
+              "Buttermilk Scone Class (변경)",
+              "Kitchen Room 3"
+            ],
+            [
+              "01:00 PM",
+              "French Croissant Masterclass",
+              "Kitchen Room 2"
+            ],
+            [
+              "03:30 PM",
+              "Chocolate Tart Baking",
+              "Kitchen Room 1"
+            ],
+            [
+              "06:00 PM",
+              "Evening Pizza Making",
+              "Kitchen Room 4"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "qNum": "Q8 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d9-part4-q8",
+            "title": "Q8. 첫 수업 시간·강의실 확인 (15초)",
+            "promptEn": "Hello, I signed up for the first class this morning. What time does it start, and which room should I go to?",
+            "promptKo": "안녕하세요, 오늘 아침 첫 수업을 신청했어요. 몇 시에 시작하고, 어느 강의실로 가야 하나요?",
+            "tips": [
+              "전략 ① 시간(at 9:00 AM) + 강의실(in Kitchen Room 1)을 첫 문장에 바로 답하고, 미리 도착하라는 안내를 한 줄 덧붙이세요."
+            ],
+            "vocab": [
+              {
+                "en": "sign up",
+                "ko": "신청하다 / 등록하다"
+              },
+              {
+                "en": "check in",
+                "ko": "접수하다 / 확인하다"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "The first class, [class name], starts at [time] in [room].",
+                "ko": "Q8 기본: 첫 수업인 [수업명]은 [시간]에 [강의실]에서 시작합니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q8 모범 답변 (15초)",
+                "en": "Welcome! The first class, Beginner Sourdough Bread, starts at nine AM in Kitchen Room One. Please arrive about ten minutes early so you can check in before it begins.",
+                "koTrans": "환영합니다! 첫 수업인 초보자 사워도우 빵 클래스는 오전 9시에 1호 조리실에서 시작합니다. 수업 전에 접수할 수 있도록 10분 정도 일찍 도착해 주세요.",
+                "ko": "두 질문(시간·강의실)에 모두 답한 뒤, 미리 도착하라는 안내를 한 줄 덧붙여 자연스럽게 마무리했습니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q9 · 15초",
+            "prepSec": 45,
+            "speakSec": 15,
+            "audioPrefix": "d9-part4-q9",
+            "title": "Q9. 스콘 클래스 강의실 정정 (15초)",
+            "promptEn": "I heard the Buttermilk Scone class at ten thirty is in Kitchen Room Two. Is that correct?",
+            "promptKo": "10시 30분 버터밀크 스콘 클래스가 2호 조리실에서 열린다고 들었는데, 맞나요?",
+            "tips": [
+              "전략 ① 'Actually, that is not correct.'로 시작해 변경된 강의실(Kitchen Room 3)과 시간(10:30 AM)을 함께 짚으세요."
+            ],
+            "vocab": [
+              {
+                "en": "actually",
+                "ko": "사실은 / 실제로"
+              },
+              {
+                "en": "updated",
+                "ko": "변경된 / 최신의"
+              },
+              {
+                "en": "scone",
+                "ko": "스콘"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Actually, that is not correct. According to the updated schedule, [class] has been moved to [room].",
+                "ko": "Q9 정정 공식: 사실 맞지 않습니다. 변경된 일정표에 따르면 [수업]은 [강의실]로 옮겨졌습니다."
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q9 모범 답변 (15초)",
+                "en": "Actually, that is not correct. According to the updated schedule, the ten thirty Buttermilk Scone class has been moved to Kitchen Room Three.",
+                "koTrans": "사실 그건 맞지 않습니다. 변경된 일정표에 따르면 10시 30분 버터밀크 스콘 클래스는 3호 조리실로 옮겨졌습니다.",
+                "ko": "정정 문구 + 수업명 + 시간 + 새 강의실을 모두 말해야 감점이 없습니다."
+              }
+            ]
+          },
+          {
+            "qNum": "Q10 · 30초",
+            "prepSec": 45,
+            "speakSec": 30,
+            "audioPrefix": "d9-part4-q10",
+            "title": "Q10. 오후 두 클래스 모두 안내 (30초)",
+            "promptEn": "Could you tell me about all the classes that are held in the afternoon?",
+            "promptKo": "오후에 진행되는 모든 클래스에 대해 알려주시겠어요?",
+            "tips": [
+              "전략 ① 오후에 해당하는 01:00 PM, 03:30 PM 두 클래스만 강의실까지 엮어 안내하세요.",
+              "전략 ② First / Second로 끊고, 마지막에 저녁 클래스(06:00 PM 피자)는 오후가 아니라는 한 줄을 붙이면 30초가 안정적입니다."
+            ],
+            "vocab": [
+              {
+                "en": "masterclass",
+                "ko": "마스터 클래스 / 심화 수업"
+              },
+              {
+                "en": "tart",
+                "ko": "타르트"
+              }
+            ],
+            "patterns": [
+              {
+                "en": "Sure, there are two classes scheduled in the afternoon. First, ~. Second, ~.",
+                "ko": "Q10 공식: 네, 오후에는 두 개의 클래스가 예정되어 있습니다. 첫째, ~ 둘째, ~"
+              }
+            ],
+            "samples": [
+              {
+                "label": "Q10 모범 답변 (30초)",
+                "en": "Sure, there are two classes held in the afternoon. First, at one PM, the French Croissant Masterclass takes place in Kitchen Room Two. Second, at three thirty PM, the Chocolate Tart Baking class is in Kitchen Room One. The last class, Evening Pizza Making, starts at six PM in Kitchen Room Four, so it is in the evening instead.",
+                "koTrans": "네, 오후에 진행되는 클래스는 두 개입니다. 먼저 오후 1시에는 프랑스 크루아상 마스터 클래스가 2호 조리실에서 열립니다. 둘째로 오후 3시 30분에는 초콜릿 타르트 베이킹 클래스가 1호 조리실에서 진행됩니다. 마지막 클래스인 저녁 피자 만들기는 오후 6시에 4호 조리실에서 시작하므로 저녁에 해당합니다.",
+                "ko": "조건(오후 진행)에 맞는 2개 + 시간·수업명·강의실을 모두 말하고, 제외되는 클래스를 한 줄 덧붙이면 30초가 자연스럽게 채워집니다."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part5",
+    "tab": "Part 5 · 의견제시",
+    "badge": "Part 5 · 의견 제시하기 (Q11)",
+    "prepSec": 45,
+    "speakSec": 60,
+    "sets": [
+      {
+        "audioPrefix": "d9-part5",
+        "title": "학교 생활 요리·베이킹 수업 필수화 찬반",
+        "promptEn": "Some people think that schools should teach basic cooking and baking skills to all students. Do you think this is a good idea? Why or why not?",
+        "promptKo": "어떤 사람들은 학교가 모든 학생에게 기본적인 요리와 베이킹 기술을 가르쳐야 한다고 생각합니다. 이것이 좋은 생각이라고 생각하나요? 그 이유는 무엇인가요?",
+        "tips": [
+          "전략 ① 생활 기술(life skill) + 건강한 식습관·경제적 절약 두 축으로 근거를 만드세요.",
+          "전략 ② 구체 경험 한 줄(고등학교 가정 시간에 쿠키 만들기)과 반대 상황(주요 과목 시간 부족) + 해결책(월 1회 방과 후 활동)을 넣으면 AL 완성입니다."
+        ],
+        "vocab": [
+          {
+            "en": "life skill",
+            "ko": "생활 기술"
+          },
+          {
+            "en": "eating habit",
+            "ko": "식습관"
+          },
+          {
+            "en": "mandatory",
+            "ko": "필수의 / 의무적인"
+          },
+          {
+            "en": "home economics",
+            "ko": "가정(과) / 가사 경제학"
+          }
+        ],
+        "patterns": [
+          {
+            "en": "First, cooking is an essential life skill that everyone needs after graduation.",
+            "ko": "근거 1: 첫째, 요리는 졸업 후 누구나 필요한 필수 생활 기술입니다."
+          },
+          {
+            "en": "Of course, some people may worry about [concern], but [solution].",
+            "ko": "반대 상황 인정: 물론 어떤 사람들은 [우려]를 걱정할 수 있지만 [해결책]이 있습니다."
+          }
+        ],
+        "samples": [
+          {
+            "label": "60초 고득점 모범 답변 (AL 목표)",
+            "en": "Personally, I believe that teaching basic cooking and baking skills in schools is a very good idea for two main reasons. First, cooking is an essential life skill that everyone needs after graduation. Many young people today live alone and rely on expensive delivery food because they do not know how to make a simple meal. If they learn basic recipes at school, they can eat healthier and save money. Second, cooking classes are fun and practical. When I was in high school, we made cookies in a home economics class, and it helped me understand how much sugar and butter goes into the food we eat. Of course, some people may worry that cooking classes take time away from important academic subjects. However, schools could offer these classes only once a month or as an after-school activity, so they would not interfere with regular studies. For these reasons, I think this is definitely a good idea.",
+            "koTrans": "개인적으로 저는 학교에서 기본적인 요리와 베이킹 기술을 가르치는 것이 두 가지 주요 이유로 매우 좋은 생각이라고 믿습니다. 첫째, 요리는 졸업 후 누구나 필요로 하는 필수적인 생활 기술입니다. 오늘날 많은 젊은이들은 간단한 요리를 할 줄 몰라서 비싼 배달 음식에 의존하며 혼자 삽니다. 학교에서 기본 조리법을 배우면 더 건강하게 먹고 돈을 아낄 수 있습니다. 둘째, 요리 수업은 재미있고 실용적입니다. 고등학교 때 저는 가정 시간에 쿠키를 만들었는데, 그것은 우리가 먹는 음식에 얼마나 많은 설탕과 버터가 들어가는지 이해하는 데 도움이 되었습니다. 물론 요리 수업이 중요한 학과목에서 시간을 뺏는다고 걱정하는 사람도 있을 수 있습니다. 하지만 학교는 한 달에 한 번만 수업을 열거나 방과 후 활동으로 제공할 수 있으므로 정규 수업을 방해하지 않을 것입니다. 이런 이유로 저는 이것이 분명 좋은 생각이라고 생각합니다.",
+            "ko": "주장 → 근거1(생활 기술·건강·절약) → 근거2(직접 경험) → 반대 상황 인정 + 현실적 해결책 → 결론의 5단 구성으로 60초를 채웁니다."
+          }
+        ]
+      }
+    ]
+  }
+];
 const ARCHIVE = [
+  { date: "2026-12-21", label: "12/21 (월) · Day 9", parts: PARTS_DAY9 },
   { date: "2026-12-20", label: "12/20 (일) · Day 8", parts: PARTS_DAY8 },
   { date: "2026-12-19", label: "12/19 (토) · Day 7", parts: PARTS_DAY7 },
   { date: "2026-12-18", label: "12/18 (금) · Day 6", parts: PARTS_DAY6 },
